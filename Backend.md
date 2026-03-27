@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Backend</h1>
 <h2>Tech Stack</h2>
 <ul>
 <li><strong>Java 24</strong> mit <strong>Spring Boot</strong></li>
