@@ -1,5 +1,3 @@
-# Architecture
-
 ## System-Übersicht
 
 ```
