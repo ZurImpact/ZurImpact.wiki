@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Deployment</h1>
+<!--StartFragment--><html><head></head><body>
 <h2>Infrastruktur</h2>
 
 Komponente | Technologie
