@@ -6,12 +6,6 @@
 - Backend nutzt Firebase Admin SDK zur Token-Validierung
 - Konfiguration: Firebase Console → Projekt-Einstellungen → Service Account
 
-Benötigte Umgebungsvariablen (Backend):
-```
-FIREBASE_PROJECT_ID=
-FIREBASE_PRIVATE_KEY=
-FIREBASE_CLIENT_EMAIL=
-```
 
 ---
 
@@ -22,14 +16,6 @@ FIREBASE_CLIENT_EMAIL=
 - Wird im **Frontend** direkt eingebunden
 - API Key ist auf spezifische Domains beschränkt (kein unrestricted Key!)
 
-Benötigte Umgebungsvariable (Frontend):
-```
-VITE_GOOGLE_MAPS_API_KEY=
-```
-
-Verwendete APIs:
-- Maps JavaScript API
-- _[Geocoding API? – hier ergänzen]_
 
 ---
 
@@ -39,11 +25,6 @@ Verwendete APIs:
 
 - Wird im **Backend** via SendGrid Java SDK verwendet
 
-Benötigte Umgebungsvariablen (Backend):
-```
-SENDGRID_API_KEY=
-SENDGRID_FROM_EMAIL=
-```
 
 ---
 
