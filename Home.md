@@ -42,7 +42,7 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 
 | Seite | Beschreibung |
 |---|---|
-| [[Architecture](https://claude.ai/chat/Architecture)](Architecture) | System-Übersicht, Komponenten & Datenfluss |
+| [[Architecture](https://github.com/ZurImpact/ZurImpact/wiki/Architecture)](Architecture) | System-Übersicht, Komponenten & Datenfluss |
 | [[Frontend](https://claude.ai/chat/Frontend)](Frontend) | React-App: Setup, Struktur, Routing, i18n |
 | [[Backend](https://claude.ai/chat/Backend)](Backend) | Spring Boot API: Setup, Struktur, Datenbank |
 | [[External Services](https://claude.ai/chat/External-Services)](External-Services) | Firebase, Google Maps, SendGrid |
