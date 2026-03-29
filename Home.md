@@ -14,7 +14,7 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 | [[Frontend](https://github.com/ZurImpact/ZurImpact/wiki/Frontend)] | React-App: Setup, Struktur, Routing, i18n |
 | [[Backend](https://github.com/ZurImpact/ZurImpact/wiki/Backend)] | Spring Boot API: Setup, Struktur, Datenbank |
 | [[External Services](https://github.com/ZurImpact/ZurImpact/wiki/External-Services)] | Firebase, Google Maps, SendGrid |
-| [[Deployment](https://github.com/ZurImpact/ZurImpact/wiki/Deployment)] | Kubernetes, ArgoCD, GitHub Actions Pipeline |
+| [[Deployment](https://github.com/ZurImpact/ZurImpact/wiki/Deployment)] | CI/CD Pipeline, Testing, Kubernetes, ArgoCD |
 
 ---
 
