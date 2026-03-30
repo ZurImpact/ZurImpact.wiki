@@ -12,12 +12,7 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 
 
 <hr>
-<blockquote>
-<p>📋 <strong>Neue Seite erstellen:</strong> Dateiname immer im Format <code>JJJJ-MM-DD-[Sprint-Meeting oder Sprint-Review]</code>
-Templates: [[Sprint-Meeting-Template]] · [[Sprint-Review-Template]]</p>
-</blockquote></body></html><!--EndFragment-->
-</body>
-</html>
+
 
 # Sprint 1 Kickoff Meeting – 06.03.2026
 
