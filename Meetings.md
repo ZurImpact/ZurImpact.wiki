@@ -71,7 +71,33 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 |---|---|---|---|
 | Produktvision erstellen (inkl. Pitchdeck-Format) | Colin | PM | Ende Sprint 1 |
 | ZHAW Spin-off & Finanzierung beim Dozenten anfragen | Umut | PM | KW 11 |
-| Beim Doze
+| Beim Dozenten anfragen, ob ZHAW im Projekt erwähnt werden darf | Colin | PM | KW 11 |
+| Technische Architekturdokumentation erstellen | Umut | Alle | Ende Sprint 1 |
+| Frontend Tech-Dokumentation | Tim | Frontend | Ende Sprint 1 |
+| Backend Tech-Dokumentation | Angelo | Backend | Ende Sprint 1 |
+| Spring Boot Backend aufsetzen & Datenbankanbindung (JPA/Hibernate + Flyway) | Colin | Backend | Ende Sprint 1 |
+| Architecture-Dokumentation gegenlesen / cross-referenzieren | Robin | Backend | Ende Sprint 1 |
+| Wireframes hochladen (Figma / Repository) | Myriam | Frontend | Ende Sprint 1 |
+| GitHub Actions CI/CD Pipeline erstellen (Checks + Deployment-Vorbereitung) | Denis | Infra | Ende Sprint 1 |
+| Pitchdeck ZürImpact vorbereiten & .org Domain kaufen | Denis | PM | Ende Sprint 1 |
+| Kubernetes-Infrastruktur (ZHAW) finalisieren & Cluster-Setup abschliessen | Alex | Infra | Ende Sprint 1 |
+| Zwei GitHub Repositories anlegen (App-Repo + Infra-Repo) & Zugriffsrechte vergeben | Simon / Alex | Infra | KW 11 |
+| Jira-Projekt einrichten: Backlog anlegen, erste User-Stories erfassen | Simon | PM | KW 11 |
+| Projekteintrag erstellen mit Links auf Tooling & Dokumentation | Simon | PM | KW 11 |
+
+
+
+## Notizen & offene Punkte
+
+> Product-Backlog und User-Stories werden parallel zur Produktvision aufgebaut. Ziel: Am Ende von Sprint 1 liegt eine vollständige Produktvision vor, die direkt als Basis für die Projektdokumentation und als Pitchdeck dienen kann. Testing-Konzept (Unit-, Integration-, UI-Tests) wird im Laufe des Sprints umgesetzt und in der Sprint Review demonstriert.
+
+
+
+## Nächste Schritte
+
+- Nächstes Sprint Meeting: noch zu definieren
+- Sprint Review / Sprint 1 Abschluss: Ende Sprint 1
+- Alle Action Items gemäss obiger Tabelle bis Ende Sprint 1
 
 <html>
 <body>
