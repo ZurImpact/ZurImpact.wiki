@@ -44,5 +44,70 @@ GET | /api/v1/partners | Partnerliste
 <pre><code class="language-bash">make backend
 </code></pre>
 <p>API erreichbar unter <code>http://localhost:8080</code></p></body></html><!--EndFragment-->
+<section>
+  <h2>User Management: Early Phase Strategy</h2>
+  <p>
+    In this development phase, we have transitioned from in-memory user maps to a 
+    <strong>Database-Driven Authentication</strong> system. To facilitate testing without 
+    a registration UI, we use "Seeded Users" managed via Flyway migrations.
+  </p>
+
+  <div style="background-color: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; margin-bottom: 20px;">
+    <h3>Key Credentials</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background-color: #ffffff; border-bottom: 2px solid #d0d7de;">
+          <th style="text-align: left; padding: 8px;">Role</th>
+          <th style="text-align: left; padding: 8px;">Permissions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #d0d7de;">
+          <td style="padding: 8px;"><strong>Admin</strong></td>
+          <td>ROLE_USER, ROLE_ADMIN</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #d0d7de;">
+          <td style="padding: 8px;"><strong>User</strong></td>
+          <td>ROLE_USER</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #d0d7de;">
+          <td style="padding: 8px;"><strong>Partner</strong></td>
+          <td>ROLE_PARTNER</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Technical Implementation</h3>
+  <ul>
+    <li>
+      <strong>Database Seeding:</strong> Users are injected via <code>V8__add_roles_to_users.sql</code>. 
+      Roles are stored as comma-separated strings (e.g., <code>"ROLE_USER,ROLE_ADMIN"</code>).
+    </li>
+    <li>
+      <strong>DAO Layer:</strong> The <code>UserDao</code> uses a custom <code>RowMapper</code> to 
+      split the database string into a Java <code>Set&lt;Role&gt;</code> for the application logic.
+    </li>
+    <li>
+      <strong>Security:</strong> The <code>AuthService</code> performs real BCrypt password 
+      matching against the database records.
+    </li>
+    <li>
+      <strong>DTO Strategy:</strong> All API responses use <code>UserDto</code> via <code>UserMapper</code> 
+      to ensure the <code>passwordHash</code> is never leaked to the frontend.
+    </li>
+  </ul>
+
+  <hr />
+
+  <h3>Data Flow</h3>
+  <pre style="background-color: #f6f8fa; padding: 10px; border-radius: 5px; overflow-x: auto;">
+Login Request (JSON) 
+  → LoginController 
+    → AuthService (Database Lookup via UserDao)
+      → UserMapper (Entity to DTO)
+        → LoginResponse (JSON + Secure HTTP-Only Cookie)
+  </pre>
+</section>
 </body>
 </html>
