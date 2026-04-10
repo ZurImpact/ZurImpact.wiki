@@ -99,6 +99,100 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 - Sprint Review / Sprint 1 Abschluss: Ende Sprint 1
 - Alle Action Items gemäss obiger Tabelle bis Ende Sprint 1
 
+# Sprint Review & Planning – ZürImpact
+ 
+**Sprint:** Sprint 2 → Sprint 3
+**Datum:** 08. April 2026
+**Zeit:** 17:30 – 19:00
+**Ort:** O5.10
+**Moderator:** Simon
+**Teilnehmende:** Umut, Colin, Denis, Maryiam, Robin, Angelo, Tim
+ 
+---
+ 
+## TEIL 1 – Sprint 2 Review
+ 
+### 1. Sprint Goal
+ 
+Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende Sprint 2 fertigzustellen und eine funktionsfähige Demo-Version bereitzustellen.
+ 
+### 2. Demo – Fertiggestellte Features
+ 
+- **GPS-basierter Task-Abschluss:** Nutzer können sich physisch durch die Stadt bewegen. Tasks werden anhand des GPS-Standorts erkannt und können so abgeschlossen werden.
+ 
+### 3. Nicht fertiggestellte Items
+ 
+| Story / Ticket | Grund | Nächster Sprint? |
+|---|---|---|
+| Task Frontend & Backend – Documentation | Ongoing Task – alle anderen Items waren abgeschlossen | Ja – weiterführend |
+ 
+### 4. Retrospektive & Beschlüsse
+ 
+**Frontend / Backend Abstimmung**
+- Problem: Absprache zwischen FE und BE bezüglich Endpunkten war unzureichend.
+- Beschluss: Bei jeder Diskussion zu neuen Features müssen die betroffenen API-Endpunkte explizit besprochen werden.
+  - → *"When we discuss new features, we always clarify the endpoints."*
+ 
+**Feiertage & Ferienplanung**
+- Problem: Aufgrund der Osterfeiertage wurden einige Tasks verspätet abgegeben.
+- Beschluss: Zukünftig wird bei der Sprint-Planung ein expliziter Puffer für Feiertage und Ferien eingerechnet.
+ 
+**Pull Requests**
+- Problem: Mehrere Pull Requests waren zum Meeting-Zeitpunkt noch offen – wurden direkt im Meeting abgearbeitet.
+- Beschluss: Je 1 dedizierter Approver für FE und BE wird definiert.
+- Beschluss: Nach jedem PR wird der Link direkt in der jeweiligen Jira-Story hinterlegt.
+ 
+**Jira – Task-Pflege**
+- Problem: Einige Tasks in Jira waren nicht auf dem aktuellen Stand.
+- Beschluss: Tasks müssen zeitnah aktualisiert werden. Kommentare und Story-Format werden in einer Jira-Strategie dokumentiert.
+ 
+### 5. Meeting-Struktur (ab sofort)
+ 
+| Tag | Format |
+|---|---|
+| Montag | Hybrid – Teams oder physisch vor Ort |
+| Freitag | Physisch vor Ort |
+ 
+---
+ 
+## TEIL 2 – Sprint 3 Planning
+ 
+### 6. Sprint Goal
+ 
+> **Point System implementieren & Security Hardening** – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
+ 
+### 7. Sprint Backlog
+ 
+| Thema | Beschreibung | Verantwortlich |
+|---|---|---|
+| Security Hardening | Sicherheitsmassnahmen in der gesamten Applikation implementieren | Team |
+| Refactoring | Code-Qualität verbessern, Duplikate entfernen | Team |
+| Controller Splitting | Controllers aufteilen – Subactions sollen nicht mehr im Haupt-Controller verarbeitet werden | Team |
+| Point System | Punktesystem für Nutzer implementieren | Team |
+| PostgreSQL Version Check | Sicherstellen, dass PostgreSQL Version 21 verwendet wird | Colin |
+ 
+### 8. Offene Punkte & Entscheidungen
+ 
+| # | Thema | Verantwortlich | Deadline |
+|---|---|---|---|
+| 1 | GitHub ZHAW Repos löschen (public auf github.com – Verwechslungsgefahr) | Simon | ASAP |
+| 2 | Jira-Strategie dokumentieren: Kommentare & Story-Format definieren | Simon | Sprint 3 Start |
+| 3 | Pull Request Approver festlegen (1× FE, 1× BE) | Team | Sprint 3 Start |
+| 4 | PostgreSQL Version auf 21 prüfen und sicherstellen | Colin | Sprint 3 |
+ 
+### 9. Nächste Schritte
+ 
+- [ ] GitHub ZHAW Repos löschen → Simon
+- [ ] Jira Tasks auf aktuellen Stand bringen → Alle
+- [ ] PR-Approver festlegen (FE & BE) → Team
+- [ ] Jira-Strategie für Kommentare / Story-Format erstellen → Simon
+- [ ] PostgreSQL Version Check Story anlegen & umsetzen → Colin
+- [ ] Endpoint-Klärung bei Feature-Diskussionen ab sofort etablieren → Alle
+ 
+---
+ 
+*Protokoll erstellt von Simon | 10.04.2026*
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Sprint Meeting – TT.MM.JJJJ</h1>
