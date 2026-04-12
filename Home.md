@@ -22,7 +22,7 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 
 **Frontend:** React 19 (TypeScript) · Tailwind CSS · React Router · i18next
 
-**Backend:** Java 24 · Spring Boot · PostgreSQL 18 · Redis (optional)
+**Backend:** Java 21 · Spring Boot · PostgreSQL 18 · Redis (optional)
 
 **External:** Firebase Authentication · Google Maps API · SendGrid
 
