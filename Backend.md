@@ -43,8 +43,20 @@ GET | /api/v1/partners | Partnerliste
 
 
 <h2>Lokaler Start</h2>
-<pre><code class="language-bash">cd backend
-./mvnw spring-boot:run
+<pre><code class="language-bash">
+DB
+------
+rename .env.example to .env
+fill in password for DB
+build and run docker container
+------
+Backend
+------
+Configure Tomcat:
+use war exploded
+VM options same as in .env file
+mvn clean install
+start tomcat
 </code></pre>
 <p>Oder via Root-Makefile:</p>
 <pre><code class="language-bash">make backend
