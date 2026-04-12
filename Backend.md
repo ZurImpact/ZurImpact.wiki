@@ -8,19 +8,25 @@
 <li><strong>Firebase Admin SDK</strong> für Token-Validierung</li>
 </ul>
 <h2>Ordnerstruktur</h2>
-<pre><code>backend/
+<pre><code>
+backend/
 ├── src/main/java/
-│   └── ch/zurimpact/
-│       ├── config/          # Spring Config, Security, Firebase Setup
+│   └── com/zhaw/backend/
+│       ├── config/          # Konfiguration (z. B. Persistence/Security)
 │       ├── controller/      # REST Controller (Endpoints)
+│       ├── enums/           # Domänen-Enums
+│       ├── mappers/         # Mapping (z. B. Entity ↔ DTO)
+│       ├── model/           # Entities/Domain-Modelle
+│       ├── security/        # Auth/Security-Setup
 │       ├── service/         # Business-Logik
-│       ├── repository/      # JPA Repositories (Datenbankzugriff)
-│       ├── model/           # Entities (DB-Tabellen)
-│       ├── dto/             # Data Transfer Objects (Request/Response)
-│       └── exception/       # Custom Exceptions &amp; Error Handling
+│       └── validator/       # Validierung
 ├── src/main/resources/
-│   ├── application.yml      # Konfiguration (DB, Firebase, etc.)
-│   └── db/migration/        # Flyway/Liquibase Migrations
+│   ├── db/migration/        # Flyway Migrations
+│   ├── db.dummydata/        # Seed/Dummy-Data
+│   └── swagger-test-payloads.md
+├── src/test/java/
+│   ├── ch/zhaw/zurimpact/   # Tests (config/dao/service)
+│   └── com/zhaw/backend/    # Tests (controller/mappers/service/validator)
 └── pom.xml
 </code></pre>
 <h2>API-Struktur</h2>
