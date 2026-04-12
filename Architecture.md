@@ -8,7 +8,7 @@
                          │ REST / HTTPS
 ┌────────────────────────▼────────────────────────────┐
 │              Backend (Spring Boot)                  │
-│                  Java 24 · REST API                 │
+│                  Java 21 · REST API                 │
 ├─────────────┬──────────────────────┬────────────────┤
 │  PostgreSQL │        Redis         │  Firebase Auth │
 │  (primary)  │  (cache, optional)   │  (JWT verify)  │
