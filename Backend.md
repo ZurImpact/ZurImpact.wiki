@@ -120,11 +120,36 @@ start tomcat
 
   <h3>Data Flow</h3>
   <pre style="background-color: #f6f8fa; padding: 10px; border-radius: 5px; overflow-x: auto;">
-Login Request (JSON) 
-  → LoginController 
-    → AuthService (Database Lookup via UserDao)
-      → UserMapper (Entity to DTO)
-        → LoginResponse (JSON + Secure HTTP-Only Cookie)
+# Data Flow Through the Application
+
+This section describes how data typically flows through the backend.
+
+1) **Client → API**
+- A client (web or mobile) sends an HTTP request to a REST endpoint in the controller layer.
+
+2) **Controller → Service**
+- The controller validates inputs (or triggers validation) and delegates the request to the service layer.
+
+3) **Service → Domain & Persistence**
+- The service applies business rules, orchestrates operations, and calls the persistence layer as needed.
+- Entities are created/updated based on the domain model.
+
+4) **Persistence → Database**
+- Repositories (or DAO equivalents) read/write data in the database.
+
+5) **Database → Service → Controller**
+- Retrieved entities are returned to the service, optionally mapped into DTOs.
+- The controller prepares the HTTP response.
+
+6) **Controller → Client**
+- The response is serialized to JSON and returned to the client.
+
+## Cross‑Cutting Concerns
+
+- **Security**: Authentication/authorization checks may occur before or within controller/service execution.
+- **Validation**: Input and domain validation ensure data integrity.
+- **Mappers**: Convert between entities and API models where necessary.
+- **Migrations**: Schema changes are handled by migration scripts at startup/deployment.
   </pre>
 </section>
 </body>
