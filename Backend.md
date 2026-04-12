@@ -61,7 +61,7 @@ start tomcat
 <p>Oder via Root-Makefile:</p>
 <pre><code class="language-bash">make backend
 </code></pre>
-<p>API erreichbar unter <code>http://localhost:8080</code></p></body></html><!--EndFragment-->
+<p>API erreichbar unter <code>http://localhost:8080/backend_war_exploded/swagger-ui/index.html</code></p></body></html><!--EndFragment-->
 <section>
   <h2>User Management: Early Phase Strategy</h2>
   <p>
