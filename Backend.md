@@ -2,7 +2,7 @@
 <body>
 <h2>Tech Stack</h2>
 <ul>
-<li><strong>Java 24</strong> mit <strong>Spring Boot</strong></li>
+<li><strong>Java 21</strong> mit <strong>Spring Framework</strong></li>
 <li><strong>PostgreSQL 18</strong> als primäre Datenbank</li>
 <li><strong>Redis</strong> (optional, für Caching)</li>
 <li><strong>Firebase Admin SDK</strong> für Token-Validierung</li>
