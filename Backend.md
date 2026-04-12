@@ -34,13 +34,23 @@ backend/
 
 Methode | Pfad | Beschreibung
 -- | -- | --
-GET | /api/v1/actions | Alle verfügbaren Actions
-GET | /api/v1/actions/{id} | Action Detail
-POST | /api/v1/actions/{id}/checkin | GPS Check-in ausführen
-GET | /api/v1/users/me | Eigenes Profil & Credits
-GET | /api/v1/partners | Partnerliste
-[weitere ergänzen] |   |  
-
+GET | /api/actions | List actions with optional filters (text, points, tags, validUntil).
+GET | /api/actions/{id} | Get a single action by ID (includes subtasks).
+POST | /api/actions | Create a new action (optionally with subtasks).
+PUT | /api/actions/{id} | Update an existing action by ID.
+DELETE | /api/actions/{id} | Delete an action by ID.
+POST | /api/actions/startAction | Mark an action as started for a user.
+POST | /api/actions/completeAction |Mark an action as completed for a user.
+POST | /api/actions/cancelAction | Cancel an in‑progress action for a user.
+POST | /api/auth/login | Authenticate user and issue a session cookie.
+POST | /api/auth/logout | Invalidate session and clear auth cookie.
+GET | /api/settings | Return settings info for the authenticated user.
+PATCH | /api/settings/username | Request a username change for the authenticated user.
+POST | /api/subTasks/completeSubTask | Complete a subtask for a user.
+PUT | /api/subTasks/{id} | Update an existing subtask by ID.
+DELETE | /api/subTasks/{id} | Delete a subtask by ID.
+GET | /api/userActionHistory/getUserActions | Get a user’s action history (optionally filter by active).
+GET| /api/vouchers | List all vouchers.
 
 <h2>Lokaler Start</h2>
 <pre><code class="language-bash">
