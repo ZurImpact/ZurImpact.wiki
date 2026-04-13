@@ -11,6 +11,84 @@ CI Pipeline | GitHub Actions
 Container Registry | GitHub Container Registry (ghcr.io)
 Infrastructure Repo | [ZurImpact/Infrastructure](https://github.com/ZurImpact/Infrastructure)
 
+### App-Zugriffe & URLs
+Dienst | Umgebung | URL
+--- | --- | --- |
+ArgoCD UI | provided by zhaw | [argocd.pm4.init-lab.ch](https://argocd.pm4.init-lab.ch/)
+Zurimpact | staging | [zurimpact-staging.pm4.init-lab.ch](https://zurimpact-staging.pm4.init-lab.ch)
+Zurimpact | prod | [zurimpact.pm4.init-lab.ch](https://zurimpact.pm4.init-lab.ch)
+Zurimpact landing page | prod | [zurimpact-lp.pm4.init-lab.ch/](https://zurimpact-lp.pm4.init-lab.ch/)
+pgadmin  | staging/prod   |  [zi-pgadmin.pm4.init-lab.ch](https://zi-pgadmin.pm4.init-lab.ch)
+
+### K8s Setup
+Unsere Kubernetes-Infrastruktur folgt dem GitOps-Ansatz. Der gesamte Zustand der Infrastruktur ist im Repository versioniert und wird über ArgoCD auf die Namespaces `zi-staging` und `zi-prod` synchronisiert.
+
+#### Komponenten & Deployment-Strategien
+- ZürImpact App: Kustomize-basiertes Deployment mit `base` und umgebungsspezifischen `overlays`.
+- PostgreSQL (v16): Deployment via Helm-Chart mit angepassten Values-Dateien.
+- ZürImpact Landingpage: Plain YAML-Manifeste.
+- pgAdmin: Plain YAML für den Datenbank-Zugriff innerhalb der Cluster.
+
+#### GitOps mit ArgoCD
+Alle Änderungen müssen per Pull-Request ins Git-Repo eingesteuert werden. ArgoCD erkennt die Änderung automatisch.
+Die Applikationen im ArgoCD sind auf autosync. Änderungen welche direkt auf die K8s Manifest getätigt werden z.b. mit kubectl edit werden wieder überschrieben. 
+
+#### Security & Networking
+
+Sicherheit und Isolation sind zentrale Bestandteile unserer Cluster-Konfiguration.
+
+NetworkPolicies (Micro-Segmentation):
+
+Um den Datenverkehr abzusichern, verfolgen wir einen Zero-Trust-Ansatz:
+- Default Deny All: In jedem Namespace ist eine globale Policy aktiv, die standardmäßig jeglichen ein- und ausgehenden Traffic unterbindet.
+- Komponenten-Policies: Jede Komponente (z. B. backend, frontend) besitzt eine eigene NetworkPolicy, die explizit nur die benötigten Verbindungen erlaubt (z. B. Frontend darf mit Backend kommunizieren, Backend mit der Datenbank).
+- Um die Networkpolicies zu erstellen wurde der [Cilium Networkpolicy Editor](https://editor.networkpolicy.io/) verwendet.
+
+Pod Security Standards (PSS):
+
+Unsere Deployment-Manifeste sind so konfiguriert, dass sie die Security Best Practices erfüllen:
+
+- [Restricted Compliant](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted): Die Workloads erfüllen die Kriterien des "Restricted"-Profils der Kubernetes Pod Security Standards (z. B. kein Root-User, keine Privilege Escalation).
+- Obwohl dies von der ZHAW-Infrastruktur aktuell nicht strikt enforced wird, ist unsere Applikation technisch darauf vorbereitet, in hochgradig eingeschränkten Umgebungen zu laufen.
+
+#### Secret Management
+Da die ZHAW-Infrastruktur aktuell keine native GitOps-Lösung für verschlüsselte Secrets (wie z. B. Sealed Secrets) anbietet, erfolgt die Verwaltung wie folgt:
+
+- Manuelle Erstellung: Alle Secrets (DB-Passwörter, API-Keys etc.) werden manuell direkt im jeweiligen Namespace erstellt.
+- Referenzierung: In den GitOps-Manifesten (Kustomize/Helm) wird lediglich auf die Namen dieser manuell erstellten Secrets referenziert, sodass keine sensitiven Daten im Repository landen.
+
+#### Validierung & Code Quality (Pre-Commit)
+
+Um sicherzustellen, dass nur fehlerfreie und sichere Manifeste ins Repository gemerged werden, nutzen wir Git Pre-Commit Hooks. Folgende Validierungen werden via GitHub Actions bei jedem PR ausgeführt: 
+
+- yamllint: Prüft die generelle YAML-Syntax und Formatierung auf Fehler.
+- kubeconform: Validiert alle K8s-Manifeste gegen die offiziellen Kubernetes OpenAPI-Spezifikationen.
+- helm lint: Untersucht die Helm-Charts und Values-Files auf syntaktische Fehler und Best Practices.
+- checkov: Ein Static Code Analysis Tool (SCA), das unsere Infrastructure-as-Code auf Sicherheitslücken und Fehlkonfigurationen (Security Policies) scannt
+
+### Datenbank Zugriff (PostgreSQL)
+Der Zugriff auf die PostgreSQL-Instanzen (v16) kann auf zwei Arten erfolgen:
+
+**Über pgAdmin (Web-GUI)**
+
+Wir haben pgAdmin als Service im Cluster deployt. Dies ist der einfachste Weg für schnelle Abfragen oder Daten-Inspektionen, ohne lokale Tools installieren zu müssen.
+- Zugangsdaten für pgAdmin sind als Secret im staging Namespace hinterlegt.
+```bash
+k get secret -n zi-staging pgadmin-secret -o jsonpath='{.data.pgadmin-default-email}' | base64 --decode
+```
+```bash
+k get secret -n zi-staging pgadmin-secret -o jsonpath='{.data.pgadmin-default-password}' | base64 --decode
+```
+**Lokaler Zugriff via Port-Forward**
+
+Falls ein lokales Tool (z. B. DBeaver, DataGrip oder psql) benutzt werden möchte, ist dies via Port-forward möglich:
+```bash
+k port-forward -n zi-staging svc/postgres-zi-staging localport:5432
+```
+```bash
+k port-forward -n zi-prod svc/postgres-zi-prod localport:5432
+```
+
 ---
 
 ## CI Pipeline (`ci.yml`)
