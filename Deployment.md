@@ -14,6 +14,7 @@ Infrastructure Repo | [ZurImpact/Infrastructure](https://github.com/ZurImpact/In
 ### App-Zugriffe & URLs
 Dienst | Umgebung | URL
 --- | --- | --- |
+Rancher   | provided by zhaw | [pm4.init-lab.ch](https://pm4.init-lab.ch)
 ArgoCD UI | provided by zhaw | [argocd.pm4.init-lab.ch](https://argocd.pm4.init-lab.ch/)
 Zurimpact | staging | [zurimpact-staging.pm4.init-lab.ch](https://zurimpact-staging.pm4.init-lab.ch)
 Zurimpact | prod | [zurimpact.pm4.init-lab.ch](https://zurimpact.pm4.init-lab.ch)
