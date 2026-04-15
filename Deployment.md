@@ -267,17 +267,52 @@ Secret | Verwendung
 
 ## Lokale Entwicklung
 
-```bash
-make env-setup         # .env Datei erstellen
-make db-up             # PostgreSQL Container starten
-make up                # Gesamtes Stack (DB + Backend) starten
-make down              # Alle Container stoppen
-make logs              # Container-Logs anzeigen
-```
+### Voraussetzungen
 
-Frontend separat:
+Folgende Tools werden benötigt:
+
+* **Docker / Docker Desktop**: Inklusive Docker Account (kostenlos für den persönlichen Gebrauch).
+* **make**: Build-Tool zur Steuerung der Umgebung.
+* **Node.js / Yarn**: Falls du das Frontend nativ ohne Docker starten möchtest.
+
+### Initiales Setup
+
+Folge diesen Schritten, um die Umgebung zum ersten Mal vorzubereiten:
+
+1.  **Docker starten**: Stelle sicher, dass die Docker Engine läuft.
+2.  **Authentifizierung**: Logge dich in der Shell ein:
+    ```bash
+    docker login
+    ```
+3.  **Konfiguration**: Erstelle die Umgebungsvariablen.
+    ```bash
+    make env-setup
+    ```
+    > ⚠️ **Wichtig**: Öffne die erstellte `.env`-Datei und definiere die Passwörter. Für das lokale Setup müssen die Passwort-Values identisch sein.
+
+### Wichtige Makefile-Befehle
+
+Alle verfügbaren Optionen des Makefiles können via `make help` aufgerufen werden.
+
+| Befehl | Beschreibung |
+| :--- | :--- |
+| `make env-setup` | `.env`-Datei aus Vorlage erstellen |
+| `make db-up` | PostgreSQL Container starten |
+| `make backend-up` | PostgreSQL & Backend starten |
+| `make up` | **Gesamtes Stack** (DB + Backend + Frontend) starten |
+| `make down` | Alle Container stoppen |
+| `make logs` | Container-Logs anzeigen |
+
+### Frontend (Separat)
+
+Falls du das Frontend für die Entwicklung separat starten möchtest (z.B. für schnelleres Hot Reloading):
+
 ```bash
 cd frontend
-yarn dev               # Vite Dev Server (Port 5173)
-yarn dev:mock          # Dev Server + Mock Server parallel
+
+# Vite Dev Server starten (Standard-Port 5173)
+yarn dev
+
+# Dev Server + Mock Server parallel starten
+yarn dev:mock
 ```
