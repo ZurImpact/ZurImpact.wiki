@@ -75,10 +75,10 @@ Der Zugriff auf die PostgreSQL-Instanzen (v16) kann auf zwei Arten erfolgen:
 Wir haben pgAdmin als Service im Cluster deployt. Dies ist der einfachste Weg für schnelle Abfragen oder Daten-Inspektionen, ohne lokale Tools installieren zu müssen.
 - Zugangsdaten für pgAdmin sind als Secret im staging Namespace hinterlegt.
 ```bash
-k get secret -n zi-staging pgadmin-secret -o jsonpath='{.data.pgadmin-default-email}' | base64 --decode
+k get secret -n zi-prod pgadmin-secret -o jsonpath='{.data.pgadmin-default-email}' | base64 --decode
 ```
 ```bash
-k get secret -n zi-staging pgadmin-secret -o jsonpath='{.data.pgadmin-default-password}' | base64 --decode
+k get secret -n zi-prod pgadmin-secret -o jsonpath='{.data.pgadmin-default-password}' | base64 --decode
 ```
 **Lokaler Zugriff via Port-Forward**
 
