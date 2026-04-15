@@ -300,13 +300,13 @@ Alle verfügbaren Optionen des Makefiles können via `make help` aufgerufen werd
 | `make env-setup` | `.env`-Datei aus Vorlage erstellen |
 | `make db-up` | PostgreSQL Container starten |
 | `make backend-up` | PostgreSQL & Backend starten |
-| `make up` | **Gesamtes Stack** (DB + Backend + Frontend) starten |
+| `make up` | **Ganzer Stack** (DB + Backend + Frontend) starten |
 | `make down` | Alle Container stoppen |
 | `make logs` | Container-Logs anzeigen |
 
 ### Frontend (Separat)
 
-Falls du das Frontend für die Entwicklung separat starten möchtest (z.B. für schnelleres Hot Reloading):
+Falls du das Frontend für die Entwicklung separat starten möchtest:
 
 ```bash
 cd frontend
