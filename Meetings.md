@@ -236,3 +236,42 @@ Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähige
 | Protokollführer | TODO |
 | Teilnehmer | TODO |
  
+---
+
+## Sprint 4 Kickoff – TODO
+
+| | |
+|---|---|
+| Datum | 17.04.2026 |
+| Zeit | 10:00 |
+| Ort / Link | ZHAW O5.05 |
+| Sprint | Sprint 4 (Kickoff) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+Voucher Redemption, User Management und Action-Erstellung implementieren, Bugfixes durchführen sowie das Non-Tech Produkt (Promotionsvideo) starten.
+
+**Non-Tech Produkt**
+
+Verantwortlich: Colin, Robin & Simon
+Promotionsvideo gemäss definiertem Konzept (siehe Non-Tech Produkt Seite).
+
+**Sprint Backlog**
+
+| Story | Bereich | Beschreibung | Verantwortlich |
+|---|---|---|---|
+| Voucher Redemption | FE / BE | Einlösung von Vouchers durch Nutzer implementieren |
+| Creation of Actions | Frontend | Erstellen neuer Actions über das Frontend ermöglichen |
+| Mocked GPS Tests / Data | Frontend | Debugging-Boxen für simulierte GPS-Daten zum Testen einbauen |
+| User Management | Backend | Benutzerverwaltung implementieren, Strukturänderung notwendig |
+| SonarQube | Infra | SonarQube für statische Code-Analyse aufsetzen |
+| Arc42 → Wiki | Doku | Arc42-Dokumentation ins GitHub Wiki migrieren |
+| Bug: Action Refresh | Backend | Actions sollen nach Refresh weiterhin als ongoing angezeigt werden |
+| Translation of Text in DB | Backend | Übersetzbare Texte in der Datenbank hinterlegen |
+
+**Jira Tasks / Stories**
+
+- Sprint 4 Backlog wurde gemeinsam definiert und Stories angelegt
+- Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
