@@ -260,7 +260,7 @@ Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blo
 
 *Verbesserungen & Beschlüsse:*
 - **ADR-Dokumentation** – Wer einen Punkt einbringt, dokumentiert auch die zugehörige ADR. Verantwortlich für die Einführung: Umut.
-- **Story-Updates vor Meetings** – Am Abend vor dem Meeting müssen alle Stories auf dem aktuellen Stand sein. Simon prüft dies.
+- **Story-Updates vor Meetings** – Am Abend vor dem Meeting müssen alle Stories auf dem aktuellen Stand sein. Simon prüft dies jeweils vor allen Meetings.
 - **PR-Verantwortliche pro Woche** – Es wird ein wöchentlich rotierender PR-Approver pro Team definiert. Nächste Woche: Robin (Backend), Myriam (Frontend). Koordination durch Simon.
 
 **Jira Tasks / Stories**
