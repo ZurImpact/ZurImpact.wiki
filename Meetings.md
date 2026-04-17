@@ -78,40 +78,41 @@
  
 ## Sprint 1 Review – TODO
  
-<!-- TODO: Datum, Zeit, Ort, Teilnehmer, Protokollführer ausfüllen -->
- 
 | | |
 |---|---|
-| Datum | TODO |
-| Zeit | TODO |
-| Ort / Link | TODO |
+| Datum | 20.03.2026 |
+| Zeit | 10:00 |
+| Ort / Link | ZHAW, Lagerstrasse 41 |
 | Sprint | Sprint 1 (Review) |
-| Protokollführer | TODO |
-| Teilnehmer | TODO |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
  
 ### Sprint Goal
  
-TODO
+Teamstruktur und Rollenverteilung aufbauen, die Projektplanung für die kommenden Sprints definieren, die technische Infrastruktur aufsetzen und das Grundfundament für das Projekt legen.
  
 ### Demo – Fertiggestellte Features
- 
-TODO
- 
+
+- Wireframes und UI-Design für die Webapplikation erstellt
+- Kubernetes-Hosting auf dem ZHAW-Cluster aufgeschaltet
+- GitHub Repositories (App-Repo + Infra-Repo) erstellt und Zugriffsrechte vergeben
+- Grundlegende Frontend- und Backend-Applikation aufgebaut
+- CI/CD Pipeline mit GitHub Actions in einer ersten Version aufgesetzt
+
 ### Nicht fertiggestellte Items
- 
-| Story / Ticket | Grund | Nächster Sprint? |
-|---|---|---|
-| TODO | TODO | TODO |
+
+CI/CD-Probleme in Kombination mit Einschränkungen der ZHAW-GitHub-Infrastruktur verhinderten ein funktionierendes Deployment auf Staging.
  
 ### Retrospektive & Beschlüsse
+
+- **GitHub-Wechsel** – Umzug von ZHAW GitHub auf öffentliches github.com, um Einschränkungen beim Deployment und bei der CI/CD-Pipeline zu eliminieren.
+- **CI/CD forcieren** – Staging-Umgebung muss priorisiert online gebracht werden, damit das Team kontinuierlich deployen und testen kann.
+- **MVP-Definition** – Klare Definition eines Minimum Viable Products, damit ein funktionsfähiges Grundprodukt als Ziel für den nächsten Sprint steht.
+- **Agile Planung** – Bisherige Meilensteinplanung verwerfen und auf agiles Arbeiten umstellen. Statt starrer Gesamtplanung werden einzelne, erreichbare Milestones pro Sprint angepeilt.
+- **Rollenklärung** – Rollen im Team werden nochmals explizit geklärt. Teammitglieder melden sich proaktiv, falls ihre Aufgaben nicht realistisch sind oder Unterstützung benötigt wird.
+- **Dokumentation** – Dokumentationen werden nicht mehr als Markdown-Dateien im Repository gespeichert, sondern neu im GitHub Wiki geführt.
  
-TODO
- 
-### Action Items
- 
-| Aufgabe | Verantwortlich | Bereich | Fällig |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
+
  
 ---
  
