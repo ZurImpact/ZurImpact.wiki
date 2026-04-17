@@ -238,7 +238,7 @@ Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähige
  
 ---
 
-## Sprint 4 Kickoff – TODO
+## Sprint 4 Kickoff
 
 | | |
 |---|---|
@@ -260,7 +260,7 @@ Promotionsvideo gemäss definiertem Konzept (siehe Non-Tech Produkt Seite).
 
 **Sprint Backlog**
 
-| Story | Bereich | Beschreibung | Verantwortlich |
+| Story | Bereich | Beschreibung |
 |---|---|---|---|
 | Voucher Redemption | FE / BE | Einlösung von Vouchers durch Nutzer implementieren |
 | Creation of Actions | Frontend | Erstellen neuer Actions über das Frontend ermöglichen |
