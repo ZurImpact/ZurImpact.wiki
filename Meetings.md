@@ -1,21 +1,16 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Meetings</h1>
-<p>Übersicht aller Projekt-Meetings. </p>
-<hr>
-<h2>Meeting-Typen</h2>
-
-Typ | Beschreibung
--- | --
-Sprint Meeting | Wöchentlicher Stand des aktuellen Sprints, Blocker, nächste Schritte
-Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-Anpassungen
-
-
-<hr>
-
-
-# Sprint 1 Kickoff Meeting – 06.03.2026
-
+# Meetings
+ 
+Übersicht aller Projekt-Meetings.
+ 
+| Typ | Beschreibung |
+|---|---|
+| Sprint Kickoff | Start eines neuen Sprints – Ziele, Backlog, Aufgabenverteilung |
+| Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Retro, Backlog-Anpassungen |
+ 
+---
+ 
+## Sprint 1 Kickoff Meeting – 06.03.2026
+ 
 | | |
 |---|---|
 | Datum | 06.03.2026 |
@@ -24,22 +19,18 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 | Sprint | Sprint 1 (Kickoff) |
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
-
-
-
-## Rollenverteilung
-
+ 
+### Rollenverteilung
+ 
 | Rolle | Lead | Mitglieder |
 |---|---|---|
 | Project Lead | Simon | – |
 | Frontend | Tim | Myriam, Denis |
 | Backend | Angelo | Robin, Umut, Colin |
 | Infrastructure | Alex | Denis |
-
-
-
-## Besprochene Themen
-
+ 
+### Besprochene Themen
+ 
 - Rollenverteilung & Teamorganisation festgelegt
 - Produktvision ZürImpact: Detaillierung der Projektidee, Hauptfeatures, Ziele und Risiken
 - Basisarchitektur und Technologie-Stack definiert (Frontend: React 19 + TypeScript + Tailwind; Backend: Java 24 + Spring Boot + JPA/Hibernate + PostgreSQL; Infra: ZHAW Kubernetes / ArgoCD)
@@ -51,22 +42,16 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 - Coding-Standards: werden in der technischen Architekturdokumentation festgehalten
 - Möglichkeit als ZHAW Spin-off aufzutreten und aus dem Startup-Topf finanziert zu werden
 - Domain-Beschaffung: .org Domain für ZürImpact
-
-
-
-## Beschlüsse & Entscheidungen
-
+### Beschlüsse & Entscheidungen
+ 
 - Produktvision wird von Colin erstellt und soll gleichzeitig als Pitchdeck für das Projekt dienen
 - Technische Architekturdokumentation übernimmt Umut, damit die Abgabefrist eingehalten werden kann
 - Infrastruktur läuft auf dem ZHAW Kubernetes-Cluster (kein externer Cloud-Provider nötig)
 - Datenbankverbindung über JPA/Hibernate mit Flyway für Migrations-Management
 - Anfrage an Dozenten (ZHAW Spin-off & Finanzierung): Umut und Colin teilen sich die Aufgabe
 - Jira als zentrales PM-Tool, GitHub Wiki / Confluence für Dokumentation
-
-
-
-## Action Items
-
+### Action Items
+ 
 | Aufgabe | Verantwortlich | Bereich | Fällig |
 |---|---|---|---|
 | Produktvision erstellen (inkl. Pitchdeck-Format) | Colin | PM | Ende Sprint 1 |
@@ -84,84 +69,128 @@ Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Backlog-
 | Zwei GitHub Repositories anlegen (App-Repo + Infra-Repo) & Zugriffsrechte vergeben | Simon / Alex | Infra | KW 11 |
 | Jira-Projekt einrichten: Backlog anlegen, erste User-Stories erfassen | Simon | PM | KW 11 |
 | Projekteintrag erstellen mit Links auf Tooling & Dokumentation | Simon | PM | KW 11 |
-
-
-
-## Notizen & offene Punkte
-
-> Product-Backlog und User-Stories werden parallel zur Produktvision aufgebaut. Ziel: Am Ende von Sprint 1 liegt eine vollständige Produktvision vor, die direkt als Basis für die Projektdokumentation und als Pitchdeck dienen kann. Testing-Konzept (Unit-, Integration-, UI-Tests) wird im Laufe des Sprints umgesetzt und in der Sprint Review demonstriert.
-
-
-
-## Nächste Schritte
-
-- Nächstes Sprint Meeting: noch zu definieren
-- Sprint Review / Sprint 1 Abschluss: Ende Sprint 1
-- Alle Action Items gemäss obiger Tabelle bis Ende Sprint 1
-
-# Sprint Review & Planning – ZürImpact
  
-**Sprint:** Sprint 2 → Sprint 3
-**Datum:** 08. April 2026
-**Zeit:** 17:30 – 19:00
-**Ort:** O5.10
-**Moderator:** Simon
-**Teilnehmende:** Umut, Colin, Denis, Maryiam, Robin, Angelo, Tim
+### Notizen & offene Punkte
+ 
+> Product-Backlog und User-Stories werden parallel zur Produktvision aufgebaut. Ziel: Am Ende von Sprint 1 liegt eine vollständige Produktvision vor, die direkt als Basis für die Projektdokumentation und als Pitchdeck dienen kann. Testing-Konzept (Unit-, Integration-, UI-Tests) wird im Laufe des Sprints umgesetzt und in der Sprint Review demonstriert.
  
 ---
  
-## TEIL 1 – Sprint 2 Review
+## Sprint 1 Review – TODO
  
-### 1. Sprint Goal
+<!-- TODO: Datum, Zeit, Ort, Teilnehmer, Protokollführer ausfüllen -->
  
-Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende Sprint 2 fertigzustellen und eine funktionsfähige Demo-Version bereitzustellen.
+| | |
+|---|---|
+| Datum | TODO |
+| Zeit | TODO |
+| Ort / Link | TODO |
+| Sprint | Sprint 1 (Review) |
+| Protokollführer | TODO |
+| Teilnehmer | TODO |
  
-### 2. Demo – Fertiggestellte Features
+### Sprint Goal
  
-- **GPS-basierter Task-Abschluss:** Nutzer können sich physisch durch die Stadt bewegen. Tasks werden anhand des GPS-Standorts erkannt und können so abgeschlossen werden.
+TODO
  
-### 3. Nicht fertiggestellte Items
+### Demo – Fertiggestellte Features
+ 
+TODO
+ 
+### Nicht fertiggestellte Items
+ 
+| Story / Ticket | Grund | Nächster Sprint? |
+|---|---|---|
+| TODO | TODO | TODO |
+ 
+### Retrospektive & Beschlüsse
+ 
+TODO
+ 
+### Action Items
+ 
+| Aufgabe | Verantwortlich | Bereich | Fällig |
+|---|---|---|---|
+| TODO | TODO | TODO | TODO |
+ 
+---
+ 
+## Sprint 2 Kickoff – TODO
+ 
+<!-- TODO: Datum, Zeit, Ort, Teilnehmer, Protokollführer ausfüllen -->
+ 
+| | |
+|---|---|
+| Datum | TODO |
+| Zeit | TODO |
+| Ort / Link | TODO |
+| Sprint | Sprint 2 (Kickoff) |
+| Protokollführer | TODO |
+| Teilnehmer | TODO |
+ 
+### Sprint Goal
+ 
+TODO
+ 
+### Sprint Backlog
+ 
+| Thema | Beschreibung | Verantwortlich |
+|---|---|---|
+| TODO | TODO | TODO |
+ 
+### Beschlüsse & Entscheidungen
+ 
+TODO
+ 
+### Action Items
+ 
+| Aufgabe | Verantwortlich | Bereich | Fällig |
+|---|---|---|---|
+| TODO | TODO | TODO | TODO |
+ 
+---
+ 
+## Sprint 2 Review & Sprint 3 Planning – 08.04.2026
+ 
+| | |
+|---|---|
+| Datum | 08.04.2026 |
+| Zeit | 17:30 – 19:00 |
+| Ort / Link | O5.10 |
+| Sprint | Sprint 2 → Sprint 3 |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+ 
+### Sprint 2 Review
+ 
+**Sprint Goal:** Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende Sprint 2 fertigzustellen und eine funktionsfähige Demo-Version bereitzustellen.
+ 
+**Demo – Fertiggestellte Features:**
+- GPS-basierter Task-Abschluss: Nutzer können sich physisch durch die Stadt bewegen. Tasks werden anhand des GPS-Standorts erkannt und können so abgeschlossen werden.
+**Nicht fertiggestellte Items:**
  
 | Story / Ticket | Grund | Nächster Sprint? |
 |---|---|---|
 | Task Frontend & Backend – Documentation | Ongoing Task – alle anderen Items waren abgeschlossen | Ja – weiterführend |
  
-### 4. Retrospektive & Beschlüsse
+**Retrospektive & Beschlüsse:**
  
-**Frontend / Backend Abstimmung**
-- Problem: Absprache zwischen FE und BE bezüglich Endpunkten war unzureichend.
-- Beschluss: Bei jeder Diskussion zu neuen Features müssen die betroffenen API-Endpunkte explizit besprochen werden.
-  - → *"When we discuss new features, we always clarify the endpoints."*
- 
-**Feiertage & Ferienplanung**
-- Problem: Aufgrund der Osterfeiertage wurden einige Tasks verspätet abgegeben.
-- Beschluss: Zukünftig wird bei der Sprint-Planung ein expliziter Puffer für Feiertage und Ferien eingerechnet.
- 
-**Pull Requests**
-- Problem: Mehrere Pull Requests waren zum Meeting-Zeitpunkt noch offen – wurden direkt im Meeting abgearbeitet.
-- Beschluss: Je 1 dedizierter Approver für FE und BE wird definiert.
-- Beschluss: Nach jedem PR wird der Link direkt in der jeweiligen Jira-Story hinterlegt.
- 
-**Jira – Task-Pflege**
-- Problem: Einige Tasks in Jira waren nicht auf dem aktuellen Stand.
-- Beschluss: Tasks müssen zeitnah aktualisiert werden. Kommentare und Story-Format werden in einer Jira-Strategie dokumentiert.
- 
-### 5. Meeting-Struktur (ab sofort)
+- **Frontend / Backend Abstimmung** – Problem: Absprache zwischen FE und BE bezüglich Endpunkten war unzureichend. Beschluss: Bei jeder Diskussion zu neuen Features müssen die betroffenen API-Endpunkte explizit besprochen werden.
+- **Feiertage & Ferienplanung** – Problem: Aufgrund der Osterfeiertage wurden einige Tasks verspätet abgegeben. Beschluss: Zukünftig wird bei der Sprint-Planung ein expliziter Puffer für Feiertage und Ferien eingerechnet.
+- **Pull Requests** – Problem: Mehrere Pull Requests waren zum Meeting-Zeitpunkt noch offen. Beschluss: Je 1 dedizierter Approver für FE und BE. Nach jedem PR wird der Link direkt in der jeweiligen Jira-Story hinterlegt.
+- **Jira – Task-Pflege** – Problem: Einige Tasks in Jira waren nicht auf dem aktuellen Stand. Beschluss: Tasks müssen zeitnah aktualisiert werden. Kommentare und Story-Format werden in einer Jira-Strategie dokumentiert.
+**Meeting-Struktur (ab sofort):**
  
 | Tag | Format |
 |---|---|
 | Montag | Hybrid – Teams oder physisch vor Ort |
 | Freitag | Physisch vor Ort |
  
----
+### Sprint 3 Planning
  
-## TEIL 2 – Sprint 3 Planning
+**Sprint Goal:** Point System implementieren & Security Hardening – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
  
-### 6. Sprint Goal
- 
-> **Point System implementieren & Security Hardening** – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
- 
-### 7. Sprint Backlog
+**Sprint Backlog:**
  
 | Thema | Beschreibung | Verantwortlich |
 |---|---|---|
@@ -171,7 +200,7 @@ Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende S
 | Point System | Punktesystem für Nutzer implementieren | Team |
 | PostgreSQL Version Check | Sicherstellen, dass PostgreSQL Version 21 verwendet wird | Colin |
  
-### 8. Offene Punkte & Entscheidungen
+**Offene Punkte & Entscheidungen:**
  
 | # | Thema | Verantwortlich | Deadline |
 |---|---|---|---|
@@ -180,53 +209,27 @@ Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende S
 | 3 | Pull Request Approver festlegen (1× FE, 1× BE) | Team | Sprint 3 Start |
 | 4 | PostgreSQL Version auf 21 prüfen und sicherstellen | Colin | Sprint 3 |
  
-### 9. Nächste Schritte
- 
-- [ ] GitHub ZHAW Repos löschen → Simon
-- [ ] Jira Tasks auf aktuellen Stand bringen → Alle
-- [ ] PR-Approver festlegen (FE & BE) → Team
-- [ ] Jira-Strategie für Kommentare / Story-Format erstellen → Simon
-- [ ] PostgreSQL Version Check Story anlegen & umsetzen → Colin
-- [ ] Endpoint-Klärung bei Feature-Diskussionen ab sofort etablieren → Alle
+**Nächste Schritte:**
+- GitHub ZHAW Repos löschen → Simon
+- Jira Tasks auf aktuellen Stand bringen → Alle
+- PR-Approver festlegen (FE & BE) → Team
+- Jira-Strategie für Kommentare / Story-Format erstellen → Simon
+- PostgreSQL Version Check Story anlegen & umsetzen → Colin
+- Endpoint-Klärung bei Feature-Diskussionen ab sofort etablieren → Alle
+*Protokoll erstellt von Simon | 10.04.2026*
  
 ---
  
-*Protokoll erstellt von Simon | 10.04.2026*
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Sprint Meeting – TT.MM.JJJJ</h1>
-
-  |  
--- | --
-Datum | TT.MM.JJJJ
-Zeit | HH:MM – HH:MM Uhr
-Ort / Link |  
-Sprint | Sprint #
-Protokollführer |  
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-
-
-
-
----------------------------------------
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Sprint Review – TT.MM.JJJJ</h1>
-
-  |  
--- | --
-Datum | TT.MM.JJJJ
-Zeit | HH:MM – HH:MM Uhr
-Ort / Link |  
-Sprint | Sprint #
-Protokollführer |  
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+## Sprint 3 Review – TODO
+ 
+<!-- TODO: Nach Sprint 3 Abschluss ausfüllen -->
+ 
+| | |
+|---|---|
+| Datum | TODO |
+| Zeit | TODO |
+| Ort / Link | TODO |
+| Sprint | Sprint 3 (Review) |
+| Protokollführer | TODO |
+| Teilnehmer | TODO |
+ 
