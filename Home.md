@@ -24,7 +24,7 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 ---
 **📋 Projektmanagement – Jira**
 
-Das Projekt wird mit **Atlassian Jira** verwaltet. Sämtliche User-Stories, Tasks und Bugs werden als Jira-Tickets erfasst und über Sprint Boards organisiert. Eine Story gilt erst als abgeschlossen, wenn der zugehörige **Pull Request auf GitHub** in der Jira-Story verlinkt und gemergt wurde. Ohne PR-Link kann ein Ticket nicht geschlossen werden.
+Das Projekt wird mit Atlassian Jira verwaltet. Sämtliche User-Stories, Tasks und Bugs werden als Jira-Tickets erfasst und über Sprint Boards organisiert. Eine Story gilt erst als abgeschlossen, wenn der zugehörige **Pull Request auf GitHub** in der Jira-Story verlinkt und gemergt wurde. Ohne PR-Link kann ein Ticket nicht geschlossen werden.
 ---
 ## 🌿 Branching-Strategie
 ```
