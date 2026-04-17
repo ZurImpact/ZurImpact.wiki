@@ -229,7 +229,7 @@ Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähige
 |---|---|
 | Datum | 17.04.2026 |
 | Zeit | 10:30 |
-| Ort / Link | TODO |
+| Ort / Link | ZHAW O5.05 |
 | Sprint | Sprint 3 (Review & Retro) |
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
