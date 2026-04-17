@@ -20,7 +20,7 @@
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
  
-### Rollenverteilung
+**Rollenverteilung**
  
 | Rolle | Lead | Mitglieder |
 |---|---|---|
@@ -29,7 +29,7 @@
 | Backend | Angelo | Robin, Umut, Colin |
 | Infrastructure | Alex | Denis |
  
-### Besprochene Themen
+**Besprochene Themen**
  
 - Rollenverteilung & Teamorganisation festgelegt
 - Produktvision ZürImpact: Detaillierung der Projektidee, Hauptfeatures, Ziele und Risiken
@@ -42,7 +42,7 @@
 - Coding-Standards: werden in der technischen Architekturdokumentation festgehalten
 - Möglichkeit als ZHAW Spin-off aufzutreten und aus dem Startup-Topf finanziert zu werden
 - Domain-Beschaffung: .org Domain für ZürImpact
-### Beschlüsse & Entscheidungen
+**Beschlüsse & Entscheidungen**
  
 - Produktvision wird von Colin erstellt und soll gleichzeitig als Pitchdeck für das Projekt dienen
 - Technische Architekturdokumentation übernimmt Umut, damit die Abgabefrist eingehalten werden kann
@@ -50,7 +50,7 @@
 - Datenbankverbindung über JPA/Hibernate mit Flyway für Migrations-Management
 - Anfrage an Dozenten (ZHAW Spin-off & Finanzierung): Umut und Colin teilen sich die Aufgabe
 - Jira als zentrales PM-Tool, GitHub Wiki / Confluence für Dokumentation
-### Action Items
+**Action Items**
  
 | Aufgabe | Verantwortlich | Bereich | Fällig |
 |---|---|---|---|
@@ -70,13 +70,18 @@
 | Jira-Projekt einrichten: Backlog anlegen, erste User-Stories erfassen | Simon | PM | KW 11 |
 | Projekteintrag erstellen mit Links auf Tooling & Dokumentation | Simon | PM | KW 11 |
  
-### Notizen & offene Punkte
+**Jira Tasks / Stories**
+ 
+- Erste User-Stories und Features wurden im Backlog erfasst
+- Jira-Projekt wurde eingerichtet und Sprint 1 Board konfiguriert
+- Offene Fragen zur Story-Struktur und Akzeptanzkriterien wurden im Meeting geklärt
+**Notizen & offene Punkte**
  
 > Product-Backlog und User-Stories werden parallel zur Produktvision aufgebaut. Ziel: Am Ende von Sprint 1 liegt eine vollständige Produktvision vor, die direkt als Basis für die Projektdokumentation und als Pitchdeck dienen kann. Testing-Konzept (Unit-, Integration-, UI-Tests) wird im Laufe des Sprints umgesetzt und in der Sprint Review demonstriert.
  
 ---
  
-## Sprint 1 Review
+## Sprint 1 Review – 20.03.2026
  
 | | |
 |---|---|
@@ -87,56 +92,59 @@
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
  
-### Sprint Goal
+**Sprint Goal**
  
 Teamstruktur und Rollenverteilung aufbauen, die Projektplanung für die kommenden Sprints definieren, die technische Infrastruktur aufsetzen und das Grundfundament für das Projekt legen.
  
-### Demo – Fertiggestellte Features
-
+**Demo – Fertiggestellte Features**
+ 
 - Wireframes und UI-Design für die Webapplikation erstellt
 - Kubernetes-Hosting auf dem ZHAW-Cluster aufgeschaltet
 - GitHub Repositories (App-Repo + Infra-Repo) erstellt und Zugriffsrechte vergeben
 - Grundlegende Frontend- und Backend-Applikation aufgebaut
 - CI/CD Pipeline mit GitHub Actions in einer ersten Version aufgesetzt
-
-### Nicht fertiggestellte Items
-
+**Nicht fertiggestellte Items**
+ 
 CI/CD-Probleme in Kombination mit Einschränkungen der ZHAW-GitHub-Infrastruktur verhinderten ein funktionierendes Deployment auf Staging.
  
-### Retrospektive & Beschlüsse
-
+**Retrospektive & Beschlüsse**
+ 
 - **GitHub-Wechsel** – Umzug von ZHAW GitHub auf öffentliches github.com, um Einschränkungen beim Deployment und bei der CI/CD-Pipeline zu eliminieren.
 - **CI/CD forcieren** – Staging-Umgebung muss priorisiert online gebracht werden, damit das Team kontinuierlich deployen und testen kann.
 - **MVP-Definition** – Klare Definition eines Minimum Viable Products, damit ein funktionsfähiges Grundprodukt als Ziel für den nächsten Sprint steht.
 - **Agile Planung** – Bisherige Meilensteinplanung verwerfen und auf agiles Arbeiten umstellen. Statt starrer Gesamtplanung werden einzelne, erreichbare Milestones pro Sprint angepeilt.
 - **Rollenklärung** – Rollen im Team werden nochmals explizit geklärt. Teammitglieder melden sich proaktiv, falls ihre Aufgaben nicht realistisch sind oder Unterstützung benötigt wird.
 - **Dokumentation** – Dokumentationen werden nicht mehr als Markdown-Dateien im Repository gespeichert, sondern neu im GitHub Wiki geführt.
-  
+**Jira Tasks / Stories**
+ 
+- Offene Tasks und Stories aus Sprint 1 wurden reviewt und der aktuelle Stand besprochen
+- Offene Fragen zu laufenden Stories wurden im Meeting geklärt
 ---
  
-## Sprint 2 Kickoff
- 
+## Sprint 2 Kickoff – 20.03.2026
  
 | | |
 |---|---|
 | Datum | 20.03.2026 |
 | Zeit | 11:00 |
 | Ort / Link | ZHAW, Lagerstrasse 41 |
-| Sprint | Sprint 2 Kickoff |
+| Sprint | Sprint 2 (Kickoff) |
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
  
-### Sprint Goal
-
-Das MVP definieren und umsetzen, die Webapplikation soll als funktionsfähiges Grundprodukt auf der Staging-Umgebung verfügbar sein. Dazu wird zuerst der genaue Scope des MVPs festgelegt und anschliessend die Umsetzung der definierten Kernfeatures durchgeführt.
+**Sprint Goal**
  
-### Beschlüsse & Entscheidungen
-
+Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähiges Grundprodukt auf der Staging-Umgebung verfügbar sein. Dazu wird zuerst der genaue Scope des MVPs festgelegt und anschliessend die Umsetzung der definierten Kernfeatures durchgeführt.
+ 
+**Beschlüsse & Entscheidungen**
+ 
 - **Kernfeature GPS-Karte** – Als zentrale Funktion des MVPs wird eine kartenbasierte GPS-Funktion definiert. Nutzer werden anhand ihres GPS-Standorts lokalisiert.
 - **GPS-Validierung** – Aufgaben werden durch GPS-basierte Standortprüfung validiert. Sobald alle erforderlichen Punkte besucht wurden, erhält der Nutzer eine Bestätigung über den erfolgreichen Abschluss der Aufgabe.
 - **Dashboard-Übersicht** – Im Dashboard wird eine Übersicht aller verfügbaren Aufgaben angezeigt, damit Nutzer sehen können, welche weiteren Aufgaben noch erledigt werden können.
+**Jira Tasks / Stories**
  
- 
+- Sprint 2 Backlog wurde gemeinsam definiert und Stories für die MVP-Umsetzung angelegt
+- Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
 ---
  
 ## Sprint 2 Review & Sprint 3 Planning – 08.04.2026
@@ -150,7 +158,7 @@ Das MVP definieren und umsetzen, die Webapplikation soll als funktionsfähiges G
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
  
-### Sprint 2 Review
+**Sprint 2 Review**
  
 **Sprint Goal:** Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende Sprint 2 fertigzustellen und eine funktionsfähige Demo-Version bereitzustellen.
  
@@ -175,7 +183,7 @@ Das MVP definieren und umsetzen, die Webapplikation soll als funktionsfähiges G
 | Montag | Hybrid – Teams oder physisch vor Ort |
 | Freitag | Physisch vor Ort |
  
-### Sprint 3 Planning
+**Sprint 3 Planning**
  
 **Sprint Goal:** Point System implementieren & Security Hardening – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
  
@@ -198,6 +206,12 @@ Das MVP definieren und umsetzen, die Webapplikation soll als funktionsfähiges G
 | 3 | Pull Request Approver festlegen (1× FE, 1× BE) | Team | Sprint 3 Start |
 | 4 | PostgreSQL Version auf 21 prüfen und sicherstellen | Colin | Sprint 3 |
  
+**Jira Tasks / Stories**
+ 
+- Offene Tasks aus Sprint 2 wurden reviewt, offene Pull Requests direkt im Meeting abgearbeitet
+- Sprint 3 Backlog wurde gemeinsam geplant und Stories angelegt
+- Beschluss: Jira-Tasks müssen zeitnah aktualisiert werden, Kommentar- und Story-Format wird in einer Jira-Strategie dokumentiert
+- Offene Fragen zu Task-Zuständigkeiten und Story-Umfang wurden im Meeting geklärt
 **Nächste Schritte:**
 - GitHub ZHAW Repos löschen → Simon
 - Jira Tasks auf aktuellen Stand bringen → Alle
