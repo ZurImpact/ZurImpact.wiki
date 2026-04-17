@@ -223,18 +223,53 @@ Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähige
  
 ---
  
-## Sprint 3 Review – TODO
- 
-<!-- TODO: Nach Sprint 3 Abschluss ausfüllen -->
- 
+## Sprint 3 Review & Retro – 17.04.2026
+
 | | |
 |---|---|
-| Datum | TODO |
-| Zeit | TODO |
+| Datum | 17.04.2026 |
+| Zeit | 10:30 |
 | Ort / Link | TODO |
-| Sprint | Sprint 3 (Review) |
-| Protokollführer | TODO |
-| Teilnehmer | TODO |
+| Sprint | Sprint 3 (Review & Retro) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+Point System implementieren & Security Hardening – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
+
+**Demo – Fertiggestellte Features**
+
+- Punktesystem implementiert: Beim Abschliessen einer Aufgabe werden die Punkte dem Nutzer korrekt gutgeschrieben
+- Security Hardening im Backend umgesetzt sowie zusätzliche Sicherheitsmassnahmen in der Infrastruktur implementiert
+- Refactoring der Codebasis durchgeführt
+
+**Nicht fertiggestellte Items**
+
+| Story / Ticket | Grund | Nächster Sprint? |
+|---|---|---|
+| Infrastruktur-Dokumentation | Muss noch näher geprüft und vervollständigt werden | Ja |
+| GPS Debugging (Frontend) | Debugging-Funktion für die Staging-Umgebung konnte nicht abgeschlossen werden | Ja – Sprint 4 |
+
+Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+
+**Retrospektive & Beschlüsse**
+
+*Was lief gut:*
+- Die Endpoints wurden in diesem Sprint klarer definiert, was Missverständnisse zwischen Frontend und Backend deutlich reduziert hat. Dieser Ansatz soll beibehalten werden.
+
+*Verbesserungen & Beschlüsse:*
+- **ADR-Dokumentation** – Wer einen Punkt einbringt, dokumentiert auch die zugehörige ADR. Verantwortlich für die Einführung: Umut.
+- **Story-Updates vor Meetings** – Am Abend vor dem Meeting müssen alle Stories auf dem aktuellen Stand sein. Simon prüft dies.
+- **PR-Verantwortliche pro Woche** – Es wird ein wöchentlich rotierender PR-Approver pro Team definiert. Nächste Woche: Robin (Backend), Myriam (Frontend). Koordination durch Simon.
+
+**Jira Tasks / Stories**
+
+- Offene Tasks und Stories aus Sprint 3 wurden reviewt und der aktuelle Stand besprochen
+- Nicht abgeschlossene Items wurden für Sprint 4 übernommen
+- Offene Fragen wurden im Meeting geklärt
+
+*Protokoll erstellt von Simon | 17.04.2026*
  
 ---
 
