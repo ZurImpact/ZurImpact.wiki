@@ -12,7 +12,6 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 | [[Deployment](https://github.com/ZurImpact/ZurImpact/wiki/Deployment)] | CI/CD Pipeline, Testing, Kubernetes, ArgoCD |
 | [[Meetings](https://github.com/ZurImpact/ZurImpact/wiki/Meetings)] | Sprint Kickoffs, Reviews & Protokolle |
 ---
----
 ## 🛠️ Tech Stack auf einen Blick
 
 | Bereich | Technologien |
@@ -23,8 +22,8 @@ ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credi
 | Infrastructure | ZHAW Kubernetes · Rancher · ArgoCD · GitHub Actions |
 | Projektmanagement | Atlassian Jira · GitHub Pull Requests |
 ---
----
-## 📋 Projektmanagement – Jira
+**📋 Projektmanagement – Jira**
+
 Das Projekt wird mit **Atlassian Jira** verwaltet. Sämtliche User-Stories, Tasks und Bugs werden als Jira-Tickets erfasst und über Sprint Boards organisiert. Eine Story gilt erst als abgeschlossen, wenn der zugehörige **Pull Request auf GitHub** in der Jira-Story verlinkt und gemergt wurde. Ohne PR-Link kann ein Ticket nicht geschlossen werden.
 ---
 ## 🌿 Branching-Strategie
