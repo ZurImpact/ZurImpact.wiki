@@ -1,5 +1,3 @@
----
-
 **🎬 Non-Tech Produkt – Promotionsvideo**
 
 **Die Idee hinter ZürImpact**
