@@ -76,7 +76,7 @@
  
 ---
  
-## Sprint 1 Review – TODO
+## Sprint 1 Review
  
 | | |
 |---|---|
@@ -111,43 +111,31 @@ CI/CD-Probleme in Kombination mit Einschränkungen der ZHAW-GitHub-Infrastruktur
 - **Agile Planung** – Bisherige Meilensteinplanung verwerfen und auf agiles Arbeiten umstellen. Statt starrer Gesamtplanung werden einzelne, erreichbare Milestones pro Sprint angepeilt.
 - **Rollenklärung** – Rollen im Team werden nochmals explizit geklärt. Teammitglieder melden sich proaktiv, falls ihre Aufgaben nicht realistisch sind oder Unterstützung benötigt wird.
 - **Dokumentation** – Dokumentationen werden nicht mehr als Markdown-Dateien im Repository gespeichert, sondern neu im GitHub Wiki geführt.
- 
-
- 
+  
 ---
  
-## Sprint 2 Kickoff – TODO
+## Sprint 2 Kickoff
  
-<!-- TODO: Datum, Zeit, Ort, Teilnehmer, Protokollführer ausfüllen -->
  
 | | |
 |---|---|
-| Datum | TODO |
-| Zeit | TODO |
-| Ort / Link | TODO |
-| Sprint | Sprint 2 (Kickoff) |
-| Protokollführer | TODO |
-| Teilnehmer | TODO |
+| Datum | 20.03.2026 |
+| Zeit | 11:00 |
+| Ort / Link | ZHAW, Lagerstrasse 41 |
+| Sprint | Sprint 2 Kickoff |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
  
 ### Sprint Goal
- 
-TODO
- 
-### Sprint Backlog
- 
-| Thema | Beschreibung | Verantwortlich |
-|---|---|---|
-| TODO | TODO | TODO |
+
+Das MVP definieren und umsetzen, die Webapplikation soll als funktionsfähiges Grundprodukt auf der Staging-Umgebung verfügbar sein. Dazu wird zuerst der genaue Scope des MVPs festgelegt und anschliessend die Umsetzung der definierten Kernfeatures durchgeführt.
  
 ### Beschlüsse & Entscheidungen
+
+- **Kernfeature GPS-Karte** – Als zentrale Funktion des MVPs wird eine kartenbasierte GPS-Funktion definiert. Nutzer werden anhand ihres GPS-Standorts lokalisiert.
+- **GPS-Validierung** – Aufgaben werden durch GPS-basierte Standortprüfung validiert. Sobald alle erforderlichen Punkte besucht wurden, erhält der Nutzer eine Bestätigung über den erfolgreichen Abschluss der Aufgabe.
+- **Dashboard-Übersicht** – Im Dashboard wird eine Übersicht aller verfügbaren Aufgaben angezeigt, damit Nutzer sehen können, welche weiteren Aufgaben noch erledigt werden können.
  
-TODO
- 
-### Action Items
- 
-| Aufgabe | Verantwortlich | Bereich | Fällig |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
  
 ---
  
