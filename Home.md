@@ -1,7 +1,9 @@
 Welcome to the ZurImpact wiki!
+
 # ZürImpact – Wiki
----
+
 ZürImpact ist eine Web-Plattform, die nachhaltige Aktionen in Zürich mit Credits belohnt, welche bei lokalen Partner einlösbar sind.
+
 ---
 ## 📚 Inhaltsverzeichnis
 | Seite | Beschreibung |
