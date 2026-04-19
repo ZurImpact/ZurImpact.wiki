@@ -273,7 +273,7 @@ Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blo
  
 ---
 
-## Sprint 4 Kickoff
+## Sprint 4 Kickoff 17.04.2026
 
 | | |
 |---|---|
