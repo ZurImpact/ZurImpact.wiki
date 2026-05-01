@@ -131,6 +131,17 @@ graph TB
 - **Rationale:** Simplifies backend to a pure API; enables independent scaling of frontend and backend
 - **Consequences:** Requires CORS configuration; two deployment pipelines; better separation of concerns
 
+**ADR-004: Jackson @JsonTypeInfo for SubTask Polymorphism**
+- **Decision:** Retain Jackson `@JsonTypeInfo` / `@JsonSubTypes` on `SubTaskDto` for polymorphic deserialization; do not refactor to a flat DTO with optional fields
+- **Rationale:**
+  - Type safety at API boundary — missing or unknown `type` discriminator fails fast with a 400 rather than silently producing incomplete data
+  - Each subtype carries only its own fields and validation constraints; a flat DTO accumulates unrelated nullable fields for every future subtype
+  - Service-layer `instanceof` dispatch pairs naturally with actual subclasses
+- **Consequences:**
+  - Every new SubTask type requires a new entity class, a new DTO class, a new `@JsonSubTypes.Type` entry on `SubTaskDto`, and a new `instanceof` branch in `ActionServiceImpl`
+  - API consumers must include the `"type"` discriminator in each subTask payload
+  - Lombok `@SuperBuilder` must be used on both parent and subtype DTOs for builder inheritance to work correctly
+
 ---
 
 ## Quality Goals
