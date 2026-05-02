@@ -59,7 +59,8 @@ Da die ZHAW-Infrastruktur aktuell keine native GitOps-Lösung für verschlüssel
 - Manuelle Erstellung: Alle Secrets (DB-Passwörter, API-Keys etc.) werden manuell direkt im jeweiligen Namespace erstellt.
 - Referenzierung: In den GitOps-Manifesten (Kustomize/Helm) wird lediglich auf die Namen dieser manuell erstellten Secrets referenziert, sodass keine sensitiven Daten im Repository landen.
 
-#### Validierung & Code Quality (Pre-Commit)
+#### Validierung & Code Quality 
+##### Pre-Commit (nur für K8s manifests)
 
 Um sicherzustellen, dass nur fehlerfreie und sichere Manifeste ins Repository gemerged werden, nutzen wir Git Pre-Commit Hooks. Folgende Validierungen werden via GitHub Actions bei jedem PR ausgeführt: 
 
@@ -67,6 +68,32 @@ Um sicherzustellen, dass nur fehlerfreie und sichere Manifeste ins Repository ge
 - kubeconform: Validiert alle K8s-Manifeste gegen die offiziellen Kubernetes OpenAPI-Spezifikationen.
 - helm lint: Untersucht die Helm-Charts und Values-Files auf syntaktische Fehler und Best Practices.
 - checkov: Ein Static Code Analysis Tool (SCA), das unsere Infrastructure-as-Code auf Sicherheitslücken und Fehlkonfigurationen (Security Policies) scannt
+
+##### SonarQube (Für Frontend & Backend)
+Dashboards & Projekte:
+
+Wir haben in der bereitgestellten SonarQube-Instanz jeweils ein separates Projekt für das Frontend und das Backend aufgesetzt:
+
+* Frontend: [Dashboard](https://sonarqube.pm4.init-lab.ch/dashboard?id=z-rimpact-frontend) (Projekt-Key: `z-rimpact-frontend`)
+* Backend: [Dashboard](https://sonarqube.pm4.init-lab.ch/dashboard?id=z-rimpact) (Projekt-Key: `z-rimpact`)
+
+CI/CD Integration & Access:
+
+Für die Authentifizierung der GitHub Actions Pipelines sind in den Repository-Settings folgende Secrets hinterlegt:
+
+* `SONAR_HOST_URL`: Die URL der SonarQube-Instanz (Gilt für Frontend & Backend)
+* `SONAR_TOKEN`: Der Scan-Token für das Backend
+* `SONAR_TOKEN_FRONTEND`: Der Scan-Token für das Frontend
+
+Login:
+
+Die Credentials für die SonarQube Instanz sind in unserem Prod Namespace abgelegt. 
+```bash
+$ k get secret bamc-zi-student-credentials -n zi-prod -o jsonpath='{.data.username}' | base64 --decode
+```
+```bash
+$ k get secret bamc-zi-student-credentials -n zi-prod -o jsonpath='{.data.password}' | base64 --decode
+```
 
 ### Datenbank Zugriff (PostgreSQL)
 Der Zugriff auf die PostgreSQL-Instanzen (v16) kann auf zwei Arten erfolgen:
@@ -105,7 +132,7 @@ Push / PR auf main
        ├──► Backend Checks (parallel)
        │       ├── JDK 21 + Maven Setup
        │       ├── Build (mvn clean package)
-       │       ├── Tests mit JaCoCo Coverage
+       │       ├── Tests mit JaCoCo Coverage & SonarQube Scan
        │       └── Coverage-Report als PR-Kommentar
        │
        ├──► Frontend Checks (parallel)
@@ -113,6 +140,7 @@ Push / PR auf main
        │       ├── ESLint
        │       ├── Prettier Check
        │       ├── Vitest mit v8 Coverage
+       |       ├── SonarQube Scan
        │       ├── Coverage-Report als PR-Kommentar
        │       └── Production Build (tsc + vite)
        │
@@ -131,11 +159,20 @@ Artefakt | Beschreibung
 `backend-coverage-report` | JaCoCo HTML/XML Coverage
 `frontend-coverage-report` | Vitest v8 Coverage (HTML, LCOV, JSON)
 
-### Coverage in PRs
+### Code Quality, Coverage & SonarQube
+In unserer CI-Pipeline stellen wir die Code-Qualität durch automatisierte Tests, Coverage-Reports direkt im Pull Request und detaillierte SonarQube-Scans sicher.
 
-Bei Pull Requests werden Coverage-Reports automatisch als Kommentar gepostet:
+Converage in Pull Requests: 
+
+Bei Pull Requests werden die ermittelten Coverage-Werte automatisch als Kommentar in den PR gepostet:
 - **Backend:** JaCoCo via `madrapps/jacoco-report`
 - **Frontend:** Vitest via `davelosert/vitest-coverage-report-action`
+
+SonarQube Code Analyse:
+
+Zusätzlich wird der Code von SonarQube auf Bugs, Vulnerabilities und Code Smells geprüft. Damit SonarQube korrekte "Git Blame"-Daten für den neuen Code ermitteln kann, checken wir das Repository vollständig aus (`fetch-depth: 0`).
+- **Backend:** Der Scan ist direkt in den Maven-Build integriert und sendet den JaCoCo-Report mit (`mvn verify ... sonar:sonar`).
+- **Frontend:** Wir nutzen die offizielle GitHub Action `SonarSource/sonarqube-scan-action`, welche den lcov-Report einliest.
 
 ---
 
