@@ -20,6 +20,7 @@ Zurimpact | staging | [zurimpact-staging.pm4.init-lab.ch](https://zurimpact-stag
 Zurimpact | prod | [zurimpact.pm4.init-lab.ch](https://zurimpact.pm4.init-lab.ch)
 Zurimpact landing page | prod | [zurimpact-lp.pm4.init-lab.ch/](https://zurimpact-lp.pm4.init-lab.ch/)
 pgadmin  | staging/prod   |  [zi-pgadmin.pm4.init-lab.ch](https://zi-pgadmin.pm4.init-lab.ch)
+SonarQube | provided by zhaw | [sonarqube.pm4.init-lab.ch](https://sonarqube.pm4.init-lab.ch)
 
 ### K8s Setup
 Unsere Kubernetes-Infrastruktur folgt dem GitOps-Ansatz. Der gesamte Zustand der Infrastruktur ist im Repository versioniert und wird über ArgoCD auf die Namespaces `zi-staging` und `zi-prod` synchronisiert.
