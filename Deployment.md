@@ -35,6 +35,23 @@ Unsere Kubernetes-Infrastruktur folgt dem GitOps-Ansatz. Der gesamte Zustand der
 Alle Änderungen müssen per Pull-Request ins Git-Repo eingesteuert werden. ArgoCD erkennt die Änderung automatisch.
 Die Applikationen im ArgoCD sind auf autosync. Änderungen welche direkt auf die K8s Manifest getätigt werden z.b. mit kubectl edit werden wieder überschrieben. 
 
+Credentials fürs ArgoCD UI:
+
+```bash
+$ k get secret bamc-zi-student-credentials -n zi-prod -o jsonpath='{.data.username}' | base64 --decode
+```
+```bash
+$ k get secret bamc-zi-student-credentials -n zi-prod -o jsonpath='{.data.password}' | base64 --decode
+```
+
+ArgoCD Applications:
+* `pgadmin`: verwaltet die Pgadmin Instanz
+* `postgres-zi-staging`: staging Postgres Instanz
+* `postgres-zi-prod`: Prod Postgres Instanz
+* `zurimpact-staging`: Staging Application für Zürimpact
+* `zurimpact-prod`: Prod Application für Zürimpact
+* `zurimpact-lp`: Landingpage für Zürimpact
+
 #### Security & Networking
 
 Sicherheit und Isolation sind zentrale Bestandteile unserer Cluster-Konfiguration.
@@ -117,6 +134,15 @@ k port-forward -n zi-staging svc/postgres-zi-staging localport:5432
 ```bash
 k port-forward -n zi-prod svc/postgres-zi-prod localport:5432
 ```
+Login-Daten abrufen
+```bash
+k get secret -n zi-staging postgres-user-secret -o jsonpath='{.data.POSTGRES_USER}' | base64 --decode
+k get secret -n zi-staging postgres-user-secret -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 --decode
+```
+```bash
+k get secret -n zi-prod postgres-user-secret -o jsonpath='{.data.POSTGRES_USER}' | base64 --decode
+k get secret -n zi-prod postgres-user-secret -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 --decode
+```
 
 ---
 
@@ -183,19 +209,22 @@ Die CD Pipeline wird bei **Pushes auf `main`** und **Release Tags (`v*`)** ausge
 ### Ablauf
 
 ```
-Push auf main                          Release Tag (v1.2.0)
+Push auf main                           Release Tag (v1.2.0)
        │                                      │
        ▼                                      ▼
-  Build & Push Docker Images             Build & Push Docker Images
-  Tag: dev-<sha7>                        Tag: v1.2.0
-  Tag: dev-latest                        Tag: prod-latest
+ Build & Push Docker Images             Build & Push Docker Images
+ Tag: dev-<sha7>                        Tag: v1.2.0
+ Tag: dev-latest                        Tag: prod-latest
        │                                      │
        ▼                                      ▼
-  PR in Infrastructure Repo              Manuelles Update des
-  erstellen & auto-mergen                Prod-Overlays nötig
-       │
-       ▼
-  ArgoCD sync → Staging
+ PR in Infrastructure Repo              PR in Infrastructure Repo
+ erstellen & auto-mergen                erstellen
+       │                                      │
+       ▼                                      ▼
+ ArgoCD sync → Staging                  Manuelles Approval
+                                              │
+                                              ▼
+                                        ArgoCD sync → Prod
 ```
 
 ### Docker Images
@@ -221,7 +250,8 @@ Bei jedem Push auf `main`:
 Production Deployments werden **ausschliesslich** über Release Tags ausgelöst:
 1. Tag erstellen: `git tag v1.2.0 && git push origin v1.2.0`
 2. CD Pipeline baut und pusht Images mit dem Tag `v1.2.0` und `prod-latest`
-3. Production-Overlay im Infrastructure Repo manuell aktualisieren
+3. PR im Infrastructure Repo muss manuell approved & gemergt werden
+4. ArgoCD erkennt die Änderung und synchronisiert das Prod-Environment
 
 ---
 
