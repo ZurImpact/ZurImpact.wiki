@@ -4,7 +4,77 @@ ZürImpact is a web-based platform that rewards sustainable actions in Zürich w
 
 ---
 
-## System Context
+## 1. Introduction and Goals
+
+### Requirements Overview
+
+**Functional Requirements:**
+- User registration/authentication (tourists & residents)
+- Action tracking system (QR codes, GPS verification)
+- Credit earning and balance management
+- Partner offers browsing and redemption
+- Admin panel for managing actions, partners, users
+- Multi-language support (DE/EN minimum)
+
+**Quality Requirements:**
+- Security: HTTPS, encrypted data, GDPR compliant
+- Performance: <2s page load, handle 1K concurrent users
+- Usability: Works on mobile browsers, intuitive UX
+- Reliability: 99% uptime during tourist season
+
+**Technical Constraints:**
+- Web-first (responsive design for mobile)
+- Swiss data residency preferred
+- 3-month development timeline
+
+### Stakeholders
+
+| Role | Expectations | Concerns |
+| ---- | ------------ | -------- |
+| **End Users (Tourists)** | Easy-to-use, valuable rewards, multilingual | Privacy, mobile usability |
+| **End Users (Residents)** | Convenient sustainable habits, local benefits | Long-term value, ease of use |
+| **Business Partners** | Simple redemption process, customer insights | Integration effort, revenue impact |
+| **City of Zürich** | Environmental impact data, tourism management | Data accuracy, scalability |
+| **Development Team (9 students)** | Clear architecture, learning opportunity, manageable scope | Time constraints, technical complexity |
+| **University (ZHAW)** | Demonstration of software engineering skills | Documentation, project management |
+
+---
+
+## 2. Constraints
+
+### Technical Constraints
+
+| Constraint | Description | Impact |
+| ---------- | ----------- | ------ |
+| **Web-Only Platform** | No native mobile apps; responsive web design required | Limits offline capabilities, requires camera/GPS web APIs |
+| **Swiss Data Privacy** | GDPR compliance, Swiss data residency preferred | Hosting choices, data handling procedures |
+| **Multi-Language** | Support German and English minimum (French/Italian desirable) | i18n framework required from start |
+| **Browser Compatibility** | Support modern browsers (Chrome, Safari, Firefox, Edge) | Testing effort |
+| **ZHAW Infrastructure** | Must deploy on ZHAW Kubernetes cluster via Rancher/ArgoCD | Infrastructure decisions predetermined, limits flexibility |
+
+### Organizational Constraints
+
+| Constraint | Description | Impact |
+| ---------- | ----------- | ------ |
+| **Team Size** | 9 part-time student developers | Parallel work streams, communication overhead |
+| **Timeline** | 12 weeks (4 ECTS = 120h/student = 1,080h total) | Strict scope management, MVP focus |
+| **Budget** | None | Free-tier prioritization, reliant on school provisioned infra |
+| **Student Availability** | Part-time alongside studies, exam periods | Flexible sprint planning, knowledge redundancy |
+| **Skill Level** | Mixed experience levels | Mentoring needs, pair programming |
+
+### Conventions
+
+| Convention | Standard | Tool/Method |
+| ---------- | -------- | ----------- |
+| **Code Style** | ESLint + Prettier configuration | Automated formatting |
+| **Version Control** | Git Flow (feature branches, PR reviews) | ZHAW GitHub |
+| **API Design** | RESTful principles, OpenAPI documentation | Swagger/OpenAPI 3.0 |
+| **Testing** | Minimum 70% code coverage for critical functionalities | Jest, JUnit |
+| **Documentation** | arc42 template, inline code comments | Markdown, JSDoc |
+
+---
+
+## 3. System Context
 
 ### Business Context
 
@@ -29,6 +99,31 @@ graph LR
     SYS -->|Customer insights, reports| Partner
     SYS -->|Impact analytics, user data| Admin
 ```
+
+**Communication Channels:**
+
+| Partner | Input | Output |
+| ------- | ----- | ------ |
+| **Users** | Browser (HTTPS), actions completed, redemptions | Credits earned, offers available, redemption codes |
+| **Partners** | Redemption validation, offer updates | Customer insights, redemption reports |
+| **City Admins** | Policy configurations, action definitions | Impact analytics, user behavior data |
+
+**Competitor Analysis:**
+
+| Competitor | Type | Strengths | Weaknesses | Differentiation |
+| ---------- | ---- | --------- | ---------- | --------------- |
+| **CopenPay (Copenhagen)** | Public initiative | Established brand, city backing, proven concept | Limited to Copenhagen, seasonal program | First in Switzerland, year-round operation |
+| **Too Good To Go** | Food waste app | Large user base, established partnerships | Single-purpose (food only), no city integration | Broader sustainability scope, city-endorsed |
+| **Coop/Migros Loyalty Programs** | Retail loyalty | Massive reach, existing infrastructure | Not sustainability-focused, retail-only | Pure sustainability mission, diverse partners |
+| **myswitzerland.com / Zürich Tourism Apps** | Tourism platforms | Official tourism authority, comprehensive info | No gamification, no sustainability rewards | Gamified engagement, tangible rewards |
+
+**Market Positioning:** ZürImpact occupies a unique niche as the first city-integrated, sustainability-focused rewards platform in Switzerland, combining elements of loyalty programs (rewards), tourism apps (local experiences), and civic initiatives (environmental impact).
+
+**Competitive Advantages:**
+- First-mover in Swiss market
+- Direct city partnership potential
+- Combines tourism and resident engagement
+- Measurable environmental impact
 
 ### Technical Context
 
@@ -55,11 +150,73 @@ graph TB
     K8S -.->|Manages| DB
 ```
 
+**External Interfaces:**
+
+| System | Interface Type | Protocol | Purpose |
+| ------ | -------------- | -------- | ------- |
+| **ZHAW Kubernetes Cluster** | Container orchestration | kubectl/Rancher | Hosting, scaling, deployment management |
+| **Custom Session Auth** | Cookie/HTTP filter | HTTPS | User authentication, session management |
+| **Leaflet / React-Leaflet** | JavaScript library | — | Geolocation display, map rendering |
+| **PostgreSQL** | Database driver | TCP/SSL | Persistent data storage |
+
 **Data formats:** JSON over HTTPS (client–server) · SQL (database) · environment variables (configuration)
 
 ---
 
-## Top-Level Decomposition
+## 4. Solution Strategy
+
+### Technology Decisions
+
+**Frontend:**
+- **React 19** with TypeScript — component-based, strong typing, team familiarity
+- **Tailwind CSS** — rapid responsive design, mobile-first
+- **React Router** — client-side routing
+- **i18next** — internationalization framework
+
+**Backend:**
+- **Java 21** — team familiarity
+- **PostgreSQL 16** — team familiarity
+
+**Infrastructure:**
+- **ZHAW Kubernetes cluster** — container orchestration and hosting
+- **Rancher** — Kubernetes management interface
+- **ArgoCD** — GitOps continuous deployment
+- **GitHub Actions** — CI/CD pipeline
+
+**Development Tools:**
+- **GitHub** — version control, project management
+- **Figma** — design collaboration
+- **Atlassian Jira** — issue tracking and sprint management
+
+### Organizational Decisions
+
+**Development Process:**
+- **Methodology:** Kanban Agile — Caretaker model with 2-week sprints
+- **Team Organization:**
+  - 3 backend developers (Java/Spring)
+  - 2 frontend developers (React/TypeScript)
+  - 2 full-stack developers (bridge between layers)
+  - 2 DevOps/infrastructure focus (K8s deployment)
+- **Code Review:** All PRs require 2 approvals before merge
+- **Testing Strategy:** Unit tests (70% coverage), integration tests, E2E tests for critical paths
+
+**Third-Party Delegation:**
+- **Authentication:** Custom cookie-based session management via `AuthCookieFilter`
+- **Maps/Geolocation:** Leaflet / React-Leaflet (open-source, no API key required)
+- **Infrastructure:** Delegated to ZHAW K8s (predetermined constraint)
+
+**Knowledge Management:**
+- Pair programming for complex features
+- Comprehensive README and setup documentation
+- Architecture Decision Records (ADRs) for major choices
+
+**Communication:**
+- **WhatsApp:** Chat communication channel between team members
+- **MS Teams:** Main channel for weekly syncs and calls
+
+---
+
+## 5. Building Block View
 
 ```mermaid
 graph TB
@@ -101,17 +258,17 @@ graph TB
 
 ### Module Responsibilities
 
-| Module                        | Responsibility                            | Key Components                                        |
-| ----------------------------- | ----------------------------------------- | ----------------------------------------------------- |
-| **User Service**              | Authentication, profile management        | User entity, LoginController, AuthCookieFilter        |
-| **Action Service**            | Action definition, filtering, completion  | Action entity, ActionController, GPS/QR validation    |
-| **SubTask Service**           | Sub-task tracking within actions          | SubTask entity, SubTaskController, SubTaskValidator   |
-| **Voucher Service**           | Voucher and partner offer management      | Voucher entity, VoucherController, VoucherCode entity |
+| Module | Responsibility | Key Components |
+| ------ | -------------- | -------------- |
+| **User Service** | Authentication, profile management | User entity, LoginController, AuthCookieFilter |
+| **Action Service** | Action definition, filtering, completion | Action entity, ActionController, GPS/QR validation |
+| **SubTask Service** | Sub-task tracking within actions | SubTask entity, SubTaskController, SubTaskValidator |
+| **Voucher Service** | Voucher and partner offer management | Voucher entity, VoucherController, VoucherCode entity |
 | **UserActionHistory Service** | User progress and action history tracking | UserActionHistory entity, UserActionHistoryController |
 
 ---
 
-## Architecture Decision Records
+## 9. Architecture Decision Records
 
 ### ADR-001 — Monolithic Architecture
 
@@ -132,6 +289,7 @@ graph TB
 - **Consequences:** Requires CORS configuration; two deployment pipelines; better separation of concerns
 
 ### ADR-004 — Jackson @JsonTypeInfo for SubTask Polymorphism
+
 - **Decision:** Retain Jackson `@JsonTypeInfo` / `@JsonSubTypes` on `SubTaskDto` for polymorphic deserialization; do not refactor to a flat DTO with optional fields
 - **Rationale:**
   - Type safety at API boundary — missing or unknown `type` discriminator fails fast with a 400 rather than silently producing incomplete data
@@ -143,6 +301,7 @@ graph TB
   - Lombok `@SuperBuilder` must be used on both parent and subtype DTOs for builder inheritance to work correctly
 
 ### ADR-005 — GitOps with ArgoCD as Deployment Strategy
+
 `Status`: Accepted
 
 **Context**
@@ -173,6 +332,7 @@ Negative:
 * Requires strict team discipline: "Git is the only way."
 
 ### ADR-006 — Separation of Application and Infrastructure Repositories
+
 `Status`: Accepted
 
 **Context**
@@ -193,13 +353,14 @@ We manage all Kubernetes configurations in a dedicated repository (`ZurImpact/In
 
 **Consequences**
 
-Positive: 
+Positive:
 * Clean repositories and fast, purpose-built CI pipelines.
 
 Negative:
 * Developers must work across two repositories (e.g., the CI job must create an automated PR in the Infra-Repo when a new image is built).
 
 ### ADR-007 — Tiered Deployment Strategy (Helm, Kustomize, Plain YAML)
+
 `Status`: Accepted
 
 **Context**
@@ -223,13 +384,14 @@ We apply the right tool for the job to avoid over-engineering. Kustomize elegant
 
 **Consequences**
 
-Positive: 
+Positive:
 * Maximum maintenance efficiency. Database upgrades are trivial, while application overlays remain readable.
 
 Negative:
-* Developers need to understand the concepts of three different deployment methodologies
+* Developers need to understand the concepts of three different deployment methodologies.
 
 ### ADR-008 — Manual Secret Management in Kubernetes
+
 `Status`: Accepted
 
 **Context**
@@ -256,17 +418,18 @@ Negative:
 * Partially breaks the pure GitOps philosophy: In the event of a complete namespace loss (Disaster Recovery), secrets must be manually recreated before ArgoCD can successfully sync the applications.
 
 ### ADR-009 — Zero-Trust Network Policies (Default Deny)
+
 `Status`: Accepted
 
 **Context**
 
-How do we secure communication within our Kubernetes namespaces to prevent lateral movement? If a pod is compromised (e.g., via a vulnerability in the Frontend), the attacker should not have unrestricted access to the entire internal network, especially the database
+How do we secure communication within our Kubernetes namespaces to prevent lateral movement? If a pod is compromised (e.g., via a vulnerability in the Frontend), the attacker should not have unrestricted access to the entire internal network, especially the database.
 
 **Decision**
 
 We implement a `Default Deny All` policy per namespace, combined with explicit, component-specific allow-lists (Micro-Segmentation).
 
-This aligns with the Zero-Trust approach and modern security best practices. Every component (Frontend, Backend, DB) has a dedicated NetworkPolicy defining exactly which incoming and outgoing connections are permitted (e.g., the Frontend can reach the Backend, but only the Backend is allowed to communicate with the database)
+This aligns with the Zero-Trust approach and modern security best practices. Every component (Frontend, Backend, DB) has a dedicated NetworkPolicy defining exactly which incoming and outgoing connections are permitted (e.g., the Frontend can reach the Backend, but only the Backend is allowed to communicate with the database).
 
 **Considered Alternatives**
 
@@ -276,7 +439,6 @@ This aligns with the Zero-Trust approach and modern security best practices. Eve
 **Consequences**
 
 Positive:
-
 * Drastically minimizes the attack surface and limits the blast radius of potential security incidents.
 
 Negative:
@@ -285,24 +447,12 @@ Negative:
 
 ---
 
-## Quality Goals
+## 10. Quality Requirements
 
-| Quality Goal        | Strategy                      | Implementation                                                                                     |
-| ------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Security**        | Defense in depth              | Cookie-based session auth, HTTPS only, input validation, SQL injection prevention, OWASP guidelines |
-| **Performance**     | Caching and optimization      | DB query optimization, lazy loading in UI, CDN for assets                                          |
-| **Usability**       | User-centered design          | Mobile-first responsive design, intuitive navigation                                               |
-| **Reliability**     | Error handling and monitoring | Graceful degradation, health checks, structured logging                                            |
-| **Maintainability** | Clean code practices          | Modular architecture, code reviews, automated testing, arc42 documentation                         |
-
----
-
-## Constraints
-
-| Constraint                | Description                                                   |
-| ------------------------- | ------------------------------------------------------------- |
-| **Web-Only Platform**     | No native apps; responsive web design, camera/GPS via browser |
-| **Swiss Data Privacy**    | GDPR compliance, Swiss data residency preferred               |
-| **Multi-Language**        | German and English minimum (i18next from day one)             |
-| **Browser Compatibility** | Chrome, Safari, Firefox, Edge                                 |
-| **ZHAW Infrastructure**   | Must deploy on ZHAW Kubernetes cluster via Rancher/ArgoCD     |
+| Quality Goal | Strategy | Implementation |
+| ------------ | -------- | -------------- |
+| **Security** | Defense in depth | Cookie-based session auth, HTTPS only, input validation, SQL injection prevention, OWASP guidelines |
+| **Performance** | Caching and optimization | DB query optimization, lazy loading in UI, CDN for assets |
+| **Usability** | User-centered design | Mobile-first responsive design, user testing sessions, intuitive navigation |
+| **Reliability** | Error handling and monitoring | Try-catch blocks, graceful degradation, health checks, logging and monitoring |
+| **Maintainability** | Clean code practices | Modular architecture, code reviews, comprehensive documentation, automated testing |

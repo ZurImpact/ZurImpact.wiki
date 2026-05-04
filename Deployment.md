@@ -281,6 +281,82 @@ make test                                    # Alle Backend Tests
 cd backend && mvn test -Dtest=KlassenName    # Einzelne Testklasse
 ```
 
+#### Test Infrastructure (Shared Configuration)
+
+| File | Purpose |
+| ---- | ------- |
+| `TestDatabaseConfig.java` | Spring `@Configuration` that starts a Testcontainers PostgreSQL container and provides all persistence beans (DataSource, Flyway, JPA, JdbcTemplate) |
+| `DockerAvailableCondition.java` | JUnit 5 `ExecutionCondition` that skips integration tests when Docker is unavailable instead of failing the build |
+
+**Prerequisites:**
+- **Java 21** and **Maven** — required for all tests
+- **Docker Desktop** (running) — required for Tier 2 integration tests only
+
+#### Expected Output
+
+**With Docker running** (all 30 tests execute):
+```
+Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+**Without Docker** (integration tests skipped):
+```
+Tests run: 30, Failures: 0, Errors: 0, Skipped: 21
+BUILD SUCCESS
+```
+
+The build succeeds in both cases. The 21 skipped tests are integration tests that require Docker — they run when Docker Desktop is started.
+
+#### Adding Tests for New Code
+
+| What you added | What to write |
+| -------------- | ------------- |
+| **New DAO** | `*IntegrationTest.java` in `dao/` — use `@ExtendWith(DockerAvailableCondition.class)`, `@SpringJUnitConfig(TestDatabaseConfig.class)`, `@Transactional`. Cover constraint violations and edge cases (non-existent IDs, etc.). |
+| **New service** | `*Test.java` in `service/` with `@ExtendWith(MockitoExtension.class)` — mock the DAO. |
+| **New Flyway migration** | No new test file needed — `TestDatabaseConfig` runs all migrations from `classpath:db/migration` automatically. |
+| **New entity** | Do **not** write unit tests for Lombok-generated accessors or `@PrePersist` hooks. Cover entity behavior through DAO integration tests instead. |
+
+#### Test File Overview
+
+```
+src/test/java/com/zhaw/backend/
+├── config/
+│   ├── DockerAvailableCondition.java         ← JUnit 5 condition (skip if no Docker)
+│   ├── PersistenceConfigTest.java            ← Context smoke test
+│   └── TestDatabaseConfig.java               ← Testcontainers Spring config
+├── controller/
+│   ├── ActionControllerTest.java
+│   ├── LoginControllerTest.java
+│   ├── SettingsControllerTest.java
+│   ├── SubTaskControllerTest.java
+│   ├── UserActionHistoryControllerTest.java
+│   └── VoucherControllerTest.java
+├── mappers/
+│   ├── ActionFilterMapperTest.java
+│   ├── ActionMapperTest.java
+│   ├── CompanyMapperTest.java
+│   ├── SubTaskMapperTest.java
+│   ├── UserActionHistoryMapperTest.java
+│   └── VoucherMapperTest.java
+├── model/dao/
+│   └── UserDaoIntegrationTest.java           ← SQL + constraint integration tests
+├── security/
+│   ├── AuthCookieFilterTest.java
+│   ├── AuthServiceTest.java
+│   ├── SecurityConfigTest.java
+│   └── SessionServiceTest.java
+├── service/
+│   ├── ActionServiceImplTest.java
+│   ├── SubTaskServiceImplTest.java
+│   ├── UserActionHistoryServiceImplTest.java
+│   ├── UserServiceImplTest.java              ← Service unit tests (Mockito)
+│   └── VoucherServiceImplTest.java
+└── validator/
+    ├── ActionValidatorTest.java
+    └── SubTaskValidatorTest.java
+```
+
 ### Frontend Tests
 
 Tier | Typ | Framework | Beschreibung
