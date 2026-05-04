@@ -8,15 +8,12 @@ Kopenhagen hat mit **CopenPay** international Aufsehen erregt: Nachhaltige Handl
 
 **Video-Konzept**
 
-| Abschnitt | Dauer | Inhalt |
-|---|---|---|
-| Hook | ~5 Sek. | Zürich-Aufnahmen mit Frage: *«Was wäre, wenn sich Nachhaltigkeit in Zürich auszahlt?»* |
-| Inspiration | ~10 Sek. | Kurzer Verweis auf CopenPay – Kopenhagen macht es vor, Zürich zieht nach |
-| Problem | ~10 Sek. | Nachhaltiges Handeln wird selten belohnt – Motivation fehlt im Alltag |
-| Lösung | ~15 Sek. | ZürImpact vorgestellt – Aufgaben erledigen, Credits sammeln, bei lokalen Partnern einlösen |
-| Demo | ~20 Sek. | Walkthrough durch die App – Karte öffnen, Aufgabe auswählen, GPS-Validierung, Credits erhalten. Beispiel einer Action zeigen. |
-| Team & ZHAW | ~10 Sek. | Kurze Vorstellung des Teams – entstanden als Studienprojekt an der ZHAW Zürich |
-| Call to Action | ~5 Sek. | Logo, URL und Aufruf zum Mitmachen |
+
+Abschnitt | Dauer | Inhalt
+-- | -- | --
+Hook | ~15 Sek. | Ein Tourist möchte gerade ein PubliBike aufschliessen und losfahren. Plötzlich wird er von jemandem unterbrochen, der sagt: «Hey, wusstest du eigentlich, dass du für diese Fahrt einen gratis Kaffee bekommen könntest?» Der Tourist hält überrascht inne.
+Erklärung | ~30 Sek. | Screenrecording mit Voiceover: Es wird direkt gezeigt, wie die Webseite funktioniert. Man sieht den Login, die Auswahl der Aktivität (Velo fahren), die GPS-Validierung der Strecke und wie die gesammelten Credits sofort im Profil gutgeschrieben werden.
+Belohnung | ~15 Sek. | Der Tourist betritt ein lokales Partner-Café, zeigt sein Smartphone mit dem Gutschein vor und erhält als direkte Belohnung für seine nachhaltige Fahrt einen kostenlosen Kaffee. Er lächelt in die Kamera, während die URL eingeblendet wird.
 
 **Stil & Umsetzung**
 
