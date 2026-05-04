@@ -310,3 +310,51 @@ Promotionsvideo gemäss definiertem Konzept (siehe Non-Tech Produkt Seite).
 
 - Sprint 4 Backlog wurde gemeinsam definiert und Stories angelegt
 - Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
+
+---
+ 
+## Sprint 4 Review & Retro – 04.05.2026
+
+| | |
+|---|---|
+| Datum | 04.05.2026 |
+| Zeit | 20:15 |
+| Ort / Link | ZHAW O5.05 |
+| Sprint | Sprint 4 (Review & Retro) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+Voucher Redemption, User Management und Action-Erstellung implementieren, Bugfixes durchführen sowie das Non-Tech Produkt (Promotionsvideo) starten.
+
+**Demo – Fertiggestellte Features**
+
+- 
+
+**Nicht fertiggestellte Items**
+
+| Story / Ticket | Grund | Nächster Sprint? |
+|---|---|---|
+| Infrastruktur-Dokumentation | Muss noch näher geprüft und vervollständigt werden | Ja |
+| GPS Debugging (Frontend) | Debugging-Funktion für die Staging-Umgebung konnte nicht abgeschlossen werden | Ja – Sprint 4 |
+
+Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+
+**Retrospektive & Beschlüsse**
+
+*Was lief gut:*
+- 
+
+*Verbesserungen & Beschlüsse:*
+-
+- 
+- 
+
+**Jira Tasks / Stories**
+
+- 
+
+*Protokoll erstellt von Simon | 04.05.2026*
+ 
+---
