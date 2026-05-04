@@ -311,6 +311,8 @@ Promotionsvideo gemäss definiertem Konzept (siehe Non-Tech Produkt Seite).
 - Sprint 4 Backlog wurde gemeinsam definiert und Stories angelegt
 - Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
 
+*Protokoll erstellt von Simon | 17.04.2026*
+
 ---
  
 ## Sprint 4 Review & Retro – 04.05.2026
@@ -344,12 +346,11 @@ Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blo
 **Retrospektive & Beschlüsse**
 
 *Was lief gut:*
-- 
+- blu
 
 *Verbesserungen & Beschlüsse:*
--
-- 
-- 
+- blu
+
 
 **Jira Tasks / Stories**
 
@@ -358,3 +359,32 @@ Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blo
 *Protokoll erstellt von Simon | 04.05.2026*
  
 ---
+
+## Sprint 5 Kickoff 17.04.2026
+
+| | |
+|---|---|
+| Datum | 04.05.2026 |
+| Zeit | 20:15 |
+| Ort / Link | ZHAW O5.05 |
+| Sprint | Sprint 4 (Review & Retro) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+blu
+
+**Non-Tech Produkt**
+
+blu
+
+**Sprint Backlog**
+
+blu
+
+**Jira Tasks / Stories**
+
+blu
+
+*Protokoll erstellt von Simon | 04.05.2026*
