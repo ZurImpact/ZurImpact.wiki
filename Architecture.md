@@ -272,33 +272,116 @@ graph TB
 
 ### ADR-001 — Monolithic Architecture
 
-- **Decision:** Start with a modular monolith, not microservices
-- **Rationale:** Simpler for a 9-person student team; faster development and debugging; single deployment reduces DevOps complexity; clear module boundaries allow future extraction
-- **Consequences:** All services share the same deployment lifecycle; requires disciplined module boundaries; easier initial development, harder to scale horizontally
+`Status`: Accepted
+
+**Context**
+
+We need to decide on an overall backend architecture. Given a 9-person student team and a 3-month development timeline, we must balance future scalability with development speed and operational simplicity. Microservices would require separate deployments, inter-service communication, and distributed debugging — significant overhead for an MVP.
+
+**Decision**
+
+We build a modular monolith rather than a microservices architecture. Clear module boundaries are enforced from the start to allow future service extraction if needed.
+
+**Considered Alternatives**
+
+* `Microservices`: Each domain (users, actions, vouchers) deployed as an independent service.
+* `Unstructured Monolith`: Single deployable without enforced module boundaries.
+
+**Consequences**
+
+Positive:
+* Faster development and debugging within a single codebase.
+* Single deployment reduces DevOps complexity significantly.
+* Easier initial development for a part-time student team.
+
+Negative:
+* All services share the same deployment lifecycle; one failing component can affect the whole application.
+* Horizontal scaling requires replicating the entire application.
+* Requires disciplined module boundaries to prevent tight coupling that would block future extraction.
 
 ### ADR-002 — PostgreSQL as Primary Database
 
-- **Decision:** Use PostgreSQL for all persistent data
-- **Rationale:** Team familiarity; ACID guarantees critical for credit transactions; supports geospatial queries (PostGIS) for GPS features
-- **Consequences:** Requires careful indexing strategy; single point of failure without replication (acceptable for MVP)
+`Status`: Accepted
+
+**Context**
+
+We need to select a primary database for all persistent data. The platform handles credit transactions (requiring strong consistency) and GPS-based action verification (requiring geospatial query support). The choice must also account for team familiarity given the 3-month timeline.
+
+**Decision**
+
+We use PostgreSQL 16 for all persistent data storage.
+
+**Considered Alternatives**
+
+* `MySQL`: Similar relational database but weaker native geospatial support.
+* `MongoDB`: Flexible document schema but lacks ACID transaction guarantees needed for credit operations.
+
+**Consequences**
+
+Positive:
+* ACID guarantees ensure credit transaction integrity.
+* Native geospatial support via PostGIS for GPS action verification features.
+* Team familiarity reduces onboarding and learning curve.
+
+Negative:
+* Requires a careful indexing strategy for performance at scale.
+* Single point of failure without replication — accepted risk for MVP scope.
 
 ### ADR-003 — Separated Frontend Deployment
 
-- **Decision:** React SPA hosted separately from the backend (static hosting)
-- **Rationale:** Simplifies backend to a pure API; enables independent scaling of frontend and backend
-- **Consequences:** Requires CORS configuration; two deployment pipelines; better separation of concerns
+`Status`: Accepted
+
+**Context**
+
+We need to decide how to host the React frontend. Options range from serving it directly from the Java backend to deploying it as an independent static application. The choice affects deployment complexity, CORS configuration, and the separation between API and UI concerns.
+
+**Decision**
+
+The React SPA is hosted separately from the backend as static files. The backend is a pure REST API with no responsibility for serving frontend assets.
+
+**Considered Alternatives**
+
+* `Co-located Deployment`: Serve the frontend as static resources from the same Java server (e.g., via Spring's static resource handler).
+* `Server-Side Rendering`: Render pages server-side using a framework such as Next.js.
+
+**Consequences**
+
+Positive:
+* Backend simplified to a pure REST API with no UI concerns.
+* Frontend and backend can be scaled and deployed independently.
+* Clean separation of concerns between UI and API teams.
+
+Negative:
+* Requires explicit CORS configuration on the backend.
+* Two separate deployment pipelines must be maintained.
 
 ### ADR-004 — Jackson @JsonTypeInfo for SubTask Polymorphism
 
-- **Decision:** Retain Jackson `@JsonTypeInfo` / `@JsonSubTypes` on `SubTaskDto` for polymorphic deserialization; do not refactor to a flat DTO with optional fields
-- **Rationale:**
-  - Type safety at API boundary — missing or unknown `type` discriminator fails fast with a 400 rather than silently producing incomplete data
-  - Each subtype carries only its own fields and validation constraints; a flat DTO accumulates unrelated nullable fields for every future subtype
-  - Service-layer `instanceof` dispatch pairs naturally with actual subclasses
-- **Consequences:**
-  - Every new SubTask type requires a new entity class, a new DTO class, a new `@JsonSubTypes.Type` entry on `SubTaskDto`, and a new `instanceof` branch in `ActionServiceImpl`
-  - API consumers must include the `"type"` discriminator in each subTask payload
-  - Lombok `@SuperBuilder` must be used on both parent and subtype DTOs for builder inheritance to work correctly
+`Status`: Accepted
+
+**Context**
+
+The `SubTask` domain supports multiple types (e.g., GPS check-in, QR scan) that share a common base but carry type-specific fields and validation constraints. We must choose a deserialization strategy for `SubTaskDto` at the REST API boundary: a polymorphic type hierarchy or a flat DTO with optional fields for every subtype.
+
+**Decision**
+
+We retain Jackson `@JsonTypeInfo` / `@JsonSubTypes` on `SubTaskDto` for polymorphic deserialization. We do not refactor to a flat DTO with optional fields.
+
+**Considered Alternatives**
+
+* `Flat DTO with optional fields`: A single `SubTaskDto` with nullable fields covering every subtype; type detected via a discriminator field at the service layer.
+
+**Consequences**
+
+Positive:
+* Type safety at API boundary — missing or unknown `type` discriminator fails fast with HTTP 400 rather than silently producing incomplete data.
+* Each subtype carries only its own fields and validation constraints; no accumulation of unrelated nullable fields as new subtypes are added.
+* Service-layer `instanceof` dispatch pairs naturally with actual subclasses.
+
+Negative:
+* Every new SubTask type requires a new entity class, a new DTO class, a new `@JsonSubTypes.Type` entry on `SubTaskDto`, and a new `instanceof` branch in `ActionServiceImpl`.
+* API consumers must include the `"type"` discriminator in each subTask payload.
+* Lombok `@SuperBuilder` must be used on both parent and subtype DTOs for builder inheritance to work correctly.
 
 ### ADR-005 — GitOps with ArgoCD as Deployment Strategy
 
