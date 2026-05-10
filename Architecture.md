@@ -156,7 +156,7 @@ graph TB
 | ------ | -------------- | -------- | ------- |
 | **ZHAW Kubernetes Cluster** | Container orchestration | kubectl/Rancher | Hosting, scaling, deployment management |
 | **Custom Session Auth** | Cookie/HTTP filter | HTTPS | User authentication, session management |
-| **Leaflet / React-Leaflet** | JavaScript library | — | Geolocation display, map rendering |
+| **Leaflet / React-Leaflet** | JavaScript library | - | Geolocation display, map rendering |
 | **PostgreSQL** | Database driver | TCP/SSL | Persistent data storage |
 
 **Data formats:** JSON over HTTPS (client–server) · SQL (database) · environment variables (configuration)
@@ -168,30 +168,30 @@ graph TB
 ### Technology Decisions
 
 **Frontend:**
-- **React 19** with TypeScript — component-based, strong typing, team familiarity
-- **Tailwind CSS** — rapid responsive design, mobile-first
-- **React Router** — client-side routing
-- **i18next** — internationalization framework
+- **React 19** with TypeScript - component-based, strong typing, team familiarity
+- **Tailwind CSS** - rapid responsive design, mobile-first
+- **React Router** - client-side routing
+- **i18next** - internationalization framework
 
 **Backend:**
-- **Java 21** — team familiarity
-- **PostgreSQL 16** — team familiarity
+- **Java 21** - team familiarity
+- **PostgreSQL 16** - team familiarity
 
 **Infrastructure:**
-- **ZHAW Kubernetes cluster** — container orchestration and hosting
-- **Rancher** — Kubernetes management interface
-- **ArgoCD** — GitOps continuous deployment
-- **GitHub Actions** — CI/CD pipeline
+- **ZHAW Kubernetes cluster** - container orchestration and hosting
+- **Rancher** - Kubernetes management interface
+- **ArgoCD** - GitOps continuous deployment
+- **GitHub Actions** - CI/CD pipeline
 
 **Development Tools:**
-- **GitHub** — version control, project management
-- **Figma** — design collaboration
-- **Atlassian Jira** — issue tracking and sprint management
+- **GitHub** - version control, project management
+- **Figma** - design collaboration
+- **Atlassian Jira** - issue tracking and sprint management
 
 ### Organizational Decisions
 
 **Development Process:**
-- **Methodology:** Kanban Agile — Caretaker model with 2-week sprints
+- **Methodology:** Kanban Agile - Caretaker model with 2-week sprints
 - **Team Organization:**
   - 3 backend developers (Java/Spring)
   - 2 frontend developers (React/TypeScript)
@@ -266,17 +266,256 @@ graph TB
 | **Voucher Service** | Voucher and partner offer management | Voucher entity, VoucherController, VoucherCode entity |
 | **UserActionHistory Service** | User progress and action history tracking | UserActionHistory entity, UserActionHistoryController |
 
+### 5.2 Auth Subsystem - Black-Box Responsibilities
+
+| Block | Responsibility | Key contract |
+|---|---|---|
+| `AuthController` | Public auth lifecycle endpoints. Maps domain results to HTTP semantics (201/204/401/403/400). | Constructor: `(AuthService, SessionService, UserService)`. |
+| `DevAuthController` | Password-less login for local development. Registers only when Spring profile `dev` is active. | `@Profile("dev")` on the class. |
+| `AuthService` | Domain orchestration. Owns transactional boundaries for register / verify / reset / change. Throws `BadCredentialsException` and `DisabledException` for login failures. | Pure POJO; no `HttpServletRequest` knowledge. |
+| `SessionService` (`DbSessionService`) | Issue / validate / invalidate opaque session tokens. Stores `sha256(rawToken)` as PK. TTL = 8 h. | Interface keeps the door open for an in-memory or Redis impl later without touching `AuthCookieFilter`. |
+| `AuthCookieFilter` | Pre-controller filter that reads `AUTH_SESSION` cookie, calls `SessionService.validate`, populates `SecurityContext` with an `AuthenticatedUser` principal. Runs for every request, including public ones (no-op when cookie absent). | Spring `OncePerRequestFilter`. |
+| `EmailVerificationTokenService` / `PasswordResetTokenService` | Mint single-use, time-bound tokens; consume on use. Hash at rest. TTL = 24 h / 30 min respectively. | Stateless services over the corresponding DAO + `TokenHashing` util. |
+| `MailService` (`SmtpMailService`) | Build + send plaintext verify and reset emails. Reads `app.mail.from`, `app.base-url` from config. | Interface so future template engine / Mailgun client / outbox queue can drop in. |
+
+### 5.3 Persistence Schema (Auth-Owned Tables)
+
+| Table | Purpose | Owner migration |
+|---|---|---|
+| `users` (extended) | `email_verified BOOLEAN NOT NULL`. `address_id` relaxed to nullable / non-unique. | `V14`, `V18` |
+| `auth_session` | Persistent session rows: `token_hash CHAR(64) PK`, `user_id`, `created_at`, `expires_at`. | `V15` |
+| `email_verification_token` | Single-use email confirmation tokens. | `V16` |
+| `password_reset_token` | Single-use password reset tokens. | `V17` |
+
+The session-related tables share the same shape (token hash PK, user FK, created/expires timestamps, optional `consumed_at`). The same `TokenHashing` utility writes all of them, and the same DAO conventions apply.
+
+---
+
+## 6. Runtime View - Auth Flows
+
+### 6.1 Registration → Verification → First Login
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant AC as AuthController
+    participant AS as AuthService
+    participant SS as SessionService
+    participant UD as UserDao
+    participant VTS as EmailVerificationTokenService
+    participant MS as MailService
+    participant SMTP as SmtpServer
+
+    C->>AC: POST /register {u,e,p}
+    AC->>AS: register(u,e,p)
+    AS->>UD: findByUsername
+    AS->>UD: findByEmail
+    AS->>UD: save(new user)
+    AS->>VTS: issue(userId)
+    VTS-->>AS: rawToken
+    AS->>MS: sendVerificationEmail(email, username, rawToken)
+    MS->>SMTP: SMTP send
+    AC-->>C: 201 + UserResponseDto
+
+    Note over C,SMTP: user opens email, clicks verify link, frontend POSTs raw token
+
+    C->>AC: POST /verify-email {token}
+    AC->>AS: verifyEmail(token)
+    AS->>VTS: lookupValid(token)
+    alt token valid
+        AS->>UD: markEmailVerified(userId)
+        AS->>VTS: markConsumed(token)
+        AC-->>C: 204
+    else token invalid or expired
+        AC-->>C: 400 + {message: Invalid or expired token}
+    end
+
+    C->>AC: POST /login {u,p}
+    AC->>AS: authenticate(u,p)
+    Note over AS: findByUsername / passwordEncoder.matches, email_verified != false ✓, AuthResult(userId, username, role)
+    AS-->>AC: AuthResult(userId, username, role)
+    AC->>SS: createSession(result.userId())
+    SS-->>AC: rawToken
+    AC-->>C: 200 + Set-Cookie: AUTH_SESSION=rawToken + body {username, role}
+```
+
+### 6.2 Failed Login Variants
+
+```mermaid
+flowchart TD
+    A[authenticate] -->|user not found| B["BadCredentialsException → 401"]
+    A -->|wrong password| C["BadCredentialsException → 401"]
+    A -->|email_verified=false| D["DisabledException → 403 {message: email_not_verified}"]
+```
+
+There is no `LockedException` / 423 path. Brute-force resistance is delegated to BCrypt cost.
+
+### 6.3 Password Reset
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant AC as AuthController
+    participant AS as AuthService
+    participant UD as UserDao
+    participant RTS as PasswordResetTokenService
+    participant SS as SessionSvc
+    participant MS as MailService
+
+    C->>AC: POST /password-reset/request {email}
+    AC->>AS: requestPasswordReset(email)
+    AS->>UD: findByEmail
+    Note over AS: user verified ✓
+    AS->>RTS: invalidateAllForUser(userId)
+    AS->>RTS: issue(userId) → rawToken
+    AS->>MS: sendPasswordResetEmail(email, username, rawToken)
+    AC-->>C: 204
+
+    C->>AC: POST /password-reset/confirm {token, newPassword}
+    AC->>AS: confirmPasswordReset(token, newPassword)
+    AS->>RTS: lookupValid(token)
+    alt token valid
+        AS->>UD: setPasswordHash(userId, bcryptHash)
+        AS->>RTS: markConsumed(token)
+        AS->>SS: invalidateAllForUser(userId)
+        Note over SS: every cookie now invalid
+        AC-->>C: 204
+    else token invalid or expired
+        AC-->>C: 400 + {message: Invalid or expired token}
+    end
+```
+
+Idempotent / silent on unknown email - the response is always `204` regardless of whether the email belongs to a real account, to prevent enumeration.
+
+### 6.4 Per-Request Authentication
+
+```mermaid
+sequenceDiagram
+    participant H as HTTP Request
+    participant F as AuthCookieFilter
+    participant SS as SessionService
+
+    H->>F: GET /api/users/42 (Cookie: AUTH_SESSION=raw)
+    Note over F: token != null && getAuthentication() == null ✓
+    F->>SS: validate(raw)
+    Note over SS: sha256(raw) lookup, expiresAt.isBefore(now) → delete+empty, load User → role
+    SS-->>F: Optional[SessionRecord]
+    Note over F: if present → AuthenticatedUser → SecurityContext
+    F->>H: filterChain.doFilter(...)
+    Note over H: controller proceeds with @PreAuthorize + principal.userId
+```
+
+`AuthCookieFilter` runs unconditionally; for unauthenticated requests it simply leaves the security context empty and Spring's authorization rules answer 401/403 downstream.
+
+### 6.5 Resend Verification Email
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant AC as AuthController
+    participant AS as AuthService
+    participant UD as UserDao
+    participant VTS as EmailVerificationTokenService
+    participant MS as MailService
+
+    C->>AC: POST /api/auth/resend-verification {email}
+    AC->>AS: resendVerification(email)
+    AS->>UD: findByEmail
+    Note over AS: silent no-op if not found or already verified
+    AS->>VTS: invalidateAllForUser(userId)
+    AS->>VTS: issue(userId)
+    VTS-->>AS: rawToken
+    AS->>MS: sendVerificationEmail(email, username, rawToken)
+    AC-->>C: 204
+```
+
+Always returns `204` regardless of whether the email is known, to prevent enumeration.
+
+### 6.6 In-App Password Change
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant UC as UserController
+    participant AS as AuthService
+    participant UD as UserDao
+    participant SS as SessionService
+
+    C->>UC: POST /api/users/me/password-change {currentPassword, newPassword} (Cookie: AUTH_SESSION=raw)
+    Note over UC: currentUserResolver.userIdOf(authentication) — 401 if null
+    UC->>AS: changePassword(userId, currentPassword, newPassword)
+    AS->>UD: findById(userId)
+    AS->>AS: passwordEncoder.matches(currentPassword, hash)
+    alt current password correct
+        AS->>UD: setPasswordHash(userId, newHash)
+        AS->>SS: invalidateAllForUser(userId)
+        Note over SS: all sessions including caller's revoked — client must log in again
+        UC-->>C: 204
+    else wrong current password
+        UC-->>C: 400 + {message: wrong_current_password}
+    end
+```
+
+---
+
+## 7. Crosscutting Concepts (Auth-Relevant)
+
+### 7.1 HTTP Authentication Posture
+
+| Concern | Decision | Where enforced |
+|---|---|---|
+| Cookie attributes | `HttpOnly`, `Secure` (when `request.isSecure()`), `SameSite=Lax`, `Path=/`, `Max-Age=8h` | `AuthController.sessionCookie(...)` |
+| CSRF | Disabled. JSON-only API; SameSite=Lax cookie blocks cross-site form posts. | `SecurityConfig.securityFilterChain` (with class-level rationale) |
+| CORS | Origin allowlist from `app.cors.allowed-origins` (CSV). `AllowCredentials=true`. No wildcard. | `SecurityConfig.corsConfigurationSource` |
+| HSTS | `max-age=31536000` | `SecurityConfig.headers().httpStrictTransportSecurity(...)` |
+| Password storage | BCrypt strength 12 (≈ 250 ms / hash) | `SecurityConfig.passwordEncoder()` |
+| Token storage | Random 32-byte hex; sha256-hashed at rest | `TokenHashing` util used by all three token services |
+| Session model | Stateless Spring Security policy + custom cookie filter; sessions held in DB, not `HttpSession` | `SessionCreationPolicy.STATELESS` + `AuthCookieFilter` |
+| Authorization | Two layers: URL patterns in `SecurityConfig`, plus `@PreAuthorize` SpEL using `authentication.principal.userId` for ownership checks | `SecurityConfig` + `UserController.@PreAuthorize` |
+
+### 7.2 Configuration Surface
+
+All auth-related configuration is read from environment variables (or `backend/.env` for IDE runs) via `@Value` placeholders. Defaults are tuned for local Mailpit so the app boots with no secrets.
+
+| Property | Default | Used by |
+|---|---|---|
+| `spring.mail.host` | `localhost` | `MailConfig` |
+| `spring.mail.port` | `1025` | `MailConfig` |
+| `spring.mail.username` | (empty) | `MailConfig` |
+| `spring.mail.password` | (empty) | `MailConfig` |
+| `spring.mail.properties.mail.smtp.auth` | derived (false if username blank, true otherwise) | `MailConfig` |
+| `spring.mail.properties.mail.smtp.starttls.enable` | `false` | `MailConfig` |
+| `app.mail.from` | `no-reply@zurimpact.local` | `SmtpMailService` |
+| `app.base-url` | `http://localhost:8080` | `SmtpMailService` (verify / reset link prefix) |
+| `app.cors.allowed-origins` | `http://localhost:5173,http://localhost:3000` | `SecurityConfig` |
+| `spring.profiles.active` | (none) | gates `DevAuthController`, must be `dev` to expose `/api/auth/dev-login` |
+
+TTLs and thresholds are compile-time constants (`SESSION_TTL_SECONDS = 8h`, verify TTL = 24 h, reset TTL = 30 min) - no need to surface them as runtime properties for this scope.
+
+### 7.3 Local Mail Setup (Mailpit)
+
+Local development uses [Mailpit](https://mailpit.axllent.org/) as a no-account SMTP catcher. It is wired into `local-env/docker-compose.yaml` and reachable at `http://localhost:8025` for the captured-mail UI. Backend defaults (`spring.mail.host=localhost`, `port=1025`, no auth) target it directly.
+
+### 7.4 Forward-Compatibility Boundary for OAuth
+
+The single domain entry point that produces an authenticated principal is `AuthService.authenticate(...) → SessionService.createSession(...)`. Adding OAuth later means:
+1. A new `OAuthLoginController` that calls a future `authService.linkOrCreateFromExternal(provider, externalId, claims)`.
+2. A new table `user_external_identity(provider, external_id, user_id)`.
+3. The same `SessionService.createSession(...)` is reused - the cookie format does not change.
+
+`User` stays provider-agnostic; `password_hash` may become nullable when OAuth lands. `AuthCookieFilter` does not care how a session was created.
+
 ---
 
 ## 9. Architecture Decision Records
 
-### ADR-001 — Monolithic Architecture
+### ADR-001 - Monolithic Architecture
 
 `Status`: Accepted
 
 **Context**
 
-We need to decide on an overall backend architecture. Given a 9-person student team and a 3-month development timeline, we must balance future scalability with development speed and operational simplicity. Microservices would require separate deployments, inter-service communication, and distributed debugging — significant overhead for an MVP.
+We need to decide on an overall backend architecture. Given a 9-person student team and a 3-month development timeline, we must balance future scalability with development speed and operational simplicity. Microservices would require separate deployments, inter-service communication, and distributed debugging - significant overhead for an MVP.
 
 **Decision**
 
@@ -299,7 +538,7 @@ Negative:
 * Horizontal scaling requires replicating the entire application.
 * Requires disciplined module boundaries to prevent tight coupling that would block future extraction.
 
-### ADR-002 — PostgreSQL as Primary Database
+### ADR-002 - PostgreSQL as Primary Database
 
 `Status`: Accepted
 
@@ -325,9 +564,9 @@ Positive:
 
 Negative:
 * Requires a careful indexing strategy for performance at scale.
-* Single point of failure without replication — accepted risk for MVP scope.
+* Single point of failure without replication - accepted risk for MVP scope.
 
-### ADR-003 — Separated Frontend Deployment
+### ADR-003 - Separated Frontend Deployment
 
 `Status`: Accepted
 
@@ -355,7 +594,7 @@ Negative:
 * Requires explicit CORS configuration on the backend.
 * Two separate deployment pipelines must be maintained.
 
-### ADR-004 — Jackson @JsonTypeInfo for SubTask Polymorphism
+### ADR-004 - Jackson @JsonTypeInfo for SubTask Polymorphism
 
 `Status`: Accepted
 
@@ -374,7 +613,7 @@ We retain Jackson `@JsonTypeInfo` / `@JsonSubTypes` on `SubTaskDto` for polymorp
 **Consequences**
 
 Positive:
-* Type safety at API boundary — missing or unknown `type` discriminator fails fast with HTTP 400 rather than silently producing incomplete data.
+* Type safety at API boundary - missing or unknown `type` discriminator fails fast with HTTP 400 rather than silently producing incomplete data.
 * Each subtype carries only its own fields and validation constraints; no accumulation of unrelated nullable fields as new subtypes are added.
 * Service-layer `instanceof` dispatch pairs naturally with actual subclasses.
 
@@ -383,7 +622,7 @@ Negative:
 * API consumers must include the `"type"` discriminator in each subTask payload.
 * Lombok `@SuperBuilder` must be used on both parent and subtype DTOs for builder inheritance to work correctly.
 
-### ADR-005 — GitOps with ArgoCD as Deployment Strategy
+### ADR-005 - GitOps with ArgoCD as Deployment Strategy
 
 `Status`: Accepted
 
@@ -414,7 +653,7 @@ Negative:
 * Steeper initial learning curve for the team to understand ArgoCD concepts.
 * Requires strict team discipline: "Git is the only way."
 
-### ADR-006 — Separation of Application and Infrastructure Repositories
+### ADR-006 - Separation of Application and Infrastructure Repositories
 
 `Status`: Accepted
 
@@ -442,7 +681,7 @@ Positive:
 Negative:
 * Developers must work across two repositories (e.g., the CI job must create an automated PR in the Infra-Repo when a new image is built).
 
-### ADR-007 — Tiered Deployment Strategy (Helm, Kustomize, Plain YAML)
+### ADR-007 - Tiered Deployment Strategy (Helm, Kustomize, Plain YAML)
 
 `Status`: Accepted
 
@@ -473,7 +712,7 @@ Positive:
 Negative:
 * Developers need to understand the concepts of three different deployment methodologies.
 
-### ADR-008 — Manual Secret Management in Kubernetes
+### ADR-008 - Manual Secret Management in Kubernetes
 
 `Status`: Accepted
 
@@ -500,7 +739,7 @@ Positive:
 Negative:
 * Partially breaks the pure GitOps philosophy: In the event of a complete namespace loss (Disaster Recovery), secrets must be manually recreated before ArgoCD can successfully sync the applications.
 
-### ADR-009 — Zero-Trust Network Policies (Default Deny)
+### ADR-009 - Zero-Trust Network Policies (Default Deny)
 
 `Status`: Accepted
 
@@ -527,6 +766,114 @@ Positive:
 Negative:
 * Higher initial configuration effort.
 * Adding new services or changing ports requires immediate updates to the NetworkPolicies; otherwise, connections will silently fail, which can complicate debugging.
+
+### ADR-010 - Cookie-Based Opaque Sessions over JWT
+
+`Status`: Accepted
+
+**Context**
+
+We need to choose between stateless JWTs and server-side opaque sessions for authentication.
+
+**Decision**
+
+Server-side session table with an opaque cookie token (`AUTH_SESSION`), not stateless JWTs.
+
+**Considered Alternatives**
+
+* `Stateless JWTs`: Bearer tokens signed by the server, validated client-side without a DB lookup.
+
+**Consequences**
+
+Positive:
+* Revocation is trivially implemented → delete the row.
+* A row in `auth_session` is the source of truth for "who is logged in" (forensics).
+* Cookie attributes (`HttpOnly`, `Secure`, `SameSite=Lax`) protect against XSS/CSRF cookie inclusion.
+* Cleanly extensible to OAuth later: external IdP issues its token - backend exchanges for the same opaque cookie session.
+
+Negative:
+* One indexed PK lookup per authenticated request → negligible at this scale.
+* JWT revocation requires a denylist anyway, which negates the statelessness advantage for this use case.
+
+### ADR-011 - Hashed-at-Rest Session and Email/Reset Tokens
+
+`Status`: Accepted
+
+**Context**
+
+Session and reset tokens stored in plaintext in the database represent a risk: a read-only DB leak (SQL injection on a different table, accidental dump) would yield valid credentials.
+
+**Decision**
+
+The cookie carries a 32-byte hex random token; the database stores `sha256(token)` as the primary key. The same `TokenHashing` utility is reused for session, verification, and reset tokens.
+
+**Considered Alternatives**
+
+* `Plaintext storage`: Store the raw token directly as the PK.
+
+**Consequences**
+
+Positive:
+* A read-only DB leak does not yield valid session cookies or reset tokens.
+* Negligible code cost - one shared `TokenHashing` utility covers all three token types.
+
+Negative:
+* Tokens cannot be reconstructed server-side after issue (intentional).
+* Session lookup uses `sha256(cookieValue)` as the PK - callers must always hash before querying.
+
+### ADR-012 - Block Login Until Email Verified
+
+`Status`: Accepted
+
+**Context**
+
+Without email verification, a registrant can use any email address → including one they don't own → to accumulate reward credits before the real owner notices. The API also needs a clear distinction between "wrong password" and "email not yet verified".
+
+**Decision**
+
+A registered account cannot log in until it consumes an email-verification token.
+
+**Considered Alternatives**
+
+* `Optimistic login`: Allow login immediately, prompt for verification later.
+
+**Consequences**
+
+Positive:
+* Prevents spammers from creating accounts under others' email addresses.
+* Confirms address ownership before any reward credits grow.
+
+Negative:
+* Login responses must return `403 email_not_verified` distinct from `401 invalid credentials`.
+* Local development requires a working SMTP path (Mailpit recommended - see §7.3).
+
+### ADR-013 - Auth Scope Boundary
+
+`Status`: Accepted
+
+**Context**
+
+Rate limiting, account lockout, and audit logging are commonly bundled with authentication. We need to decide whether the auth subsystem owns these concerns or delegates them.
+
+**Decision**
+
+The auth subsystem does **not** ship rate limiting, account lockout, or an `auth_event` audit table.
+
+**Considered Alternatives**
+
+* `In-application rate limiting`: Track failed attempts per IP/user in memory or Redis.
+* `Dedicated audit table`: Log all authentication events to `auth_event`.
+
+**Consequences**
+
+Positive:
+* In-memory rate limiting resets on restart and gives near-zero protection against distributed attackers - that job belongs at the edge (Nginx, Cloudflare).
+* BCrypt strength 12 already throttles brute force to a few guesses per second per worker.
+* SLF4J / Logback already capture authentication-related warnings - a dedicated audit table adds DB load with no consumer.
+
+Negative:
+* Five wrong logins return `401`, not `423`. Documented as intentional.
+* Audit trail or distributed throttling must be implemented at the edge or in a separate observability stack.
 
 ---
 
