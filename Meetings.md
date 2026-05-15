@@ -340,21 +340,20 @@ Voucher Redemption, User Management und Action-Erstellung implementieren, Bugfix
 |---|---|---|
 | Infrastruktur-Dokumentation | Muss noch näher geprüft und vervollständigt werden | Ja |
 | GPS Debugging (Frontend) | Debugging-Funktion für die Staging-Umgebung konnte nicht abgeschlossen werden | Ja – Sprint 4 |
+| Creation of Actions | Nicht erledigt aus zeitlichen Gründen | Ja – wird in den nächsten Sprint verschoben |
+| Language switch | Definiert: Englisch. Für den PoC nicht zwingend nötig, die Sprache kann später angepasst werden | Nein (geklärt) |
 
 Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
 
 **Retrospektive & Beschlüsse**
 
 *Was lief gut:*
-- blu
+- Verantwortliche Person für Pull Requests wurde definiert, diese definierten Personen haben pro Woche alles entsprechend reviewed
+- ADRs werden konsequent getrackt
 
 *Verbesserungen & Beschlüsse:*
-- blu
-
-
-**Jira Tasks / Stories**
-
-- 
+- Umgang mit nicht zugewiesenen Stories: Die ursprünglich verantwortliche Person ist dafür zuständig, die Story neu zuzuweisen, falls sie aus zeitlichen Gründen nicht dazu kommt.
+- Neu erstellte Tasks sollen im Status "Discussed" landen und im nächsten Meeting besprochen werden. Dabei handelte es sich mehrheitlich um Tasks, welche nie zugewiesen waren.
 
 *Protokoll erstellt von Simon | 04.05.2026*
  
