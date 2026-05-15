@@ -359,31 +359,86 @@ Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blo
  
 ---
 
-## Sprint 5 Kickoff 17.04.2026
+## Sprint 5 Kickoff 04.05.2026
 
 | | |
 |---|---|
 | Datum | 04.05.2026 |
 | Zeit | 20:15 |
 | Ort / Link | ZHAW O5.05 |
-| Sprint | Sprint 4 (Review & Retro) |
+| Sprint | Sprint 5 (KickOff) |
 | Protokollführer | Simon |
 | Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-blu
+Enhanced User Management & Frontend-Optimierung.
 
 **Non-Tech Produkt**
 
-blu
+Das Non-Tech Produkt ist bereits definiert. Die Aufnahmen sollen in Sprint 5 & 6 gemacht werden.
 
 **Sprint Backlog**
 
-blu
+- Complete User Management (Register, Login, Reset Password) – Enhanced
+- Datenbank mit Inhalten befüllen (Gifts etc.)
+- Landing Page – eine ansprechendere Landing Page gestalten
+- FAQ-Page – gängige Fragen zum Projekt sollen dort beantwortet werden können
+- About-Us-Page – kurze Beschreibung, was das Projekt erreichen möchte und wer dabei ist
+
+*Protokoll erstellt von Simon | 04.05.2026*
+
+---
+
+## Sprint 5 Review & Retro – 15.05.2026
+
+| | |
+|---|---|
+| Datum | 15.05.2026 |
+| Zeit | 10:30 |
+| Ort / Link | ZHAW O5.15 |
+| Sprint | Sprint 5 (Review & Retro) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+Enhanced User Management & Frontend-Optimierung.
+
+**Demo – Fertiggestellte Features**
+
+-
+
+**Nicht fertiggestellte Items**
+
+| Story / Ticket | Grund | Nächster Sprint? |
+|---|---|---|
+| - | - | - |
+
+Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+
+**Retrospektive & Beschlüsse**
+
+*Was lief gut:*
+-
+
+*Verbesserungen & Beschlüsse:*
+- Manual Testing der gesamten Applikation muss noch durchgeführt werden → Verantwortlich: Simon
+- Übergabe an Umut hat sich etwas verzögert
+- Krankheitsfall im Team → Übernahme war schwierig, Story-Updates haben gefehlt
+- Updates zu Stories erfolgten teils zu spät, kurz vor dem Meeting
+- Beschluss: Deadline 1–2 Tage vor Sprint-Ende definieren → Mittwoch als interner Sprint-Cutoff
 
 **Jira Tasks / Stories**
 
-blu
+*Review:*
+- (keine Punkte erfasst)
 
-*Protokoll erstellt von Simon | 04.05.2026*
+*Retro:*
+- Manual Testing der Applikation steht noch aus → Simon übernimmt
+- Übergabe an Umut: leichte Verzögerung
+- Bei Krankheitsausfällen war die Übernahme von Stories schwierig, Updates fehlten
+- Story-Updates kamen zu kurzfristig vor dem Meeting
+- Neuer Beschluss: Sprint-Cutoff am Mittwoch (1–2 Tage vor Sprint-Ende), damit Updates rechtzeitig vorliegen
+
+*Protokoll erstellt von Simon | 15.05.2026*
