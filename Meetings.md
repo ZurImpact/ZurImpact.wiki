@@ -1,5 +1,3 @@
-# Meetings
- 
 Übersicht aller Projekt-Meetings.
  
 | Typ | Beschreibung |
