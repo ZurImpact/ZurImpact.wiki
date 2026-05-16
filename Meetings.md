@@ -3,7 +3,7 @@
 | Typ | Beschreibung |
 |---|---|
 | Sprint Kickoff | Start eines neuen Sprints – Ziele, Backlog, Aufgabenverteilung |
-| Sprint Review | Abschluss eines Sprints – Was wurde fertig? Feedback, Retro, Backlog-Anpassungen |
+| Sprint Review & Retro | Abschluss eines Sprints – Was wurde fertig? Feedback, Retro, Backlog-Anpassungen |
  
 ---
  
@@ -415,5 +415,44 @@ Die Hauptziele vom Sprint 5 wurden erreicht.
 - Übergabe an Umut hat sich etwas verzögert. Umut ist aufgrund von Gesundheit eine längere Zeit abwesend. Diese Übergabe wurde gemacht, jedoch auf den letzten möglichen Zeitpunkt. -> Massnahme: PL(Simon) wird dies in Zukunft genauer tracken und solche Abwesenheiten aktiver begleiten.
 - Krankheitsfall im Team → Übernahme war schwierig, Story-Updates haben gefehlt. Massnahme: Team wurde aktiv informiert, dass Story Kommentare wichtig sind. PL(Simon) wird dies aktiver tracken.
 - Updates zu Stories erfolgten teils zu spät, kurz vor dem Meeting. Massnahme: Wenn am Freitag jeweils das Sprint Abschluss Meeting stattfindet, müssen alle Stories bereits am Mittwochabend abgeschlossen sein. -> PL(Simon) wird dies tracken
+
+*Protokoll erstellt von Simon | 15.05.2026*
+
+---
+
+## Sprint 6 Kickoff 15.05.2026
+
+| | |
+|---|---|
+| Datum | 15.05.2026 |
+| Zeit | 11:00 |
+| Ort / Link | ZHAW O5.15 |
+| Sprint | Sprint 6 (KickOff) |
+| Protokollführer | Simon |
+| Teilnehmer | Simon, Colin, Denis, Myriam, Robin, Tim |
+
+**Sprint Goal**
+
+Finalisierung der Applikation: Stabilisierung, manuelles Testing, ADR-Dokumentation und Vorbereitung des Release für die finale Abgabe.
+
+**Non-Tech Produkt**
+
+Die Aufnahmen für das Non-Tech Produkt werden in Sprint 6 abgeschlossen.
+Auch wird der entsprechende Film zusammengeschnitten.
+
+**Sprint Backlog**
+
+- Mailversand bei Registrierung (Frontend & Backend) – Alex
+- Testing & Bugfixing (übergreifend) – Simon
+- Manuelles Testing Frontend – Tim
+- Manuelles Testing Backend – Robin
+- Planung der finalen Abgabe – Simon (Besprechung am Montag)
+- Partner-Page hinzufügen – Myriam
+- Action "valid until" – Verhalten beim Erreichen des Enddatums klären und umsetzen – Robin
+- Profil-Funktionen: Passwort ändern, Name ändern, E-Mail ändern, Account löschen
+- Release für Produktion – nach Behebung des Login-Bugs – Alex
+- ADR-Dokumentation Frontend prüfen und bei Bedarf ergänzen
+- ADR-Dokumentation Backend prüfen und bei Bedarf ergänzen
+- Allgemeine Sichtung & Review der ADR-Dokumentation
 
 *Protokoll erstellt von Simon | 15.05.2026*
