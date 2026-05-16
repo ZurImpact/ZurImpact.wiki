@@ -405,40 +405,17 @@ Das Non-Tech Produkt ist bereits definiert. Die Aufnahmen sollen in Sprint 5 & 6
 
 Enhanced User Management & Frontend-Optimierung.
 
-**Demo – Fertiggestellte Features**
-
--
-
 **Nicht fertiggestellte Items**
 
-| Story / Ticket | Grund | Nächster Sprint? |
-|---|---|---|
-| - | - | - |
-
-Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein ShowStoper dar.
+Die Hauptziele vom Sprint 5 wurden erreicht.
 
 **Retrospektive & Beschlüsse**
 
-*Was lief gut:*
--
-
 *Verbesserungen & Beschlüsse:*
-- Manual Testing der gesamten Applikation muss noch durchgeführt werden → Verantwortlich: Simon
-- Übergabe an Umut hat sich etwas verzögert
-- Krankheitsfall im Team → Übernahme war schwierig, Story-Updates haben gefehlt
-- Updates zu Stories erfolgten teils zu spät, kurz vor dem Meeting
-- Beschluss: Deadline 1–2 Tage vor Sprint-Ende definieren → Mittwoch als interner Sprint-Cutoff
-
-**Jira Tasks / Stories**
-
-*Review:*
-- (keine Punkte erfasst)
-
-*Retro:*
-- Manual Testing der Applikation steht noch aus → Simon übernimmt
-- Übergabe an Umut: leichte Verzögerung
-- Bei Krankheitsausfällen war die Übernahme von Stories schwierig, Updates fehlten
-- Story-Updates kamen zu kurzfristig vor dem Meeting
-- Neuer Beschluss: Sprint-Cutoff am Mittwoch (1–2 Tage vor Sprint-Ende), damit Updates rechtzeitig vorliegen
+- Manual Testing der gesamten Applikation muss noch durchgeführt werden. Aktuell wurden die automatischen Tests durchgeführt, jedoch Bugs nicht bewusst manuell gesucht. → Verantwortlich: Simon
+- Übergabe an Umut hat sich etwas verzögert. Umut ist aufgrund von Gesundheit eine längere Zeit abwesend. Diese Übergabe wurde gemacht, jedoch auf den letzten möglichen Zeitpunkt. -> Massnahme: PL(Simon) wird dies in Zukunft genauer tracken und solche Abwesenheiten aktiver begleiten.
+- Krankheitsfall im Team → Übernahme war schwierig, Story-Updates haben gefehlt. Massnahme: Team wurde aktiv informiert, dass Story Kommentare wichtig sind. PL(Simon) wird dies aktiver tracken.
+- Updates zu Stories erfolgten teils zu spät, kurz vor dem Meeting. Massnahme: Wenn am Freitag jeweils das Sprint Abschluss Meeting stattfindet, müssen alle Stories bereits am Mittwochabend abgeschlossen sein. -> PL(Simon) wird dies tracken
 
 *Protokoll erstellt von Simon | 15.05.2026*
