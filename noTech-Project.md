@@ -1,30 +1,28 @@
-**🎬 Non-Tech Produkt – Promotionsvideo**
+**🎬 Non-Tech Product – Promotional Video**
 
-**Die Idee hinter ZürImpact**
+**The Idea Behind ZürImpact**
 
-Kopenhagen hat mit **CopenPay** international Aufsehen erregt: Nachhaltige Handlungen wie Velofahren, Müll sammeln oder Urban Gardening werden dort zur Währung, Besucher und Einheimische erhalten dafür Zugang zu Museen, Bootstouren, Restaurants und kulturellen Erlebnissen. Das Konzept wurde 2024 als Pilotprojekt gestartet und ist 2025 bereits dreimal so gross zurückgekehrt, mit über 100 teilnehmenden Attraktionen.
+Copenhagen made international waves with **CopenPay**: there, sustainable actions such as cycling, collecting litter or urban gardening become a currency, and visitors and locals receive access to museums, boat tours, restaurants and cultural experiences in return. The concept was launched as a pilot project in 2024 and returned in 2025 already three times as large, with over 100 participating attractions.
 
-**ZürImpact bringt dieses Prinzip nach Zürich.** Unsere Plattform belohnt nachhaltige Aktionen in der Stadt, von Recycling über klimafreundliche Mobilität bis hin zu Community-Engagement, mit Credits, die bei lokalen Partnern eingelöst werden können. Was in Kopenhagen analog funktioniert, machen wir digital: GPS-validierte Aufgaben, ein persönliches Dashboard und ein Punktesystem, das nachhaltiges Verhalten sichtbar und belohnbar macht.
+**ZürImpact brings this principle to Zurich.** Our platform rewards sustainable actions in the city — from recycling to climate-friendly mobility to community engagement — with credits that can be redeemed at local partners. What works analog in Copenhagen, we do digitally: GPS-validated tasks, a personal dashboard and a points system that makes sustainable behavior visible and rewardable.
 
-**Video-Konzept**
+**Video Concept**
 
+| Section | Duration | Content |
+|---|---|---|
+| The hook | ~15 sec. | Image: A tourist is just about to unlock a PubliBike. A local commuter next to them briefly stops and leans over. Dialogue: "Hey, quick tip – if you're heading into the city, check the app first. If you hit three specific points along the way, the coffee at your destination is on the house." The tourist looks curiously at their phone. |
+| The setup | ~20 sec. | Image: Point-of-view shot of the tourist's smartphone. Action: We see a quick, uncomplicated registration. The person selects the "City Explorer" mission. A map appears with three markers (checkpoints) across the city and a "reward icon" at a café. |
+| The mission | ~30 sec. | Image: A montage of the cycling tourist. Action: 1. Reaches point A (e.g. a fountain); the phone vibrates and shows "Checkpoint reached". 2. Quick cuts: ride through a park to point B. 3. Arrival at point C (a viewpoint). The app updates: "Mission completed! Voucher unlocked." |
+| Behind the scenes | ~20 sec. | Image: The tourist rides on towards the café. A clean graphic overlay appears over the footage. Voiceover: "Local partners create these routes to show you hidden gems of the city. You discover the best sights and they reward your sustainable journey." |
+| The reward | ~15 sec. | Image: The tourist stops in front of a cozy café. Action: Inside, they show the barista a QR code in the app. The barista scans it, nods and slides a fresh coffee across the counter. Closing: The tourist takes the first sip and looks visibly satisfied, while the logo and the website URL are displayed. |
 
-Abschnitt | Dauer | Inhalt
--- | -- | --
-Der Hook | ~15 Sek. | Bild: Ein Tourist möchte gerade ein PubliBike entsperren. Ein einheimischer Pendler daneben hält kurz an und lehnt sich herüber.Dialog: „Hey, kleiner Tipp – wenn du in die Stadt fährst, schau erst in die App. Wenn du auf dem Weg drei bestimmte Punkte anfährst, geht der Kaffee am Ziel auf’s Haus.“ Der Tourist blickt neugierig auf sein Handy.
-Das Setup | ~20 Sek. | Bild: Point-of-View-Shot auf das Smartphone des Touristen.Aktion: Wir sehen eine schnelle, unkomplizierte Registrierung. Die Person wählt die Mission „City Explorer“ aus. Eine Karte erscheint mit drei Markierungen (Checkpoints) quer durch die Stadt und einem „Belohnungs-Icon“ bei einem Café.
-Die Mission | ~30 Sek. | Bild: Eine Montage des radelnden Touristen.Aktion:1. Erreicht Punkt A (z. B. ein Brunnen); das Handy vibriert und zeigt „Checkpoint erreicht“.2. Schnelle Schnitte: Fahrt durch einen Park zu Punkt B.3. Ankunft bei Punkt C (ein Aussichtspunkt). Die App aktualisiert sich: „Mission abgeschlossen! Gutschein freigeschaltet.“
-Behind-the-Scenes | ~20 Sek. | Bild: Der Tourist fährt weiter Richtung Café. Eine saubere Grafik-Einblendung erscheint über dem Videomaterial.Voiceover: „Lokale Partner erstellen diese Routen, um dir versteckte Schätze der Stadt zu zeigen. Du entdeckst die besten Sehenswürdigkeiten und sie belohnen deine nachhaltige Reise.“
-Die Belohnung | ~15 Sek. | Bild: Der Tourist hält vor einem gemütlichen Café.Aktion: Drinnen zeigt er dem Barista einen QR-Code in der App. Der Barista scannt ihn, nickt und schiebt einen frischen Kaffee über den Tresen.Abschluss: Der Tourist nimmt den ersten Schluck und wirkt sichtlich zufrieden, während das Logo und die Website-URL eingeblendet werden.
+**Style & Execution**
 
-
-**Stil & Umsetzung**
-
-- Mischung aus Screen-Recordings der Webapp und kurzen Realaufnahmen in Zürich (Velowege, Recycling-Stationen, lokale Shops)
-- Modernes, cleanes Design mit Texteinblendungen und Animationen
-- Hintergrundmusik: energetisch aber unaufdringlich, lizenzfrei
-- Storytelling über Text-Overlays und visuelle Führung, alternativ mit Voice-Over
+- Mix of screen recordings of the web app and short live-action shots in Zurich (bike paths, recycling stations, local shops)
+- Modern, clean design with text overlays and animations
+- Background music: energetic but unobtrusive, royalty-free
+- Storytelling via text overlays and visual guidance, alternatively with voice-over
 
 **Tooling**
 
-Schnitt und Produktion mit CapCut, DaVinci Resolve oder ähnlichem Tool. Screen-Recordings via OBS oder direkt vom Browser. Realaufnahmen mit Smartphone in Zürich.
+Editing and production with CapCut, DaVinci Resolve or a similar tool. Screen recordings via OBS or directly from the browser. Live-action shots with a smartphone in Zurich.
