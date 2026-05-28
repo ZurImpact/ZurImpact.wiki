@@ -15,7 +15,7 @@ Overview of all project meetings.
 | Time | 10:00 |
 | Location / Link | ZHAW O5.03 |
 | Sprint | Sprint 1 (Kickoff) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
 
 **Role Distribution**
@@ -90,7 +90,7 @@ Overview of all project meetings.
 | Time | 10:00 |
 | Location / Link | ZHAW, Lagerstrasse 41 |
 | Sprint | Sprint 1 (Review) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
 
 **Sprint Goal**
@@ -133,7 +133,7 @@ CI/CD problems in combination with limitations of the ZHAW GitHub infrastructure
 | Time | 11:00 |
 | Location / Link | ZHAW, Lagerstrasse 41 |
 | Sprint | Sprint 2 (Kickoff) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
 
 **Sprint Goal**
@@ -161,7 +161,7 @@ Define and implement the MVP – the web application should be available as a fu
 | Time | 17:30 – 19:00 |
 | Location / Link | O5.10 |
 | Sprint | Sprint 2 → Sprint 3 |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint 2 Review**
@@ -229,7 +229,7 @@ Define and implement the MVP – the web application should be available as a fu
 - Create & implement PostgreSQL version check story → Colin
 - Establish endpoint clarification in feature discussions from now on → All
 
-*Minutes taken by Simon | 10.04.2026*
+*Notes taken by Simon | 10.04.2026*
 
 ---
 
@@ -241,7 +241,7 @@ Define and implement the MVP – the web application should be available as a fu
 | Time | 10:30 |
 | Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 3 (Review & Retro) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
@@ -279,7 +279,7 @@ Some tasks were not completed as planned, but this was not a blocker.
 - Items not completed were carried over to Sprint 4
 - Open questions were clarified in the meeting
 
-*Minutes taken by Simon | 17.04.2026*
+*Notes taken by Simon | 17.04.2026*
 
 ---
 
@@ -291,7 +291,7 @@ Some tasks were not completed as planned, but this was not a blocker.
 | Time | 10:00 |
 | Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 4 (Kickoff) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
@@ -321,7 +321,7 @@ Promotional video according to the defined concept (see Non-Tech Product page).
 - Sprint 4 backlog was defined together and stories created
 - Open questions about acceptance criteria and story splitting were clarified in the meeting
 
-*Minutes taken by Simon | 17.04.2026*
+*Notes taken by Simon | 17.04.2026*
 
 ---
 
@@ -333,7 +333,7 @@ Promotional video according to the defined concept (see Non-Tech Product page).
 | Time | 20:15 |
 | Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 4 (Review & Retro) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
@@ -365,7 +365,7 @@ Some tasks were not completed as planned, but this was not a blocker.
 - Handling of unassigned stories: The originally responsible person is in charge of reassigning the story if they cannot get to it for time reasons.
 - Newly created tasks should land in the status "Discussed" and be discussed in the next meeting. These were mostly tasks that were never assigned.
 
-*Minutes taken by Simon | 04.05.2026*
+*Notes taken by Simon | 04.05.2026*
 
 ---
 
@@ -377,7 +377,7 @@ Some tasks were not completed as planned, but this was not a blocker.
 | Time | 20:15 |
 | Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 5 (KickOff) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
@@ -396,7 +396,7 @@ The non-tech product is already defined. The recordings are to be made in Sprint
 - FAQ Page – common questions about the project should be answerable there
 - About Us Page – short description of what the project aims to achieve and who is involved
 
-*Minutes taken by Simon | 04.05.2026*
+*Notes taken by Simon | 04.05.2026*
 
 ---
 
@@ -408,7 +408,7 @@ The non-tech product is already defined. The recordings are to be made in Sprint
 | Time | 10:30 |
 | Location / Link | ZHAW O5.15 |
 | Sprint | Sprint 5 (Review & Retro) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
@@ -428,7 +428,7 @@ The main goals of Sprint 5 were achieved.
 - Illness case in the team → Taking over was difficult, story updates were missing. Measure: The team was actively informed that story comments are important. The PL (Simon) will track this more actively.
 - Updates to stories were sometimes too late, shortly before the meeting. Measure: When the sprint closing meeting takes place on Friday, all stories must already be completed by Wednesday evening. → The PL (Simon) will track this.
 
-*Minutes taken by Simon | 15.05.2026*
+*Notes taken by Simon | 15.05.2026*
 
 ---
 
@@ -440,7 +440,7 @@ The main goals of Sprint 5 were achieved.
 | Time | 11:00 |
 | Location / Link | ZHAW O5.15 |
 | Sprint | Sprint 6 (KickOff) |
-| Minute taker | Simon |
+| Lead | Simon |
 | Attendees | Simon, Colin, Denis, Myriam, Robin, Tim |
 
 **Sprint Goal**
@@ -467,4 +467,4 @@ The corresponding film will also be edited together.
 - Review ADR documentation backend and supplement if needed
 - General review & review of the ADR documentation
 
-*Minutes taken by Simon | 15.05.2026*
+*Notes taken by Simon | 15.05.2026*
