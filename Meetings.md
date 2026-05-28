@@ -1,390 +1,402 @@
-Übersicht aller Projekt-Meetings.
- 
-| Typ | Beschreibung |
+Overview of all project meetings.
+
+| Type | Description |
 |---|---|
-| Sprint Kickoff | Start eines neuen Sprints – Ziele, Backlog, Aufgabenverteilung |
-| Sprint Review & Retro | Abschluss eines Sprints – Was wurde fertig? Feedback, Retro, Backlog-Anpassungen |
- 
+| Sprint Kickoff | Start of a new sprint – goals, backlog, task distribution |
+| Sprint Review & Retro | Conclusion of a sprint – What was completed? Feedback, retro, backlog adjustments |
+
 ---
- 
+
 ## Sprint 1 Kickoff Meeting – 06.03.2026
- 
+
 | | |
 |---|---|
-| Datum | 06.03.2026 |
-| Zeit | 10:00 |
-| Ort / Link | ZHAW O5.03 |
+| Date | 06.03.2026 |
+| Time | 10:00 |
+| Location / Link | ZHAW O5.03 |
 | Sprint | Sprint 1 (Kickoff) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
- 
-**Rollenverteilung**
- 
-| Rolle | Lead | Mitglieder |
+| Minute taker | Simon |
+| Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
+
+**Role Distribution**
+
+| Role | Lead | Members |
 |---|---|---|
 | Project Lead | Simon | – |
 | Frontend | Tim | Myriam, Denis |
 | Backend | Angelo | Robin, Umut, Colin |
 | Infrastructure | Alex | Denis |
- 
-**Besprochene Themen**
- 
-- Rollenverteilung & Teamorganisation festgelegt
-- Produktvision ZürImpact: Detaillierung der Projektidee, Hauptfeatures, Ziele und Risiken
-- Basisarchitektur und Technologie-Stack definiert (Frontend: React 19 + TypeScript + Tailwind; Backend: Java 24 + Spring Boot + JPA/Hibernate + PostgreSQL; Infra: ZHAW Kubernetes / ArgoCD)
-- Erstellung von zwei Repositories: ein Repo für Frontend & Backend, ein separates Repo für Infrastruktur (Kubernetes/IaC)
-- Infrastruktur läuft auf dem ZHAW-eigenen Kubernetes-Cluster
-- Testing-Konzept besprochen: Unit-Tests, Integration-Tests, UI-Tests (automatisiert via CI/CD)
-- Projektmanagement-Tool: Jira (Atlassian) für Backlog, Planning, Sprints
-- Product Backlog: Erste User-Stories und Features werden parallel zur Produktvision erarbeitet
-- Coding-Standards: werden in der technischen Architekturdokumentation festgehalten
-- Möglichkeit als ZHAW Spin-off aufzutreten und aus dem Startup-Topf finanziert zu werden
-- Domain-Beschaffung: .org Domain für ZürImpact
-**Beschlüsse & Entscheidungen**
- 
-- Produktvision wird von Colin erstellt und soll gleichzeitig als Pitchdeck für das Projekt dienen
-- Technische Architekturdokumentation übernimmt Umut, damit die Abgabefrist eingehalten werden kann
-- Infrastruktur läuft auf dem ZHAW Kubernetes-Cluster (kein externer Cloud-Provider nötig)
-- Datenbankverbindung über JPA/Hibernate mit Flyway für Migrations-Management
-- Anfrage an Dozenten (ZHAW Spin-off & Finanzierung): Umut und Colin teilen sich die Aufgabe
-- Jira als zentrales PM-Tool, GitHub Wiki / Confluence für Dokumentation
+
+**Topics Discussed**
+
+- Role distribution & team organization defined
+- Product vision ZürImpact: detailing of the project idea, main features, goals and risks
+- Base architecture and technology stack defined (Frontend: React 19 + TypeScript + Tailwind; Backend: Java 24 + Spring Boot + JPA/Hibernate + PostgreSQL; Infra: ZHAW Kubernetes / ArgoCD)
+- Creation of two repositories: one repo for frontend & backend, a separate repo for infrastructure (Kubernetes/IaC)
+- Infrastructure runs on ZHAW's own Kubernetes cluster
+- Testing concept discussed: unit tests, integration tests, UI tests (automated via CI/CD)
+- Project management tool: Jira (Atlassian) for backlog, planning, sprints
+- Product backlog: first user stories and features are developed in parallel with the product vision
+- Coding standards: documented in the technical architecture documentation
+- Possibility of operating as a ZHAW spin-off and being funded from the startup fund
+- Domain acquisition: .org domain for ZürImpact
+
+**Resolutions & Decisions**
+
+- Product vision is created by Colin and should also serve as the pitch deck for the project
+- Umut takes over the technical architecture documentation so that the submission deadline can be met
+- Infrastructure runs on the ZHAW Kubernetes cluster (no external cloud provider needed)
+- Database connection via JPA/Hibernate with Flyway for migration management
+- Inquiry to the lecturer (ZHAW spin-off & funding): Umut and Colin share the task
+- Jira as central PM tool, GitHub Wiki / Confluence for documentation
+
 **Action Items**
- 
-| Aufgabe | Verantwortlich | Bereich | Fällig |
+
+| Task | Responsible | Area | Due |
 |---|---|---|---|
-| Produktvision erstellen (inkl. Pitchdeck-Format) | Colin | PM | Ende Sprint 1 |
-| ZHAW Spin-off & Finanzierung beim Dozenten anfragen | Umut | PM | KW 11 |
-| Beim Dozenten anfragen, ob ZHAW im Projekt erwähnt werden darf | Colin | PM | KW 11 |
-| Technische Architekturdokumentation erstellen | Umut | Alle | Ende Sprint 1 |
-| Frontend Tech-Dokumentation | Tim | Frontend | Ende Sprint 1 |
-| Backend Tech-Dokumentation | Angelo | Backend | Ende Sprint 1 |
-| Spring Boot Backend aufsetzen & Datenbankanbindung (JPA/Hibernate + Flyway) | Colin | Backend | Ende Sprint 1 |
-| Architecture-Dokumentation gegenlesen / cross-referenzieren | Robin | Backend | Ende Sprint 1 |
-| Wireframes hochladen (Figma / Repository) | Myriam | Frontend | Ende Sprint 1 |
-| GitHub Actions CI/CD Pipeline erstellen (Checks + Deployment-Vorbereitung) | Denis | Infra | Ende Sprint 1 |
-| Pitchdeck ZürImpact vorbereiten & .org Domain kaufen | Denis | PM | Ende Sprint 1 |
-| Kubernetes-Infrastruktur (ZHAW) finalisieren & Cluster-Setup abschliessen | Alex | Infra | Ende Sprint 1 |
-| Zwei GitHub Repositories anlegen (App-Repo + Infra-Repo) & Zugriffsrechte vergeben | Simon / Alex | Infra | KW 11 |
-| Jira-Projekt einrichten: Backlog anlegen, erste User-Stories erfassen | Simon | PM | KW 11 |
-| Projekteintrag erstellen mit Links auf Tooling & Dokumentation | Simon | PM | KW 11 |
- 
+| Create product vision (incl. pitch deck format) | Colin | PM | End of Sprint 1 |
+| Inquire with the lecturer about ZHAW spin-off & funding | Umut | PM | CW 11 |
+| Ask the lecturer whether ZHAW may be mentioned in the project | Colin | PM | CW 11 |
+| Create technical architecture documentation | Umut | All | End of Sprint 1 |
+| Frontend tech documentation | Tim | Frontend | End of Sprint 1 |
+| Backend tech documentation | Angelo | Backend | End of Sprint 1 |
+| Set up Spring Boot backend & database connection (JPA/Hibernate + Flyway) | Colin | Backend | End of Sprint 1 |
+| Proofread / cross-reference architecture documentation | Robin | Backend | End of Sprint 1 |
+| Upload wireframes (Figma / repository) | Myriam | Frontend | End of Sprint 1 |
+| Create GitHub Actions CI/CD pipeline (checks + deployment preparation) | Denis | Infra | End of Sprint 1 |
+| Prepare ZürImpact pitch deck & buy .org domain | Denis | PM | End of Sprint 1 |
+| Finalize Kubernetes infrastructure (ZHAW) & complete cluster setup | Alex | Infra | End of Sprint 1 |
+| Create two GitHub repositories (app repo + infra repo) & assign access rights | Simon / Alex | Infra | CW 11 |
+| Set up Jira project: create backlog, capture first user stories | Simon | PM | CW 11 |
+| Create project entry with links to tooling & documentation | Simon | PM | CW 11 |
+
 **Jira Tasks / Stories**
- 
-- Erste User-Stories und Features wurden im Backlog erfasst
-- Jira-Projekt wurde eingerichtet und Sprint 1 Board konfiguriert
-- Offene Fragen zur Story-Struktur und Akzeptanzkriterien wurden im Meeting geklärt
-**Notizen & offene Punkte**
- 
-> Product-Backlog und User-Stories werden parallel zur Produktvision aufgebaut. Ziel: Am Ende von Sprint 1 liegt eine vollständige Produktvision vor, die direkt als Basis für die Projektdokumentation und als Pitchdeck dienen kann. Testing-Konzept (Unit-, Integration-, UI-Tests) wird im Laufe des Sprints umgesetzt und in der Sprint Review demonstriert.
- 
+
+- First user stories and features were captured in the backlog
+- Jira project was set up and the Sprint 1 board configured
+- Open questions about story structure and acceptance criteria were clarified in the meeting
+
+**Notes & Open Points**
+
+> Product backlog and user stories are built up in parallel with the product vision. Goal: By the end of Sprint 1, a complete product vision is available that can directly serve as the basis for the project documentation and as a pitch deck. The testing concept (unit, integration, UI tests) will be implemented over the course of the sprint and demonstrated in the sprint review.
+
 ---
- 
+
 ## Sprint 1 Review – 20.03.2026
- 
+
 | | |
 |---|---|
-| Datum | 20.03.2026 |
-| Zeit | 10:00 |
-| Ort / Link | ZHAW, Lagerstrasse 41 |
+| Date | 20.03.2026 |
+| Time | 10:00 |
+| Location / Link | ZHAW, Lagerstrasse 41 |
 | Sprint | Sprint 1 (Review) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
- 
+| Minute taker | Simon |
+| Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
+
 **Sprint Goal**
- 
-Teamstruktur und Rollenverteilung aufbauen, die Projektplanung für die kommenden Sprints definieren, die technische Infrastruktur aufsetzen und das Grundfundament für das Projekt legen.
- 
-**Demo – Fertiggestellte Features**
- 
-- Wireframes und UI-Design für die Webapplikation erstellt
-- Kubernetes-Hosting auf dem ZHAW-Cluster aufgeschaltet
-- GitHub Repositories (App-Repo + Infra-Repo) erstellt und Zugriffsrechte vergeben
-- Grundlegende Frontend- und Backend-Applikation aufgebaut
-- CI/CD Pipeline mit GitHub Actions in einer ersten Version aufgesetzt
-**Nicht fertiggestellte Items**
- 
-CI/CD-Probleme in Kombination mit Einschränkungen der ZHAW-GitHub-Infrastruktur verhinderten ein funktionierendes Deployment auf Staging.
- 
-**Retrospektive & Beschlüsse**
- 
-- **GitHub-Wechsel** – Umzug von ZHAW GitHub auf öffentliches github.com, um Einschränkungen beim Deployment und bei der CI/CD-Pipeline zu eliminieren.
-- **CI/CD forcieren** – Staging-Umgebung muss priorisiert online gebracht werden, damit das Team kontinuierlich deployen und testen kann.
-- **MVP-Definition** – Klare Definition eines Minimum Viable Products, damit ein funktionsfähiges Grundprodukt als Ziel für den nächsten Sprint steht.
-- **Agile Planung** – Bisherige Meilensteinplanung verwerfen und auf agiles Arbeiten umstellen. Statt starrer Gesamtplanung werden einzelne, erreichbare Milestones pro Sprint angepeilt.
-- **Rollenklärung** – Rollen im Team werden nochmals explizit geklärt. Teammitglieder melden sich proaktiv, falls ihre Aufgaben nicht realistisch sind oder Unterstützung benötigt wird.
-- **Dokumentation** – Dokumentationen werden nicht mehr als Markdown-Dateien im Repository gespeichert, sondern neu im GitHub Wiki geführt.
+
+Build up team structure and role distribution, define the project planning for the upcoming sprints, set up the technical infrastructure and lay the basic foundation for the project.
+
+**Demo – Completed Features**
+
+- Wireframes and UI design for the web application created
+- Kubernetes hosting on the ZHAW cluster brought online
+- GitHub repositories (app repo + infra repo) created and access rights assigned
+- Basic frontend and backend application set up
+- CI/CD pipeline with GitHub Actions set up in a first version
+
+**Items Not Completed**
+
+CI/CD problems in combination with limitations of the ZHAW GitHub infrastructure prevented a working deployment to staging.
+
+**Retrospective & Resolutions**
+
+- **GitHub switch** – Migration from ZHAW GitHub to public github.com in order to eliminate limitations in deployment and the CI/CD pipeline.
+- **Force CI/CD** – The staging environment must be prioritized and brought online so that the team can continuously deploy and test.
+- **MVP definition** – Clear definition of a minimum viable product so that a functional base product stands as the goal for the next sprint.
+- **Agile planning** – Discard the previous milestone planning and switch to agile working. Instead of rigid overall planning, individual, achievable milestones per sprint are targeted.
+- **Role clarification** – Roles in the team are again explicitly clarified. Team members proactively speak up if their tasks are not realistic or if support is needed.
+- **Documentation** – Documentation is no longer stored as Markdown files in the repository, but newly maintained in the GitHub Wiki.
+
 **Jira Tasks / Stories**
- 
-- Offene Tasks und Stories aus Sprint 1 wurden reviewt und der aktuelle Stand besprochen
-- Offene Fragen zu laufenden Stories wurden im Meeting geklärt
+
+- Open tasks and stories from Sprint 1 were reviewed and the current status discussed
+- Open questions about ongoing stories were clarified in the meeting
+
 ---
- 
+
 ## Sprint 2 Kickoff – 20.03.2026
- 
+
 | | |
 |---|---|
-| Datum | 20.03.2026 |
-| Zeit | 11:00 |
-| Ort / Link | ZHAW, Lagerstrasse 41 |
+| Date | 20.03.2026 |
+| Time | 11:00 |
+| Location / Link | ZHAW, Lagerstrasse 41 |
 | Sprint | Sprint 2 (Kickoff) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
- 
+| Minute taker | Simon |
+| Attendees | Simon, Angelo, Robin, Umut, Colin, Tim, Myriam, Denis, Alex |
+
 **Sprint Goal**
- 
-Das MVP definieren und umsetzen – die Webapplikation soll als funktionsfähiges Grundprodukt auf der Staging-Umgebung verfügbar sein. Dazu wird zuerst der genaue Scope des MVPs festgelegt und anschliessend die Umsetzung der definierten Kernfeatures durchgeführt.
- 
-**Beschlüsse & Entscheidungen**
- 
-- **Kernfeature GPS-Karte** – Als zentrale Funktion des MVPs wird eine kartenbasierte GPS-Funktion definiert. Nutzer werden anhand ihres GPS-Standorts lokalisiert.
-- **GPS-Validierung** – Aufgaben werden durch GPS-basierte Standortprüfung validiert. Sobald alle erforderlichen Punkte besucht wurden, erhält der Nutzer eine Bestätigung über den erfolgreichen Abschluss der Aufgabe.
-- **Dashboard-Übersicht** – Im Dashboard wird eine Übersicht aller verfügbaren Aufgaben angezeigt, damit Nutzer sehen können, welche weiteren Aufgaben noch erledigt werden können.
+
+Define and implement the MVP – the web application should be available as a functional base product on the staging environment. To this end, the exact scope of the MVP is defined first, followed by the implementation of the defined core features.
+
+**Resolutions & Decisions**
+
+- **Core feature GPS map** – As the central function of the MVP, a map-based GPS function is defined. Users are located based on their GPS position.
+- **GPS validation** – Tasks are validated through GPS-based location checks. Once all required points have been visited, the user receives a confirmation of the successful completion of the task.
+- **Dashboard overview** – The dashboard displays an overview of all available tasks, so that users can see which further tasks can still be completed.
+
 **Jira Tasks / Stories**
- 
-- Sprint 2 Backlog wurde gemeinsam definiert und Stories für die MVP-Umsetzung angelegt
-- Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
+
+- Sprint 2 backlog was defined together and stories for the MVP implementation created
+- Open questions about acceptance criteria and story splitting were clarified in the meeting
+
 ---
- 
+
 ## Sprint 2 Review & Sprint 3 Planning – 08.04.2026
- 
+
 | | |
 |---|---|
-| Datum | 08.04.2026 |
-| Zeit | 17:30 – 19:00 |
-| Ort / Link | O5.10 |
+| Date | 08.04.2026 |
+| Time | 17:30 – 19:00 |
+| Location / Link | O5.10 |
 | Sprint | Sprint 2 → Sprint 3 |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
- 
+| Minute taker | Simon |
+| Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
 **Sprint 2 Review**
- 
-**Sprint Goal:** Das MVP soll vollständig gebaut sein. Ziel war es, alle Kernfeatures bis Ende Sprint 2 fertigzustellen und eine funktionsfähige Demo-Version bereitzustellen.
- 
-**Demo – Fertiggestellte Features:**
-- GPS-basierter Task-Abschluss: Nutzer können sich physisch durch die Stadt bewegen. Tasks werden anhand des GPS-Standorts erkannt und können so abgeschlossen werden.
-**Nicht fertiggestellte Items:**
- 
-| Story / Ticket | Grund | Nächster Sprint? |
+
+**Sprint Goal:** The MVP should be fully built. The goal was to complete all core features by the end of Sprint 2 and to provide a functional demo version.
+
+**Demo – Completed Features:**
+- GPS-based task completion: Users can physically move through the city. Tasks are recognized based on the GPS position and can thus be completed.
+
+**Items Not Completed:**
+
+| Story / Ticket | Reason | Next sprint? |
 |---|---|---|
-| Task Frontend & Backend – Documentation | Ongoing Task – alle anderen Items waren abgeschlossen | Ja – weiterführend |
- 
-**Retrospektive & Beschlüsse:**
- 
-- **Frontend / Backend Abstimmung** – Problem: Absprache zwischen FE und BE bezüglich Endpunkten war unzureichend. Beschluss: Bei jeder Diskussion zu neuen Features müssen die betroffenen API-Endpunkte explizit besprochen werden.
-- **Feiertage & Ferienplanung** – Problem: Aufgrund der Osterfeiertage wurden einige Tasks verspätet abgegeben. Beschluss: Zukünftig wird bei der Sprint-Planung ein expliziter Puffer für Feiertage und Ferien eingerechnet.
-- **Pull Requests** – Problem: Mehrere Pull Requests waren zum Meeting-Zeitpunkt noch offen. Beschluss: Je 1 dedizierter Approver für FE und BE. Nach jedem PR wird der Link direkt in der jeweiligen Jira-Story hinterlegt.
-- **Jira – Task-Pflege** – Problem: Einige Tasks in Jira waren nicht auf dem aktuellen Stand. Beschluss: Tasks müssen zeitnah aktualisiert werden. Kommentare und Story-Format werden in einer Jira-Strategie dokumentiert.
-**Meeting-Struktur (ab sofort):**
- 
-| Tag | Format |
+| Task Frontend & Backend – Documentation | Ongoing task – all other items were completed | Yes – continued |
+
+**Retrospective & Resolutions:**
+
+- **Frontend / Backend coordination** – Problem: Coordination between FE and BE regarding endpoints was insufficient. Resolution: For every discussion of new features, the affected API endpoints must be explicitly discussed.
+- **Holidays & vacation planning** – Problem: Due to the Easter holidays, some tasks were delivered late. Resolution: In the future, an explicit buffer for holidays and vacations is factored into sprint planning.
+- **Pull requests** – Problem: Several pull requests were still open at the time of the meeting. Resolution: 1 dedicated approver each for FE and BE. After every PR, the link is added directly to the respective Jira story.
+- **Jira – task maintenance** – Problem: Some tasks in Jira were not up to date. Resolution: Tasks must be updated promptly. Comments and story format are documented in a Jira strategy.
+
+**Meeting Structure (effective immediately):**
+
+| Day | Format |
 |---|---|
-| Montag | Hybrid – Teams oder physisch vor Ort |
-| Freitag | Physisch vor Ort |
- 
+| Monday | Hybrid – Teams or physically on site |
+| Friday | Physically on site |
+
 **Sprint 3 Planning**
- 
-**Sprint Goal:** Point System implementieren & Security Hardening – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
- 
+
+**Sprint Goal:** Implement point system & security hardening – the system is extended by a points system and the codebase is secured and refactored.
+
 **Sprint Backlog:**
- 
-| Thema | Beschreibung | Verantwortlich |
+
+| Topic | Description | Responsible |
 |---|---|---|
-| Security Hardening | Sicherheitsmassnahmen in der gesamten Applikation implementieren | Team |
-| Refactoring | Code-Qualität verbessern, Duplikate entfernen | Team |
-| Controller Splitting | Controllers aufteilen – Subactions sollen nicht mehr im Haupt-Controller verarbeitet werden | Team |
-| Point System | Punktesystem für Nutzer implementieren | Team |
-| PostgreSQL Version Check | Sicherstellen, dass PostgreSQL Version 21 verwendet wird | Colin |
- 
-**Offene Punkte & Entscheidungen:**
- 
-| # | Thema | Verantwortlich | Deadline |
+| Security Hardening | Implement security measures across the entire application | Team |
+| Refactoring | Improve code quality, remove duplicates | Team |
+| Controller Splitting | Split controllers – subactions should no longer be processed in the main controller | Team |
+| Point System | Implement a points system for users | Team |
+| PostgreSQL Version Check | Ensure that PostgreSQL version 21 is used | Colin |
+
+**Open Points & Decisions:**
+
+| # | Topic | Responsible | Deadline |
 |---|---|---|---|
-| 1 | GitHub ZHAW Repos löschen (public auf github.com – Verwechslungsgefahr) | Simon | ASAP |
-| 2 | Jira-Strategie dokumentieren: Kommentare & Story-Format definieren | Simon | Sprint 3 Start |
-| 3 | Pull Request Approver festlegen (1× FE, 1× BE) | Team | Sprint 3 Start |
-| 4 | PostgreSQL Version auf 21 prüfen und sicherstellen | Colin | Sprint 3 |
- 
+| 1 | Delete GitHub ZHAW repos (public on github.com – risk of confusion) | Simon | ASAP |
+| 2 | Document Jira strategy: define comments & story format | Simon | Sprint 3 start |
+| 3 | Define pull request approver (1× FE, 1× BE) | Team | Sprint 3 start |
+| 4 | Check and ensure PostgreSQL version is 21 | Colin | Sprint 3 |
+
 **Jira Tasks / Stories**
- 
-- Offene Tasks aus Sprint 2 wurden reviewt, offene Pull Requests direkt im Meeting abgearbeitet
-- Sprint 3 Backlog wurde gemeinsam geplant und Stories angelegt
-- Beschluss: Jira-Tasks müssen zeitnah aktualisiert werden, Kommentar- und Story-Format wird in einer Jira-Strategie dokumentiert
-- Offene Fragen zu Task-Zuständigkeiten und Story-Umfang wurden im Meeting geklärt
-**Nächste Schritte:**
-- GitHub ZHAW Repos löschen → Simon
-- Jira Tasks auf aktuellen Stand bringen → Alle
-- PR-Approver festlegen (FE & BE) → Team
-- Jira-Strategie für Kommentare / Story-Format erstellen → Simon
-- PostgreSQL Version Check Story anlegen & umsetzen → Colin
-- Endpoint-Klärung bei Feature-Diskussionen ab sofort etablieren → Alle
-*Protokoll erstellt von Simon | 10.04.2026*
- 
+
+- Open tasks from Sprint 2 were reviewed, open pull requests handled directly in the meeting
+- Sprint 3 backlog was planned together and stories created
+- Resolution: Jira tasks must be updated promptly, comment and story format is documented in a Jira strategy
+- Open questions about task responsibilities and story scope were clarified in the meeting
+
+**Next Steps:**
+- Delete GitHub ZHAW repos → Simon
+- Bring Jira tasks up to date → All
+- Define PR approver (FE & BE) → Team
+- Create Jira strategy for comments / story format → Simon
+- Create & implement PostgreSQL version check story → Colin
+- Establish endpoint clarification in feature discussions from now on → All
+
+*Minutes taken by Simon | 10.04.2026*
+
 ---
- 
+
 ## Sprint 3 Review & Retro – 17.04.2026
 
 | | |
 |---|---|
-| Datum | 17.04.2026 |
-| Zeit | 10:30 |
-| Ort / Link | ZHAW O5.05 |
+| Date | 17.04.2026 |
+| Time | 10:30 |
+| Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 3 (Review & Retro) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-Point System implementieren & Security Hardening – das System wird durch ein Punktesystem erweitert und die Codebasis gesichert sowie refactored.
+Implement point system & security hardening – the system is extended by a points system and the codebase is secured and refactored.
 
-**Demo – Fertiggestellte Features**
+**Demo – Completed Features**
 
-- Punktesystem implementiert: Beim Abschliessen einer Aufgabe werden die Punkte dem Nutzer korrekt gutgeschrieben
-- Security Hardening im Backend umgesetzt sowie zusätzliche Sicherheitsmassnahmen in der Infrastruktur implementiert
-- Refactoring der Codebasis durchgeführt
+- Points system implemented: When completing a task, the points are correctly credited to the user
+- Security hardening implemented in the backend as well as additional security measures implemented in the infrastructure
+- Refactoring of the codebase carried out
 
-**Nicht fertiggestellte Items**
+**Items Not Completed**
 
-| Story / Ticket | Grund | Nächster Sprint? |
+| Story / Ticket | Reason | Next sprint? |
 |---|---|---|
-| Infrastruktur-Dokumentation | Muss noch näher geprüft und vervollständigt werden | Ja |
-| GPS Debugging (Frontend) | Debugging-Funktion für die Staging-Umgebung konnte nicht abgeschlossen werden | Ja – Sprint 4 |
+| Infrastructure documentation | Still needs to be examined more closely and completed | Yes |
+| GPS Debugging (Frontend) | Debugging function for the staging environment could not be completed | Yes – Sprint 4 |
 
-Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+Some tasks were not completed as planned, but this was not a blocker.
 
-**Retrospektive & Beschlüsse**
+**Retrospective & Resolutions**
 
-*Was lief gut:*
-- Die Endpoints wurden in diesem Sprint klarer definiert, was Missverständnisse zwischen Frontend und Backend deutlich reduziert hat. Dieser Ansatz soll beibehalten werden.
+*What went well:*
+- The endpoints were defined more clearly in this sprint, which significantly reduced misunderstandings between frontend and backend. This approach should be maintained.
 
-*Verbesserungen & Beschlüsse:*
-- **ADR-Dokumentation** – Wer einen Punkt einbringt, dokumentiert auch die zugehörige ADR. Verantwortlich für die Einführung: Umut.
-- **Story-Updates vor Meetings** – Am Abend vor dem Meeting müssen alle Stories auf dem aktuellen Stand sein. Simon prüft dies jeweils vor allen Meetings.
-- **PR-Verantwortliche pro Woche** – Es wird ein wöchentlich rotierender PR-Approver pro Team definiert. Nächste Woche: Robin (Backend), Myriam (Frontend). Koordination durch Simon.
+*Improvements & Resolutions:*
+- **ADR documentation** – Whoever introduces a point also documents the corresponding ADR. Responsible for the introduction: Umut.
+- **Story updates before meetings** – On the evening before the meeting, all stories must be up to date. Simon checks this before every meeting.
+- **PR responsible per week** – A weekly rotating PR approver per team is defined. Next week: Robin (Backend), Myriam (Frontend). Coordination by Simon.
 
 **Jira Tasks / Stories**
 
-- Offene Tasks und Stories aus Sprint 3 wurden reviewt und der aktuelle Stand besprochen
-- Nicht abgeschlossene Items wurden für Sprint 4 übernommen
-- Offene Fragen wurden im Meeting geklärt
+- Open tasks and stories from Sprint 3 were reviewed and the current status discussed
+- Items not completed were carried over to Sprint 4
+- Open questions were clarified in the meeting
 
-*Protokoll erstellt von Simon | 17.04.2026*
- 
+*Minutes taken by Simon | 17.04.2026*
+
 ---
 
 ## Sprint 4 Kickoff 17.04.2026
 
 | | |
 |---|---|
-| Datum | 17.04.2026 |
-| Zeit | 10:00 |
-| Ort / Link | ZHAW O5.05 |
+| Date | 17.04.2026 |
+| Time | 10:00 |
+| Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 4 (Kickoff) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-Voucher Redemption, User Management und Action-Erstellung implementieren, Bugfixes durchführen sowie das Non-Tech Produkt (Promotionsvideo) starten.
+Implement voucher redemption, user management and action creation, perform bug fixes, and start the non-tech product (promotional video).
 
-**Non-Tech Produkt**
+**Non-Tech Product**
 
-Verantwortlich: Colin, Robin & Simon
-Promotionsvideo gemäss definiertem Konzept (siehe Non-Tech Produkt Seite).
+Responsible: Colin, Robin & Simon
+Promotional video according to the defined concept (see Non-Tech Product page).
 
 **Sprint Backlog**
 
-| Story | Bereich | Beschreibung |
+| Story | Area | Description |
 |---|---|---|
-| Voucher Redemption | FE / BE | Einlösung von Vouchers durch Nutzer implementieren |
-| Creation of Actions | Frontend | Erstellen neuer Actions über das Frontend ermöglichen |
-| Mocked GPS Tests / Data | Frontend | Debugging-Boxen für simulierte GPS-Daten zum Testen einbauen |
-| User Management | Backend | Benutzerverwaltung implementieren, Strukturänderung notwendig |
-| SonarQube | Infra | SonarQube für statische Code-Analyse aufsetzen |
-| Arc42 → Wiki | Doku | Arc42-Dokumentation ins GitHub Wiki migrieren |
-| Bug: Action Refresh | Backend | Actions sollen nach Refresh weiterhin als ongoing angezeigt werden |
-| Translation of Text in DB | Backend | Übersetzbare Texte in der Datenbank hinterlegen |
+| Voucher Redemption | FE / BE | Implement redemption of vouchers by users |
+| Creation of Actions | Frontend | Enable creation of new actions via the frontend |
+| Mocked GPS Tests / Data | Frontend | Build in debugging boxes for simulated GPS data for testing |
+| User Management | Backend | Implement user management, structural change necessary |
+| SonarQube | Infra | Set up SonarQube for static code analysis |
+| Arc42 → Wiki | Docs | Migrate Arc42 documentation into the GitHub Wiki |
+| Bug: Action Refresh | Backend | Actions should continue to be shown as ongoing after a refresh |
+| Translation of Text in DB | Backend | Store translatable texts in the database |
 
 **Jira Tasks / Stories**
 
-- Sprint 4 Backlog wurde gemeinsam definiert und Stories angelegt
-- Offene Fragen zu Akzeptanzkriterien und Story-Aufteilung wurden im Meeting geklärt
+- Sprint 4 backlog was defined together and stories created
+- Open questions about acceptance criteria and story splitting were clarified in the meeting
 
-*Protokoll erstellt von Simon | 17.04.2026*
+*Minutes taken by Simon | 17.04.2026*
 
 ---
- 
+
 ## Sprint 4 Review & Retro – 04.05.2026
 
 | | |
 |---|---|
-| Datum | 04.05.2026 |
-| Zeit | 20:15 |
-| Ort / Link | ZHAW O5.05 |
+| Date | 04.05.2026 |
+| Time | 20:15 |
+| Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 4 (Review & Retro) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-Voucher Redemption, User Management und Action-Erstellung implementieren, Bugfixes durchführen sowie das Non-Tech Produkt (Promotionsvideo) starten.
+Implement voucher redemption, user management and action creation, perform bug fixes, and start the non-tech product (promotional video).
 
-**Demo – Fertiggestellte Features**
+**Demo – Completed Features**
 
 - 
 
-**Nicht fertiggestellte Items**
+**Items Not Completed**
 
-| Story / Ticket | Grund | Nächster Sprint? |
+| Story / Ticket | Reason | Next sprint? |
 |---|---|---|
-| Infrastruktur-Dokumentation | Muss noch näher geprüft und vervollständigt werden | Ja |
-| GPS Debugging (Frontend) | Debugging-Funktion für die Staging-Umgebung konnte nicht abgeschlossen werden | Ja – Sprint 4 |
-| Creation of Actions | Nicht erledigt aus zeitlichen Gründen | Ja – wird in den nächsten Sprint verschoben |
-| Language switch | Definiert: Englisch. Für den PoC nicht zwingend nötig, die Sprache kann später angepasst werden | Nein (geklärt) |
+| Infrastructure documentation | Still needs to be examined more closely and completed | Yes |
+| GPS Debugging (Frontend) | Debugging function for the staging environment could not be completed | Yes – Sprint 4 |
+| Creation of Actions | Not done for time reasons | Yes – moved to the next sprint |
+| Language switch | Defined: English. Not strictly necessary for the PoC, the language can be adjusted later | No (clarified) |
 
-Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein Blocker dar.
+Some tasks were not completed as planned, but this was not a blocker.
 
-**Retrospektive & Beschlüsse**
+**Retrospective & Resolutions**
 
-*Was lief gut:*
-- Verantwortliche Person für Pull Requests wurde definiert, diese definierten Personen haben pro Woche alles entsprechend reviewed
-- ADRs werden konsequent getrackt
+*What went well:*
+- A person responsible for pull requests was defined; these defined persons reviewed everything accordingly per week
+- ADRs are consistently tracked
 
-*Verbesserungen & Beschlüsse:*
-- Umgang mit nicht zugewiesenen Stories: Die ursprünglich verantwortliche Person ist dafür zuständig, die Story neu zuzuweisen, falls sie aus zeitlichen Gründen nicht dazu kommt.
-- Neu erstellte Tasks sollen im Status "Discussed" landen und im nächsten Meeting besprochen werden. Dabei handelte es sich mehrheitlich um Tasks, welche nie zugewiesen waren.
+*Improvements & Resolutions:*
+- Handling of unassigned stories: The originally responsible person is in charge of reassigning the story if they cannot get to it for time reasons.
+- Newly created tasks should land in the status "Discussed" and be discussed in the next meeting. These were mostly tasks that were never assigned.
 
-*Protokoll erstellt von Simon | 04.05.2026*
- 
+*Minutes taken by Simon | 04.05.2026*
+
 ---
 
 ## Sprint 5 Kickoff 04.05.2026
 
 | | |
 |---|---|
-| Datum | 04.05.2026 |
-| Zeit | 20:15 |
-| Ort / Link | ZHAW O5.05 |
+| Date | 04.05.2026 |
+| Time | 20:15 |
+| Location / Link | ZHAW O5.05 |
 | Sprint | Sprint 5 (KickOff) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Umut, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-Enhanced User Management & Frontend-Optimierung.
+Enhanced user management & frontend optimization.
 
-**Non-Tech Produkt**
+**Non-Tech Product**
 
-Das Non-Tech Produkt ist bereits definiert. Die Aufnahmen sollen in Sprint 5 & 6 gemacht werden.
+The non-tech product is already defined. The recordings are to be made in Sprint 5 & 6.
 
 **Sprint Backlog**
 
 - Complete User Management (Register, Login, Reset Password) – Enhanced
-- Datenbank mit Inhalten befüllen (Gifts etc.)
-- Landing Page – eine ansprechendere Landing Page gestalten
-- FAQ-Page – gängige Fragen zum Projekt sollen dort beantwortet werden können
-- About-Us-Page – kurze Beschreibung, was das Projekt erreichen möchte und wer dabei ist
+- Populate database with content (gifts, etc.)
+- Landing Page – design a more appealing landing page
+- FAQ Page – common questions about the project should be answerable there
+- About Us Page – short description of what the project aims to achieve and who is involved
 
-*Protokoll erstellt von Simon | 04.05.2026*
+*Minutes taken by Simon | 04.05.2026*
 
 ---
 
@@ -392,31 +404,31 @@ Das Non-Tech Produkt ist bereits definiert. Die Aufnahmen sollen in Sprint 5 & 6
 
 | | |
 |---|---|
-| Datum | 15.05.2026 |
-| Zeit | 10:30 |
-| Ort / Link | ZHAW O5.15 |
+| Date | 15.05.2026 |
+| Time | 10:30 |
+| Location / Link | ZHAW O5.15 |
 | Sprint | Sprint 5 (Review & Retro) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Colin, Denis, Myriam, Robin, Angelo, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Colin, Denis, Myriam, Robin, Angelo, Tim |
 
 **Sprint Goal**
 
-Enhanced User Management & Frontend-Optimierung.
+Enhanced user management & frontend optimization.
 
-**Nicht fertiggestellte Items**
+**Items Not Completed**
 
-Einige Tasks waren nicht wie geplant abgeschlossen, dies stellte jedoch kein ShowStoper dar.
-Die Hauptziele vom Sprint 5 wurden erreicht.
+Some tasks were not completed as planned, but this was not a showstopper.
+The main goals of Sprint 5 were achieved.
 
-**Retrospektive & Beschlüsse**
+**Retrospective & Resolutions**
 
-*Verbesserungen & Beschlüsse:*
-- Manual Testing der gesamten Applikation muss noch durchgeführt werden. Aktuell wurden die automatischen Tests durchgeführt, jedoch Bugs nicht bewusst manuell gesucht. → Verantwortlich: Simon
-- Übergabe an Umut hat sich etwas verzögert. Umut ist aufgrund von Gesundheit eine längere Zeit abwesend. Diese Übergabe wurde gemacht, jedoch auf den letzten möglichen Zeitpunkt. -> Massnahme: PL(Simon) wird dies in Zukunft genauer tracken und solche Abwesenheiten aktiver begleiten.
-- Krankheitsfall im Team → Übernahme war schwierig, Story-Updates haben gefehlt. Massnahme: Team wurde aktiv informiert, dass Story Kommentare wichtig sind. PL(Simon) wird dies aktiver tracken.
-- Updates zu Stories erfolgten teils zu spät, kurz vor dem Meeting. Massnahme: Wenn am Freitag jeweils das Sprint Abschluss Meeting stattfindet, müssen alle Stories bereits am Mittwochabend abgeschlossen sein. -> PL(Simon) wird dies tracken
+*Improvements & Resolutions:*
+- Manual testing of the entire application still needs to be carried out. Currently the automated tests were run, but bugs were not deliberately searched for manually. → Responsible: Simon
+- The handover to Umut was somewhat delayed. Umut is absent for a longer period due to health reasons. This handover was done, but at the last possible moment. → Measure: The PL (Simon) will track this more closely in the future and accompany such absences more actively.
+- Illness case in the team → Taking over was difficult, story updates were missing. Measure: The team was actively informed that story comments are important. The PL (Simon) will track this more actively.
+- Updates to stories were sometimes too late, shortly before the meeting. Measure: When the sprint closing meeting takes place on Friday, all stories must already be completed by Wednesday evening. → The PL (Simon) will track this.
 
-*Protokoll erstellt von Simon | 15.05.2026*
+*Minutes taken by Simon | 15.05.2026*
 
 ---
 
@@ -424,35 +436,35 @@ Die Hauptziele vom Sprint 5 wurden erreicht.
 
 | | |
 |---|---|
-| Datum | 15.05.2026 |
-| Zeit | 11:00 |
-| Ort / Link | ZHAW O5.15 |
+| Date | 15.05.2026 |
+| Time | 11:00 |
+| Location / Link | ZHAW O5.15 |
 | Sprint | Sprint 6 (KickOff) |
-| Protokollführer | Simon |
-| Teilnehmer | Simon, Colin, Denis, Myriam, Robin, Tim |
+| Minute taker | Simon |
+| Attendees | Simon, Colin, Denis, Myriam, Robin, Tim |
 
 **Sprint Goal**
 
-Finalisierung der Applikation: Stabilisierung, manuelles Testing, ADR-Dokumentation und Vorbereitung des Release für die finale Abgabe.
+Finalization of the application: stabilization, manual testing, ADR documentation and preparation of the release for the final submission.
 
-**Non-Tech Produkt**
+**Non-Tech Product**
 
-Die Aufnahmen für das Non-Tech Produkt werden in Sprint 6 abgeschlossen.
-Auch wird der entsprechende Film zusammengeschnitten.
+The recordings for the non-tech product will be completed in Sprint 6.
+The corresponding film will also be edited together.
 
 **Sprint Backlog**
 
-- Mailversand bei Registrierung (Frontend & Backend) – Alex
-- Testing & Bugfixing (übergreifend) – Simon
-- Manuelles Testing Frontend – Tim
-- Manuelles Testing Backend – Robin
-- Planung der finalen Abgabe – Simon (Besprechung am Montag)
-- Partner-Page hinzufügen – Myriam
-- Action "valid until" – Verhalten beim Erreichen des Enddatums klären und umsetzen – Robin
-- Profil-Funktionen: Passwort ändern, Name ändern, E-Mail ändern, Account löschen
-- Release für Produktion – nach Behebung des Login-Bugs – Alex
-- ADR-Dokumentation Frontend prüfen und bei Bedarf ergänzen
-- ADR-Dokumentation Backend prüfen und bei Bedarf ergänzen
-- Allgemeine Sichtung & Review der ADR-Dokumentation
+- Email dispatch on registration (frontend & backend) – Alex
+- Testing & bug fixing (cross-cutting) – Simon
+- Manual testing frontend – Tim
+- Manual testing backend – Robin
+- Planning the final submission – Simon (discussion on Monday)
+- Add partner page – Myriam
+- Action "valid until" – clarify and implement behavior when the end date is reached – Robin
+- Profile functions: change password, change name, change email, delete account
+- Release for production – after fixing the login bug – Alex
+- Review ADR documentation frontend and supplement if needed
+- Review ADR documentation backend and supplement if needed
+- General review & review of the ADR documentation
 
-*Protokoll erstellt von Simon | 15.05.2026*
+*Minutes taken by Simon | 15.05.2026*
