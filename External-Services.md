@@ -1,31 +1,16 @@
 ## Firebase Authentication
-
-**Zweck:** User-Registrierung, Login, Token-Ausstellung
-
-- Frontend nutzt Firebase SDK direkt für Sign-in
-- Backend nutzt Firebase Admin SDK zur Token-Validierung
-- Konfiguration: Firebase Console → Projekt-Einstellungen → Service Account
-
-
+**Purpose:** User registration, login, token issuance
+- Frontend uses the Firebase SDK directly for sign-in
+- Backend uses the Firebase Admin SDK for token validation
+- Configuration: Firebase Console → Project settings → Service account
 ---
-
 ## Google Maps API
-
-**Zweck:** Karte mit GPS-Punkten auf der Action Detail Page
-
-- Wird im **Frontend** direkt eingebunden
-- API Key ist auf spezifische Domains beschränkt (kein unrestricted Key!)
-
-
+**Purpose:** Map with GPS points on the action detail page
+- Embedded directly in the **frontend**
+- API key is restricted to specific domains (no unrestricted key!)
 ---
-
 ## SendGrid
-
-**Zweck:** Transaktions-E-Mails (z. B. Willkommens-Mail, Credit-Bestätigung)
-
-- Wird im **Backend** via SendGrid Java SDK verwendet
-
-
+**Purpose:** Transactional emails (e.g. welcome email, credit confirmation)
+- Used in the **backend** via the SendGrid Java SDK
 ---
-
-> ⚠️ **Wichtig:** Alle API Keys und Secrets gehören **nicht** ins Repository. Sie werden als Kubernetes Secrets oder GitHub Actions Secrets verwaltet.
+> ⚠️ **Important:** All API keys and secrets do **not** belong in the repository. They are managed as Kubernetes Secrets or GitHub Actions Secrets.
