@@ -69,8 +69,6 @@ Redux Toolkit with typed hooks (`useAppDispatch`, `useAppSelector`):
 
 Axios instance under `src/api/apiClient.ts`. Calls are made via async thunks in the Redux store.
 
-> ⚠️ **TODO:** The `baseURL` is currently hardcoded to a local path and still needs to be made configurable via a Vite environment variable (`VITE_API_BASE_URL`) so that the deployed version works.
-
 ## Internationalization (i18n)
 
 - Libraries: `i18next` + `react-i18next` + `i18next-http-backend` + `i18next-browser-languagedetector`
@@ -92,7 +90,7 @@ Available components: `Button`, `Card`, `Badge`, `ImageWithFallback`
 
 ## Authentication
 
-Currently **not implemented** in the frontend. In the MVP, the backend uses a cookie-based session with hardcoded users. Firebase Authentication is planned for the future.
+Frontend Login page handles authentication with a session Token
 
 ## Running Locally
 
@@ -246,8 +244,6 @@ yarn e2e                                # All E2E tests
 yarn playwright test --ui               # Playwright UI mode
 yarn playwright test --debug            # Debug mode
 ```
-
-> 📝 E2E tests currently exist only as a skeleton. They will be expanded once the UI is stabilized and real auth flows exist.
 
 ### CI Integration
 
