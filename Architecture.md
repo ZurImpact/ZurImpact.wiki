@@ -875,7 +875,38 @@ Negative:
 * Five wrong logins return `401`, not `423`. Documented as intentional.
 * Audit trail or distributed throttling must be implemented at the edge or in a separate observability stack.
 
+### ADR-014 - Client-Side State Management
+
+`Status`: Accepted
+
+**Context**
+
+The application requires a state management strategy for its React frontend. State includes both local UI state and server-derived data fetched via REST APIs. We need to decide whether to use React's built-in Context API or adopt Redux Toolkit as the central state management solution.
+
+**Decision**
+
+The frontend uses **Redux Toolkit (RTK)** as its primary state management layer. React Context is reserved exclusively for narrow, static concerns such as theme and locale.
+
+**Considered Alternatives**
+
+* `React Context + useReducer`: Manage global state through one or more context providers, pair with `useReducer` for complex transitions, and handle API calls manually via `useEffect` or a custom hook.
+
+**Consequences**
+
+Positive:
+
+* `createSlice` enforces immutable updates via Immer and co-locates reducers with action creators, reducing the surface area for state bugs.
+* Redux DevTools give full action history, state diff inspection, and time-travel debugging.
+* Middleware support (`redux-thunk`, custom middleware) provides a well-defined layer for side effects, logging, and analytics that Context does not accommodate.
+
+Negative:
+
+* Adds library to the bundle.
+* Developers unfamiliar with Redux must learn slices, selectors and the dispatch/action mental model.
+* For trivially small apps the ceremony of a store, slices, and provider wiring would be disproportionate
+
 ---
+
 
 ## 10. Quality Requirements
 
