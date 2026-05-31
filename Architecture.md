@@ -905,6 +905,36 @@ Negative:
 * Developers unfamiliar with Redux must learn slices, selectors and the dispatch/action mental model.
 * For trivially small apps the ceremony of a store, slices, and provider wiring would be disproportionate
 
+### ADR-015 - Package Manager Selection
+
+`Status`: Accepted
+
+**Context**
+
+The project needs a consistent package manager for dependency installation, script execution, and CI/CD pipelines. Install and build times directly affect developer feedback loops and pipeline costs. We need to decide between npm and Yarn..
+
+**Decision**
+
+The project standardises on **Yarn 4** with **Plug'n'Play (PnP)** enabled as the sole package manager. The `node_modules` directory is eliminated in favour of Yarn's compressed dependency cache.
+
+**Considered Alternatives**
+
+* `npm`: Use the default Node.js package manager with `package-lock.json` and a conventional `node_modules` tree.
+* `Yarn 4 with PnP`: Use Yarn Berry's zero-install architecture where dependencies are stored as compressed archives and resolved at runtime through a `.pnp.cjs` loader.
+
+**Consequences**
+
+Positive:
+
+* PnP removes the `node_modules` extraction step entirely, installs complete in seconds rather than minutes, directly reducing CI pipeline duration and developer wait time.
+* Strict dependency resolution catches phantom dependencies (packages used but not declared in `package.json`) at development time instead of failing silently in production.
+
+Negative:
+
+* Some third-party packages assume a `node_modules` layout and break under PnP.
+* IDE tooling (TypeScript language server, ESLint) needs the `@yarnpkg/sdks` integration step to resolve imports correctly, an extra onboarding requirement for every developer.
+* Developers accustomed to npm must learn Yarn-specific commands, configuration files (`.yarnrc.yml`), and the PnP debugging workflow.
+
 ---
 
 
