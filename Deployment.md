@@ -22,6 +22,7 @@
 | Zurimpact landing page | prod | [zurimpact-lp.pm4.init-lab.ch/](https://zurimpact-lp.pm4.init-lab.ch/) |
 | pgadmin | staging/prod | [zi-pgadmin.pm4.init-lab.ch](https://zi-pgadmin.pm4.init-lab.ch) |
 | SonarQube | provided by zhaw | [sonarqube.pm4.init-lab.ch](https://sonarqube.pm4.init-lab.ch) |
+| mailpit  | stagint  | [mailpit](https://zi-mailpit-staging.pm4.init-lab.ch/) |
 
 ### K8s Setup
 
@@ -33,6 +34,7 @@ Our Kubernetes infrastructure follows the GitOps approach. The entire state of t
 - PostgreSQL (v16): Deployment via Helm chart with customized values files.
 - ZürImpact landing page: Plain YAML manifests.
 - pgAdmin: Plain YAML for database access within the cluster.
+- Mailpit: Deployment via Helm chart with customized values files.
 
 #### GitOps with ArgoCD
 
@@ -55,6 +57,7 @@ ArgoCD Applications:
 * `zurimpact-staging`: staging application for ZürImpact
 * `zurimpact-prod`: prod application for ZürImpact
 * `zurimpact-lp`: landing page for ZürImpact
+* `mailpit-staging`: mailing service for the Zürimpact staging environment
 
 #### Security & Networking
 
@@ -152,6 +155,16 @@ k get secret -n zi-staging postgres-user-secret -o jsonpath='{.data.POSTGRES_PAS
 k get secret -n zi-prod postgres-user-secret -o jsonpath='{.data.POSTGRES_USER}' | base64 --decode
 k get secret -n zi-prod postgres-user-secret -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 --decode
 ```
+
+### Mailpit Access
+
+```bash
+k get secret -n zi-staging mailpit-auth-secret -o jsonpath='{.data.MP_UI_AUTH}' | base64 --decode
+```
+### Mailing Service (only active in Prod)
+
+For Production we use [Resend](https://resend.com) in the freetier as mailing service.
+That way we don't have to host our own mailingserver and for the scope of our project the limits in the freetier are more than sufficient. 
 
 ---
 
