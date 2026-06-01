@@ -22,7 +22,7 @@
 | Zurimpact landing page | prod | [zurimpact-lp.pm4.init-lab.ch/](https://zurimpact-lp.pm4.init-lab.ch/) |
 | pgadmin | staging/prod | [zi-pgadmin.pm4.init-lab.ch](https://zi-pgadmin.pm4.init-lab.ch) |
 | SonarQube | provided by zhaw | [sonarqube.pm4.init-lab.ch](https://sonarqube.pm4.init-lab.ch) |
-| mailpit  | stagint  | [mailpit](https://zi-mailpit-staging.pm4.init-lab.ch/) |
+| mailpit  | staging  | [mailpit](https://zi-mailpit-staging.pm4.init-lab.ch/) |
 
 ### K8s Setup
 
