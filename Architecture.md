@@ -935,6 +935,44 @@ Negative:
 * IDE tooling (TypeScript language server, ESLint) needs the `@yarnpkg/sdks` integration step to resolve imports correctly, an extra onboarding requirement for every developer.
 * Developers accustomed to npm must learn Yarn-specific commands, configuration files (`.yarnrc.yml`), and the PnP debugging workflow.
 
+### ADR-016 - Environment-Specific Mailing Architecture (Mailpit vs. Resend)
+
+`Status`: Accepted
+
+**Context**
+
+The platform requires transactional email capabilities for critical user flows like account verification and password resets (as established in ADR-011 and ADR-012). We need a strategy that guarantees safe, observable testing in the staging environment without spamming real addresses, while ensuring reliable, high-deliverability email routing in production without the operational overhead of managing a custom mail server.
+
+**Decision**
+
+We implement a split mailing infrastructure based on the environment:
+
+* Staging: We deploy Mailpit internally within the Kubernetes cluster (zi-staging namespace) using an external Helm chart with custom values. All staging emails are routed to this service and caught internally.
+
+* Production: We use Resend (Free Tier) as an external SaaS mailing service to deliver actual emails to end users.
+
+**Considered Alternatives**
+
+* Self-hosted SMTP (e.g., Postfix) in Production: Requires managing domain reputation, DKIM/SPF/DMARC records, and IP blocklists. High operational risk and overhead for a 3-month student project.
+
+* Resend in both Staging and Production: Consumes the free tier quota during testing and risks accidentally delivering test emails to real user addresses.
+
+* Mailpit in Production: Mailpit is strictly an email testing tool and sinkhole; it does not act as an MTA (Mail Transfer Agent) to route emails to external providers like Gmail or Outlook.
+
+**Consequences**
+
+Positive:
+
+* Zero cost: Resend's free tier limits are more than sufficient for the MVP's production scope, and Mailpit is open-source.
+
+* Safe testing: Mailpit completely eliminates the risk of accidental spam in staging while providing a robust Web UI for developers to inspect HTML rendering, links, and headers.
+
+* High Deliverability: Delegating production emails to Resend bypasses the complex reputation management and spam-filtering hurdles required for self-hosted mail servers.
+
+Negative:
+
+* External Dependency: Production registration and login flows (which block on email verification) are entirely dependent on Resend's uptime.
+
 ---
 
 
