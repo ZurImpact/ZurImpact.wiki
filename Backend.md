@@ -1,9 +1,12 @@
+
 ## Tech Stack
 
 - **Java 21** with **Spring Framework**
 - **PostgreSQL 16** as the primary database
+- **Flyway 10.22** as our Schema Mgmt
 - **Redis** (optional, for caching)
 - **Firebase Admin SDK** for token validation
+- **Spring Mail** with **Jakarta Mail** to send to Mailpit and SMTP
 
 ## Folder Structure
 
@@ -19,6 +22,7 @@ backend/
 │       ├── security/        # Auth/security setup
 │       ├── service/         # Business logic
 │       └── validator/       # Validation
+>>>>>>> 90d7aba8b4d0724a7b1d6f4e23f9b09333ba2447
 ├── src/main/resources/
 │   ├── db/migration/        # Flyway migrations
 │   ├── db.dummydata/        # Seed/dummy data
@@ -33,26 +37,23 @@ backend/
 
 All endpoints are available under `/api/v1/`.
 
-| Method | Path                                  | Description                                                          |
-|--------|---------------------------------------|----------------------------------------------------------------------|
-| GET    | /api/actions                          | List actions with optional filters (text, points, tags, validUntil). |
-| GET    | /api/actions/{id}                     | Get a single action by ID (includes subtasks).                       |
-| POST   | /api/actions                          | Create a new action (optionally with subtasks).                      |
-| PUT    | /api/actions/{id}                     | Update an existing action by ID.                                     |
-| DELETE | /api/actions/{id}                     | Delete an action by ID.                                              |
-| POST   | /api/actions/startAction              | Mark an action as started for a user.                                |
-| POST   | /api/actions/completeAction           | Mark an action as completed for a user.                              |
-| POST   | /api/actions/cancelAction             | Cancel an in‑progress action for a user.                             |
-| POST   | /api/auth/login                       | Authenticate user and issue a session cookie.                        |
-| POST   | /api/auth/logout                      | Invalidate session and clear auth cookie.                            |
-| GET    | /api/settings                         | Return settings info for the authenticated user.                     |
-| PATCH  | /api/settings/username                | Request a username change for the authenticated user.                |
-| POST   | /api/subTasks/completeSubTask         | Complete a subtask for a user.                                       |
-| PUT    | /api/subTasks/{id}                    | Update an existing subtask by ID.                                    |
-| DELETE | /api/subTasks/{id}                    | Delete a subtask by ID.                                              |
-| GET    | /api/userActionHistory/getUserActions | Get a user's action history (optionally filter by active).           |
-| GET    | /api/vouchers                         | List all vouchers.                                                   |
+### Key REST API Endpoints
 
+| Method | Endpoint | Role | Purpose |
+|--------|----------|------|---------|
+| POST | `/api/auth/register` | Anonymous | Register new user |
+| POST | `/api/auth/login` | Anonymous | Authenticate, receive session cookie |
+| POST | `/api/auth/verify-email` | Anonymous | Confirm email verification token |
+| GET | `/api/actions` | Anonymous | List all non-expired actions (filterable) |
+| POST | `/api/actions/startAction` | User+ | Mark action as in-progress |
+| POST | `/api/actions/completeAction` | User+ | Mark action completed; award points |
+| GET | `/api/vouchers` | User+ | Browse available vouchers by point value |
+| POST | `/api/vouchers/{id}/redeem` | User+ | Redeem voucher; deduct points |
+| POST | `/api/users/me/email-change` | User+ | Initiate email change (2-step verification) |
+| POST | `/api/users/me/name-change` | User+ | Update username |
+| POST | `/api/auth/logout` | User+ | Invalidate session |
+
+---
 ## Running Locally
 
 ```bash
@@ -98,6 +99,20 @@ In this development phase, we have transitioned from in-memory user maps to a **
 - **Security:** The `AuthService` performs real BCrypt password matching against the database records.
 - **DTO Strategy:** All API responses use `UserDto` via `UserMapper` to ensure the `passwordHash` is never leaked to the frontend.
 
+#### D2: Database Sessions vs. JWT
+
+**Context:** Need stateful user sessions that can be invalidated server-side (e.g., on password change).
+
+**Decision:** Store sessions in database (`auth_session` table), keyed by token hash. Use HttpOnly/SameSite cookies.
+
+**Rationale:**
+- Server can revoke sessions immediately (e.g., forced logout on security event)
+- No token expiration delays
+- Simpler to audit (all sessions queryable in DB)
+- Reduces attack surface: tokens never leave server in cookies
+
+**Trade-off:** More database queries per request; horizontal scaling requires sticky sessions or shared session store (acceptable trade-off).
+
 ---
 
 ### Data Flow
@@ -128,7 +143,20 @@ This section describes how data typically flows through the backend.
 ```
 
 ---
+## Security Approach
 
+| Threat | Mitigation |
+|--------|-----------|
+| **SQL Injection** | Parameterized queries (JDBC + Hibernate); input validation (Jakarta Validation) |
+| **CSRF** | Disabled (JSON-only API, no form-based submissions) + HttpOnly cookies |
+| **XSS** | Frontend responsibility (React escapes by default) |
+| **Password Exposure** | bcrypt hashing (cost factor 12); never log passwords |
+| **Brute Force** | No rate limiting (recommendation: add in production) |
+| **Session Hijacking** | HttpOnly + SameSite=Lax cookies; token hash in DB (not plain tokens) |
+| **Privilege Escalation** | Role-based access control in `HttpPermissionService` (DB-backed rules) |
+
+
+---
 ## Error Handling
 
 Every error response is `application/problem+json` following [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457).
