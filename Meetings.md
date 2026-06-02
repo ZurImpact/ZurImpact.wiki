@@ -468,3 +468,58 @@ The corresponding film will also be edited together.
 - General review & review of the ADR documentation
 
 *Notes taken by Simon | 15.05.2026*
+
+---
+
+## Sprint 6 Review & Retro – 02.06.2026
+
+| | |
+|---|---|
+| Date | 02.06.2026 |
+| Time | 19:00 |
+| Location / Link | Teams Meeting |
+| Sprint | Sprint 6 (Review & Retro) |
+| Lead | Simon |
+| Attendees | Simon, Colin, Denis, Myriam, Robin, Angelo, Tim |
+
+**Sprint Goal**
+
+Finalization of the application: stabilization, manual testing, ADR documentation and preparation of the release for the final submission.
+
+**Demo – Completed Features**
+
+- Application fully stabilized and release-ready for final submission
+- Manual testing completed across all features
+- ADR documentation finalized
+- All Sprint 6 stories completed — no carry-over items
+
+**Jira Tasks / Stories**
+
+- All remaining stories and tasks from Sprint 6 were reviewed and confirmed as completed
+- No open items — backlog is cleared for final submission
+
+**Retrospective & Resolutions**
+
+*What went well:*
+
+- The project was successfully completed and delivered on time. The final sprint showed clearly how well the team had grown together over the course of the project. Reliability and commitment were at their highest during the closing phase — every team member delivered consistently and on time.
+- Managing a larger team of eight people was a challenge at the beginning of the project, but by the end it was no longer an issue. The team found its rhythm, communication improved sprint by sprint, and responsibilities were clear to everyone.
+- A strong testing and documentation culture established itself organically: every team member consistently wrote tests and updated documentation alongside their code changes, rather than treating these as afterthoughts.
+- The pull request review process worked reliably throughout the later sprints. The designated weekly reviewers took their responsibility seriously, which resulted in higher code quality and fewer issues reaching staging.
+- The decision to define endpoints clearly between frontend and backend (introduced in Sprint 3) paid off significantly — miscommunication was virtually eliminated by the final sprints.
+
+*Looking back – Key learnings across the project:*
+
+- Starting with a clear MVP definition earlier would have helped focus the first sprints. The shift to agile milestone planning after Sprint 1 was the right call and should be adopted from the start in future projects.
+- The move from ZHAW GitHub to public GitHub in Sprint 1 was a turning point for CI/CD stability. Infrastructure decisions like these should be evaluated critically before Sprint 1 rather than corrected later.
+- Clearly defining API endpoints between frontend and backend, introduced as a resolution in Sprint 2, was one of the most impactful process improvements. Miscommunication dropped significantly from Sprint 3 onward and was virtually eliminated by the final sprints.
+- Rotating PR reviewers per week, introduced in Sprint 3, created accountability without overburdening individuals. The practice matured over time and by Sprint 4 the reviewers consistently covered all incoming pull requests.
+- The ADR documentation process, where the person who raises a point also documents the ADR, took a sprint to establish but led to consistent architectural documentation by Sprint 5.
+- Handling team absences and handovers needs to be addressed proactively. The delayed handover in Sprint 5 due to a health-related absence showed that the project lead should track and accompany such situations earlier rather than waiting for the last moment.
+- Story hygiene was a recurring topic across multiple sprints, from outdated Jira tasks in Sprint 2, to missing story comments in Sprint 5, to the resolution that all stories must be completed by Wednesday evening before a Friday meeting. Establishing clear update deadlines from Sprint 1 would have saved repeated discussions.
+- Introducing a "Discussed" status for newly created tasks in Sprint 4 solved the problem of unassigned stories falling through the cracks, a simple but effective process fix.
+- Manual testing was underestimated for most of the project. Automated tests were run consistently, but deliberate manual testing was only formally introduced in Sprint 5. In future projects, manual testing should be part of every sprint from the start.
+- A larger team of eight people requires clear structures, roles and processes to function well. The first sprints were challenging from a coordination perspective, but the combination of fixed meeting cadence, rotating responsibilities and clear documentation culture allowed the team to find its rhythm by mid-project.
+
+
+*Notes taken by Simon | 02.06.2026*
