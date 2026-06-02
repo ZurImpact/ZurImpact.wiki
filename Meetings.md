@@ -502,11 +502,11 @@ Finalization of the application: stabilization, manual testing, ADR documentatio
 
 *What went well:*
 
-- The project was successfully completed and delivered on time. The final sprint showed clearly how well the team had grown together over the course of the project. Reliability and commitment were at their highest during the closing phase — every team member delivered consistently and on time.
+- The project was successfully completed and delivered on time. The final sprint showed clearly how well the team had grown together over the course of the project. Reliability and commitment were at their highest during the closing phase, every team member delivered consistently and on time.
 - Managing a larger team of eight people was a challenge at the beginning of the project, but by the end it was no longer an issue. The team found its rhythm, communication improved sprint by sprint, and responsibilities were clear to everyone.
 - A strong testing and documentation culture established itself organically: every team member consistently wrote tests and updated documentation alongside their code changes, rather than treating these as afterthoughts.
 - The pull request review process worked reliably throughout the later sprints. The designated weekly reviewers took their responsibility seriously, which resulted in higher code quality and fewer issues reaching staging.
-- The decision to define endpoints clearly between frontend and backend (introduced in Sprint 3) paid off significantly — miscommunication was virtually eliminated by the final sprints.
+- The decision to define endpoints clearly between frontend and backend (introduced in Sprint 3) paid off significantly, miscommunication was virtually eliminated by the final sprints.
 
 *Looking back – Key learnings across the project:*
 
