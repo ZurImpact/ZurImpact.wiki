@@ -1084,6 +1084,57 @@ Negative:
 
 * External Dependency: Production registration and login flows (which block on email verification) are entirely dependent on Resend's uptime.
 
+### ADR-017 - API Error Handling Format (RFC 9457 Problem Details)
+
+`Status`: Accepted
+
+**Context**
+
+The backend exposes a JSON REST API consumed by the React frontend. Error responses were inconsistent: some endpoints returned a bare status code with no body, others ad-hoc `{"message": "..."}` maps, and one returned a raw string. The frontend had to guess the shape per call (reading `data.message`, `data.error`, or a plain string depending on the slice), error handling was scattered across components and slices, and some 5xx responses risked leaking stack traces. We need one machine-readable error contract for the whole API, and a single place that produces it.
+
+**Decision**
+
+All API errors use RFC 9457 (Problem Details for HTTP APIs), served as `application/problem+json` with the fields `type`, `title`, `status`, `detail`, `instance`, plus extension members (`errors` for field-level validation, `incidentId` on 5xx).
+
+* Backend: services throw typed exceptions (an `ApiException` hierarchy carrying status, type slug, and title); controllers stay pass-throughs; a single `@RestControllerAdvice` (`GlobalExceptionHandler`, extending Spring's `ResponseEntityExceptionHandler`) renders the body.
+
+* Security: filter-chain denials (401/403) are rendered by a custom `AuthenticationEntryPoint` and `AccessDeniedHandler`, because they never reach the dispatcher and so cannot use the controller advice.
+
+* Frontend: a single helper module (`problemDetail.ts`) parses the body into a typed model and derives the user-facing message.
+
+**Considered Alternatives**
+
+* Ad-hoc per-endpoint bodies (status quo): keep `{"message": ...}` maps and bare statuses, documented informally. Rejected because every client must special-case each endpoint and there is no enforceable "never leak internals" guarantee.
+
+* A custom in-house error envelope: define a proprietary shape such as `{code, message, fields}` with a global handler. Rejected because it reinvents an existing standard with no tooling or documentation benefit.
+
+* Spring Boot's `spring.mvc.problemdetails.enabled` flag: not applicable. This is plain Spring MVC (WAR on external Tomcat), not Spring Boot, so the flag does not exist; the equivalent is wired manually through the controller advice.
+
+**Consequences**
+
+Positive:
+
+* One contract across every endpoint. The frontend parses errors in one place instead of guessing per call.
+
+* `type` slugs give stable, machine-readable error categories that are independent of the human-readable `detail`.
+
+* RFC 9457 is a published standard, so it is self-documenting and tooling-friendly for clients, API docs, and monitoring.
+
+* The `errors` extension carries field-level validation, and `incidentId` correlates a client-visible 5xx to a server log line without leaking internals.
+
+* Centralised rendering removes try/catch-to-status boilerplate from controllers and makes "never return a stack trace" enforceable in a single method.
+
+Negative:
+
+* Requires a typed exception hierarchy and discipline (services throw, controllers do not translate), which is a learning curve for contributors used to returning `ResponseEntity` error bodies.
+
+* The advice must be hidden from springdoc (`@Hidden`), because springdoc cannot introspect `ResponseEntityExceptionHandler`'s inherited handlers, and excluded from the root component scan to avoid a duplicate bean. These are non-obvious wiring details.
+
+* The security 401/403 path cannot reuse the controller advice, so the Problem Detail format is produced in two places.
+
+* The backend `detail` text is English; surfaces that display it raw are not localized (a deliberate trade-off documented in the frontend error-handling guide).
+
+
 ---
 
 
