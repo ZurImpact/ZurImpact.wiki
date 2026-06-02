@@ -18,7 +18,7 @@
 ```
 frontend/
 ├── src/
-│   ├── api/              # Axios client (apiClient.ts)
+│   ├── api/              # Axios client (apiClient.ts) + problem+json parser (problemDetail.ts)
 │   ├── components/
 │   │   ├── App/          # Root component, LanguageSwitcher
 │   │   ├── RootLayout/   # Layout with navigation + Outlet
@@ -68,6 +68,87 @@ Redux Toolkit with typed hooks (`useAppDispatch`, `useAppSelector`):
 ## API Client
 
 Axios instance under `src/api/apiClient.ts`. Calls are made via async thunks in the Redux store.
+
+## Error Handling
+
+Frontend consumes the backend `application/problem+json` contract (see [[Backend]] Error Handling section for the server side).
+
+### Principles
+
+- **One parser, no interceptor.** `src/api/problemDetail.ts` turns an unknown Axios error into a typed `ProblemDetail`; callers opt in explicitly.
+- **Show the backend `detail`.** Operational errors surface the server's `detail` string directly — no type→message mapping layer.
+- **Auth keeps codes.** Auth/credential flows map to app *codes* (not raw detail) because they drive UI branching and are already translated in en+de.
+
+### The Util — `src/api/problemDetail.ts`
+
+```ts
+interface ProblemDetail { type; title; status; detail?; instance?;
+                          errors?: {field,message}[]; incidentId?; }
+
+getProblemDetail(err)           // typed body, or null if not problem+json
+getErrorMessage(err, fb)        // detail → Error.message (network) → fallback
+getHttpStatus(err)              // err.response.status (for branching)
+getFieldErrors(err)             // errors[] (validation), or []
+applyFieldErrors(err, setError) // bind errors[] onto a react-hook-form
+```
+
+Status branches on the **HTTP** status (`getHttpStatus`, always present on an Axios error); message/fields come from the **body**.
+
+### Flow
+
+```mermaid
+flowchart TD
+    API[apiClient call] -->|rejects| C{caller}
+    C -->|"Redux thunk"| T[catch -> rejectWithValue]
+    C -->|"component try/catch"| K[catch]
+
+    T -->|"actions / vouchers / user"| M["getErrorMessage(err, fallback)"]
+    T -->|"auth: login / changePw / register"| MAP["map → code\n(getHttpStatus + detail)"]
+    M --> ST[("slice.error = detail string")]
+    MAP --> SC[("slice.error = code")]
+
+    ST --> UI1[toast / banner shows detail]
+    SC --> UI2["component maps code → i18n key\n(or field error / redirect)"]
+
+    K --> MK["getErrorMessage(err, t('…generic'))"] --> UI3[toast / inline]
+```
+
+### Two Strategies
+
+**Raw detail** — `ActionSlice`, `RewardSlice`, `UserSlice`, `ActionCreatePage`:
+`rejectWithValue(getErrorMessage(error, fallback))`. The component shows that string (toast/banner). Business details like "Insufficient points" / "Voucher not found" appear verbatim; generic 500 / network falls back to the localized key.
+
+**Auth codes** — `AuthSlice` (`mapLoginError` / `mapChangePasswordError` / `mapRegisterError`): emit a stable code, not raw detail, because codes drive UI branching and are fully translated:
+
+| Flow                                                 | Code                     | Drives                       |
+|------------------------------------------------------|--------------------------|------------------------------|
+| login 403 + `detail=email_not_verified`              | `email_not_verified`     | redirect → verify-email page |
+| login 401                                            | `invalid_credentials`    | inline alert                 |
+| changePassword 400 + `detail=wrong_current_password` | `wrong_current_password` | inline alert                 |
+| register 409 + `detail=username_taken`/`email_taken` | same                     | per-field error on the form  |
+
+Any other failure → generic banner (`*.errorGeneric`).
+
+### Validation Errors (`errors[]`)
+
+`applyFieldErrors(err, form.setError)` binds a 400 `validation-error` body onto react-hook-form fields (field name must match the form field). Most forms pre-validate with Zod, so server `errors[]` is an edge case; the helper is the seam for binding them where a form submits a `@Valid` DTO directly.
+
+### Conventions
+
+- Every `catch` / rejected thunk routes through `getErrorMessage(err, fallback)` — no silent failures, no bare "Something went wrong" that ignores the server.
+- Browser-origin errors (geolocation) and the external Formspree contact form are not `problem+json` and are handled with their own messages.
+- i18n: backend `detail` is English; for raw-detail surfaces German users may see English on backend errors — accepted trade-off (no mapping layer). Auth code→key messages are fully translated.
+
+### Key Files
+
+| File                                                   | Role                              |
+|--------------------------------------------------------|-----------------------------------|
+| `src/api/problemDetail.ts` (+`.test.ts`)               | Typed model + parser/helpers      |
+| `src/store/slices/AuthSlice.ts`                        | Auth code mapping                 |
+| `src/store/slices/{Action,Reward,User}Slice.ts`        | Raw-detail via `getErrorMessage`  |
+| `src/components/Auth/{LoginPage,RegisterPage}.tsx`     | Code → message / per-field errors |
+| `src/components/ActionCreatePage/ActionCreatePage.tsx` | Toast shows `detail`              |
+| `public/locales/{en,de}/common.json`                   | Translated auth/error keys        |
 
 ## Internationalization (i18n)
 
@@ -220,12 +301,12 @@ mockGet.mockResolvedValue({data: mockActions});
 
 ### Current Coverage
 
-| Metric | Value |
-|--------|------|
+| Metric     | Value      |
+|------------|------------|
 | Statements | **94.72%** |
-| Branches | **90.8%** |
-| Functions | **88.88%** |
-| Lines | **94.72%** |
+| Branches   | **90.8%**  |
+| Functions  | **88.88%** |
+| Lines      | **94.72%** |
 
 **80 tests** in **13 test files**.
 

@@ -280,14 +280,66 @@ graph TB
 
 ### 5.3 Persistence Schema (Auth-Owned Tables)
 
+**Migrations**
+
+| Version | Adds |
+|---|---|
+| `V14` | `email_verified BOOL NOT NULL DEFAULT FALSE` on `users` |
+| `V15` | `auth_session` |
+| `V16` | `email_verification_token` |
+| `V17` | `password_reset_token` |
+| `V18` | Relax `address_id` (nullable, non-unique) |
+| `V20` | `email_change_token` |
+
+Plus a functional index `idx_users_email_lower` for case-insensitive email lookups.
+
+**Tables**
+
 | Table | Purpose | Owner migration |
 |---|---|---|
 | `users` (extended) | `email_verified BOOLEAN NOT NULL`. `address_id` relaxed to nullable / non-unique. | `V14`, `V18` |
 | `auth_session` | Persistent session rows: `token_hash CHAR(64) PK`, `user_id`, `created_at`, `expires_at`. | `V15` |
 | `email_verification_token` | Single-use email confirmation tokens. | `V16` |
 | `password_reset_token` | Single-use password reset tokens. | `V17` |
+| `email_change_token` | Single-use email change confirmation tokens. | `V20` |
 
-The session-related tables share the same shape (token hash PK, user FK, created/expires timestamps, optional `consumed_at`). The same `TokenHashing` utility writes all of them, and the same DAO conventions apply.
+**Token table shape** — all three token tables share one shape: PK `token_hash CHAR(64)` (hex SHA-256 of the raw value), `user_id` FK with `ON DELETE CASCADE`, `created_at`, `expires_at`, `consumed_at` (single-use). The cookie or link carries the **raw** token; only its hash is stored — a read-only DB leak yields nothing usable. CASCADE makes "delete user → sessions gone" free.
+
+**TTLs** (compile-time constants)
+
+| Token | TTL |
+|---|---|
+| Session | 8 hours |
+| Email verification | 24 hours |
+| Password reset | 30 minutes |
+| Email change | short-lived |
+
+### 5.4 Auth Module Map
+
+```
+com/zhaw/backend
+├── controller/
+│   ├── AuthController          /api/auth/*  (register, verify, login, logout, whoami,
+│   │                                         password-reset, verify-email-change)
+│   ├── DevAuthController       /api/auth/dev-login  (@Profile("dev"))
+│   └── UserController          /api/users/me/{password-change, email-change, name-change, delete-account}
+├── security/
+│   ├── SecurityConfig          filter chain, CORS, BCrypt(12), HSTS, problem+json 401/403
+│   ├── AuthCookieFilter        cookie to SecurityContext per request
+│   ├── AuthenticatedUser       principal (userId + username)
+│   ├── CurrentUserResolver     read principal from Authentication
+│   ├── HttpPermissionService   chain-level authorization (http_permissions table, V19/V21)
+│   └── TokenHashing            SHA-256 + CSPRNG token mint
+├── service/
+│   ├── session/{SessionService, DbSessionServiceImpl}
+│   ├── auth/{AuthService(Impl), EmailVerificationTokenService,
+│   │          PasswordResetTokenService(Impl), EmailChangeTokenService}
+│   └── mail/{MailService, SmtpMailServiceImpl}
+├── model/dto/auth/  RegisterRequest, LoginRequest, DevLoginRequest, VerifyEmailRequest,
+│                    EmailRequest (resend + reset-request), PasswordResetConfirmRequest,
+│                    PasswordChangeRequest, ChangeEmailRequest, ChangeUsernameRequest
+└── config/  MailConfig, RootConfig, AppConfig
+```
 
 ---
 
@@ -496,7 +548,29 @@ TTLs and thresholds are compile-time constants (`SESSION_TTL_SECONDS = 8h`, veri
 
 Local development uses [Mailpit](https://mailpit.axllent.org/) as a no-account SMTP catcher. It is wired into `local-env/docker-compose.yaml` and reachable at `http://localhost:8025` for the captured-mail UI. Backend defaults (`spring.mail.host=localhost`, `port=1025`, no auth) target it directly.
 
-### 7.4 Forward-Compatibility Boundary for OAuth
+### 7.4 Auth Test Coverage
+
+| Test class | What it covers |
+|---|---|
+| `AuthServiceTest` | All service paths |
+| `AuthControllerTest` | register / verify / login / logout / whoami / reset / verify-email-change, incl. 409 + problem+json |
+| `UserControllerTest` | All `/me/*` plus getUser / getUserActions |
+| `DevAuthControllerTest` | dev-login 200 + 404 |
+| `SessionServiceTest` | Token hashing, validate, expiry, invalidate |
+| `AuthCookieFilterTest` | Cookie to principal, happy path + negatives |
+| `{EmailVerification,PasswordReset}TokenServiceTest` | issue, lookupValid, markConsumed |
+| `SecurityConfigTest` | CORS allowlist, BCrypt cost 12 |
+| `GlobalExceptionHandlerTest` | problem+json wire format |
+
+Full HTTP/Flyway integration is Testcontainers-gated by Docker.
+
+### 7.5 Known Limitations
+
+- **Mail-on-register is in-transaction.** SMTP outage rolls back register. Acceptable for scope; production would use a post-commit outbox.
+- **No rate limiting / account lockout** (ADR-013). Mitigated by BCrypt cost 12 + edge throttling.
+- **Sessions are single-DB.** No cross-region replication; fine for one cluster.
+
+### 7.6 Forward-Compatibility Boundary for OAuth
 
 The single domain entry point that produces an authenticated principal is `AuthService.authenticate(...) → SessionService.createSession(...)`. Adding OAuth later means:
 1. A new `OAuthLoginController` that calls a future `authService.linkOrCreateFromExternal(provider, externalId, claims)`.
@@ -504,6 +578,43 @@ The single domain entry point that produces an authenticated principal is `AuthS
 3. The same `SessionService.createSession(...)` is reused - the cookie format does not change.
 
 `User` stays provider-agnostic; `password_hash` may become nullable when OAuth lands. `AuthCookieFilter` does not care how a session was created.
+
+---
+
+## 8. Auth API Reference
+
+JSON in/out. Cookies are `HttpOnly` + `Secure` + `SameSite=Lax`. `@Valid` bodies return **400** `validation-error` with a field-level `errors[]`. All error bodies are `application/problem+json`.
+
+### Public Endpoints
+
+| Method, path | Success | Errors (`detail`) |
+|---|---|---|
+| `POST /auth/register` | 201 `{username,email}` | 409 `username_taken` / `email_taken` |
+| `POST /auth/verify-email` | 204 | 400 `Invalid or expired token` |
+| `POST /auth/resend-verification` | 204 (always) | none (silent) |
+| `POST /auth/login` | 200 `{username,role}` + cookie | 401 `Invalid username or password`; 403 `email_not_verified` |
+| `POST /auth/password-reset/request` | 204 (always) | none (silent) |
+| `POST /auth/password-reset/confirm` | 204 | 400 `Invalid or expired token` |
+| `POST /auth/verify-email-change` | 204 | 400 `Invalid or expired token` |
+
+Register constraints (`RegisterRequest`): username 3–50 chars, valid email up to 255, password 8–100.
+
+### Authenticated Endpoints
+
+| Method, path | Success | Errors (`detail`) | Authz |
+|---|---|---|---|
+| `POST /auth/logout` | 204 + clears cookie | 401 | session |
+| `GET /auth/whoami` | 200 `{id,username,roles,emailVerified}` | 401 | session |
+| `POST /users/me/password-change` | 204 (all sessions revoked) | 400 `wrong_current_password`; 401 | self |
+| `POST /users/me/email-change` | 202 `{message:verification_sent}` | 409 `email_in_use`; 404; 401 | self |
+| `POST /users/me/delete-account` | 200 | 401 | self |
+| `GET /users/{id}` | 200 `UserResponseDto` | 403; 404 | self or ADMIN |
+| `GET /users/me/actions?active=` | 200 list | 401 | self |
+| `GET /users/{id}/actions?active=` | 200 list | 403 | ADMIN only |
+
+### Dev-Only (`spring.profiles.active=dev`)
+
+`POST /auth/dev-login {username}` — 200 + cookie with no password check, or 404 if user unknown. Not registered outside the `dev` profile (returns 404 from dispatcher in production).
 
 ---
 
