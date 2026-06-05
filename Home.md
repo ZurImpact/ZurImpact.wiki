@@ -34,21 +34,17 @@ A web-based platform that provides three distinct views:
 
 - Registration & authentication for end users and partners
 - Recording / verifying sustainable actions and crediting the corresponding credits
-- Credit wallet with transaction history
-- Partner & reward catalogue (experiences, gastronomy, services)
+- Partner & reward catalogue
 - Redemption flow (credits → vouchers / rewards)
-- Map-based discovery of partners and actions
-- Multi-language UI (i18n)
-- Admin / state view for management and oversight
 
 ---
 
 ## ✅ Objectives (Definition of Success)
 
 - A working end-to-end loop: **action → credit → redemption**
-- All three roles (user, provider, state) usable through the web platform
+- All roles (user, partner) usable through the web platform
 - Automated **unit and GUI/UI tests** in place and running in CI
-- Fully configured infrastructure (VM, database, VCS, CI server, Kubernetes)
+- Fully configured infrastructure (VM, database, CI server, Kubernetes)
 - Clean, documented and maintainable codebase following the agreed coding standards
 
 ---
@@ -113,3 +109,11 @@ cannot be closed.
 ---
 
 ## 🌿 Branching Strategy
+
+```
+feature/<initials>/<jira-ticket-nr>/<n>
+bugfix/<initials>/<jira-ticket-nr>/<n>
+release/
+```
+
+---
