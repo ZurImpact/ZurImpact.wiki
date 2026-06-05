@@ -1,5 +1,3 @@
-# ZürImpact – Wiki
-
 > **ZürImpact** is a web platform that rewards sustainable behaviour in Zurich.
 > Eco-friendly actions by tourists and residents are turned into **credits**, which can be
 > redeemed at local partners for experiences, gastronomy and services.
