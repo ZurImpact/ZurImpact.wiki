@@ -58,7 +58,7 @@ A web-based platform that provides three distinct views:
 | Robin Good | Backend Developer & NoTech Project Recorder |
 | Alex Hilzingen | Infrastructure |
 | Angelo Lachnit | Backend Developer(Lead) & Security |
-| Miriam Schaad | Frontend Developer |
+| Myriam Schaad | Frontend Developer |
 | Tim Bucher | Frontend Developer(Lead) |
 
 ---
