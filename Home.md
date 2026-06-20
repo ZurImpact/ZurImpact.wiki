@@ -54,9 +54,9 @@ A web-based platform that provides three distinct views:
 | Simon Durrer | Project Manager |
 | Umut Öztürk | Backend Developer |
 | Colin Dubuis | Backend Developer & NoTech Project Recorder |
-| Denis Diaferi | Backend & Frontend Developer |
+| Denis Djiaferi | Backend & Frontend Developer |
 | Robin Good | Backend Developer & NoTech Project Recorder |
-| Alex Hilzingen | Infrastructure |
+| Alex Hilzinger | Infrastructure |
 | Angelo Lachnit | Backend Developer(Lead) & Security |
 | Myriam Schaad | Frontend Developer |
 | Tim Bucher | Frontend Developer(Lead) |
